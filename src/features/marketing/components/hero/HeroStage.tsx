@@ -52,7 +52,7 @@ const PIN_QUERY =
   '(prefers-reduced-motion: no-preference) and (((max-width: 1023px) and (min-height: 700px)) or (min-height: 760px))';
 const DESKTOP_QUERY = '(min-width: 1024px)';
 /** Outgoing elements start moving only after this much scroll (full opacity at rest). */
-const REST = 0.05;
+const REST = 0.06;
 
 export interface HeroGreetingView extends HeroGreeting {
   name: string;
@@ -314,10 +314,33 @@ export function HeroStage({ greetings, photo, students, labels }: HeroStageProps
     lineH,
   ]);
 
-  // Scroll: dream → reality (pinned). Everything rests at full opacity until REST.
-  const { scrollYProgress } = useScroll({ target: trackRef, offset: ['start start', 'end end'] });
-  const zero = useMotionValue(0);
-  const progress = pinned ? scrollYProgress : zero;
+  // Scroll: dream → reality (pinned). Progress is computed from the window scroll and the
+  // track's measured position (0 while the track's top is at or below the viewport top), so
+  // everything rests at full opacity until REST.
+  const { scrollY } = useScroll();
+  const track = useMotionValue({ top: 0, length: 1 });
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const measure = () => {
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      track.set({ top, length: Math.max(1, el.offsetHeight - window.innerHeight) });
+    };
+    const frame = requestAnimationFrame(measure);
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    window.addEventListener('resize', measure);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, [track, pinned]);
+  const progress = useTransform((): number => {
+    if (!pinned) return 0;
+    const { top, length } = track.get();
+    return Math.min(1, Math.max(0, (scrollY.get() - top) / length));
+  });
   const morph = useTransform(progress, [0.2, 0.8], [0, 1], { clamp: true });
   const panelClip = useTransform((): string => {
     const b = boxMv.get();
@@ -597,7 +620,10 @@ export function HeroStage({ greetings, photo, students, labels }: HeroStageProps
         </m.div>
 
         {/* Phones: room for the portal under the content (the portal itself is the layer above). */}
-        <div aria-hidden="true" className="min-h-[96vw] flex-1 sm:min-h-[64vw] lg:hidden pin:min-h-0" />
+        <div
+          aria-hidden="true"
+          className="min-h-[96vw] flex-1 sm:min-h-[64vw] lg:hidden pin:min-h-0"
+        />
 
         <p className="sr-only" aria-live="polite">
           {announce}
