@@ -1,0 +1,1107 @@
+{
+  "common": {
+    "metadata": {
+      "title": "Imagine Center — Langues et études à l'étranger",
+      "description": "Cours de langues du niveau A1 au C2, test de niveau gratuit et accompagnement pour étudier à l'étranger depuis l'Algérie."
+    },
+    "skipToContent": "Aller au contenu",
+    "close": "Fermer",
+    "menu": "Menu",
+    "openMenu": "Ouvrir le menu",
+    "languageSwitcher": {
+      "label": "Langue du site",
+      "fr": "FR",
+      "ar": "عربي",
+      "frFull": "Français",
+      "arFull": "العربية"
+    },
+    "demoSwitcher": {
+      "label": "Changer d'écran (démo)",
+      "site": "Site",
+      "test": "Test",
+      "dashboard": "Dashboard",
+      "portal": "Portail"
+    },
+    "wireframe": {
+      "label": "Maquette",
+      "records": "{count, plural, =0 {Aucune donnée — branchée à l'étape 2} one {# enregistrement} other {# enregistrements}}"
+    },
+    "branches": {
+      "languages": "Pôle Langues",
+      "studyAbroad": "Pôle Études à l'étranger"
+    },
+    "contact": {
+      "call": "Appeler",
+      "whatsapp": "WhatsApp",
+      "email": "Écrire"
+    },
+    "footer": {
+      "tagline": "École de langues et accompagnement pour étudier à l'étranger.",
+      "phonesTitle": "Téléphone",
+      "addressesTitle": "Adresses",
+      "addressPlaceholder": "Adresse à confirmer",
+      "followTitle": "Instagram",
+      "hrTitle": "Rejoindre l'équipe",
+      "rights": "Tous droits réservés.",
+      "navTitle": "Navigation du pied de page",
+      "socialTitle": "Réseaux sociaux",
+      "social": {
+        "instagram": "Instagram",
+        "facebook": "Facebook"
+      },
+      "emailTitle": "Recrutement",
+      "copyright": "© 2026 Imagine Center",
+      "contactTitle": "Contact",
+      "websiteTitle": "Site web"
+    },
+    "notFound": {
+      "muted": "Cette page",
+      "strong": "n'existe pas.",
+      "description": "Le lien est peut-être incorrect, ou la page a été déplacée.",
+      "backHome": "Retour à l'accueil"
+    },
+    "brand": {
+      "tagline": "Investissez dans votre langue, investissez dans votre avenir.",
+      "sloganLabel": "Imagine more, achieve more."
+    }
+  },
+  "nav": {
+    "primaryLabel": "Navigation principale",
+    "home": "Accueil",
+    "languages": "Langues",
+    "studyAbroad": "Étranger",
+    "placementTest": "Test de niveau",
+    "contact": "Contact",
+    "cta": "Passer le test",
+    "dashboard": {
+      "label": "Navigation du tableau de bord",
+      "titlePrefix": "Tableau de bord,",
+      "overview": "Vue d'ensemble",
+      "payments": "Paiements",
+      "attendance": "Présences",
+      "adminName": "Administration",
+      "adminRole": "Imagine Center — Admin"
+    },
+    "portal": {
+      "label": "Navigation de l'espace étudiant",
+      "home": "Accueil",
+      "courses": "Cours",
+      "library": "Bibliothèque",
+      "payments": "Paiements",
+      "file": "Dossier",
+      "documents": "Documents",
+      "messages": "Messages"
+    },
+    "whyImagine": "Pourquoi Imagine",
+    "menu": {
+      "label": "Menu",
+      "open": "Ouvrir le menu",
+      "close": "Fermer le menu",
+      "title": "Menu du site",
+      "indicator": "Section actuelle : {section}. Ouvrir le menu",
+      "rights": "© Imagine Center",
+      "social": "Réseaux sociaux"
+    }
+  },
+  "home": {
+    "images": {
+      "hero": "Une enseignante au tableau devant un petit groupe d'étudiants attentifs",
+      "poleLanguages": "Une étudiante lève la main pendant un cours de langue",
+      "poleAbroad": "Un étudiant avec son passeport dans le hall d'un aéroport",
+      "whyGroup": "Un petit groupe d'étudiants travaille autour d'une table ronde",
+      "whyTeacher": "Un enseignant explique au tableau à un groupe d'étudiants",
+      "test": "Un étudiant concentré révise avec un casque audio",
+      "placeholder": "Photo à venir"
+    },
+    "hero": {
+      "muted": "Votre rêve,",
+      "strong": "notre inspiration.",
+      "text": "Apprenez une langue en petits groupes et préparez votre départ à l'étranger, accompagné à chaque étape.",
+      "ctaPrimary": "Passer le test de niveau",
+      "ctaSecondary": "Découvrir nos cours",
+      "statsLabel": "Imagine Center en chiffres",
+      "board": {
+        "learn": "J'APPRENDS",
+        "go": "JE PARS À",
+        "learnShort": "J'APPRENDS",
+        "goShort": "JE PARS À"
+      },
+      "pick": "Choisissez votre langue",
+      "announce": "J'apprends {language}, je pars à {city}",
+      "ctaCourses": {
+        "english": "Voir les cours d'anglais",
+        "french": "Voir les cours de français",
+        "german": "Voir les cours d'allemand",
+        "spanish": "Voir les cours d'espagnol",
+        "turkish": "Voir les cours de turc"
+      },
+      "pairs": {
+        "english": {
+          "board": "L'ANGLAIS",
+          "city": "LONDRES",
+          "spoken": "l'anglais",
+          "cityName": "Londres"
+        },
+        "french": {
+          "board": "LE FRANÇAIS",
+          "city": "PARIS",
+          "spoken": "le français",
+          "cityName": "Paris"
+        },
+        "german": {
+          "board": "L'ALLEMAND",
+          "city": "BERLIN",
+          "spoken": "l'allemand",
+          "cityName": "Berlin"
+        },
+        "spanish": {
+          "board": "L'ESPAGNOL",
+          "city": "BARCELONE",
+          "spoken": "l'espagnol",
+          "cityName": "Barcelone"
+        },
+        "turkish": {
+          "board": "LE TURC",
+          "city": "ISTANBUL",
+          "spoken": "le turc",
+          "cityName": "Istanbul"
+        }
+      },
+      "level": "Niveau estimé",
+      "groups": "Groupes",
+      "batna": "BATNA",
+      "caption": "Votre rêve commence ici — à Batna.",
+      "discover": "Découvrir le centre",
+      "pickLabel": "Langue du parcours"
+    },
+    "stats": {
+      "instagram": "abonnés Instagram",
+      "poles": "pôles",
+      "languages": "langues",
+      "levels": "niveaux",
+      "levelsValue": "A1 → C1"
+    },
+    "poles": {
+      "muted": "Deux pôles,",
+      "strong": "un même objectif.",
+      "helper": "Deux équipes et deux numéros, pour un seul projet : le vôtre.",
+      "expand": "Déplier",
+      "languages": {
+        "title": "Cours de langues",
+        "description": "Anglais, français, allemand, espagnol, turc — du A1 au C1.",
+        "facts": {
+          "smallGroups": "Petits groupes",
+          "audience": "Adultes & ados",
+          "onsite": "En présentiel"
+        },
+        "cta": "Voir les cours",
+        "teaser": "5 langues, du A1 au C1."
+      },
+      "abroad": {
+        "title": "Études à l'étranger",
+        "description": "On prépare votre dossier, vous préparez votre avenir.",
+        "steps": {
+          "orientation": "Orientation",
+          "file": "Dossier",
+          "applications": "Candidatures",
+          "visa": "Visa"
+        },
+        "stepsLabel": "Les étapes",
+        "cta": "Être accompagné",
+        "teaser": "France, Allemagne, Turquie, Canada."
+      }
+    },
+    "languageNames": {
+      "english": "Anglais",
+      "french": "Français",
+      "german": "Allemand",
+      "spanish": "Espagnol",
+      "turkish": "Turc"
+    },
+    "audiences": {
+      "adults": "Adultes",
+      "teens": "Ados",
+      "both": "Adultes & ados"
+    },
+    "catalog": {
+      "muted": "Choisissez",
+      "strong": "votre langue.",
+      "cta": "Voir le cours",
+      "prev": "Langue précédente",
+      "next": "Langue suivante",
+      "carouselLabel": "Catalogue des langues",
+      "slideLabel": "{index} sur {total}",
+      "descriptions": {
+        "english": "Pour les études, le travail et les voyages.",
+        "french": "Pour réussir ses études et ses démarches en français.",
+        "german": "Pour préparer le Studienkolleg et la vie en Allemagne.",
+        "spanish": "Pour voyager, échanger et s'ouvrir de nouvelles portes.",
+        "turkish": "Pour étudier en Turquie et s'y sentir chez soi."
+      },
+      "drag": "Glisser",
+      "light": "Groupes",
+      "featured": "Le plus demandé",
+      "formats": {
+        "groups": "Groupes",
+        "intensive": "Intensif",
+        "teens": "Ados"
+      },
+      "schedules": {
+        "english": "Sam. et mar., 17 h",
+        "french": "Dim. et mer., 9 h",
+        "german": "Sam. et mar., 9 h",
+        "spanish": "Lun. et jeu., 9 h",
+        "turkish": "Sam. et mer., 17 h"
+      },
+      "landmarks": {
+        "english": "Big Ben, Londres",
+        "french": "La tour Eiffel, Paris",
+        "german": "La porte de Brandebourg, Berlin",
+        "spanish": "La Sagrada Família, Barcelone",
+        "turkish": "La tour de Galata, Istanbul"
+      },
+      "cardLabel": "Cours {language} — niveaux {from} à {to}",
+      "scheduleLabel": "Horaires",
+      "nameLower": {
+        "english": "d'anglais",
+        "french": "de français",
+        "german": "d'allemand",
+        "spanish": "d'espagnol",
+        "turkish": "de turc"
+      }
+    },
+    "countries": {
+      "france": "France",
+      "germany": "Allemagne",
+      "turkey": "Turquie",
+      "canada": "Canada"
+    },
+    "programs": {
+      "licence": "Licence",
+      "master": "Master",
+      "studienkolleg": "Studienkolleg",
+      "dec": "DEC",
+      "bachelor": "Bachelor"
+    },
+    "studyAbroad": {
+      "muted": "Votre dossier,",
+      "strong": "de A à Z.",
+      "howTitle": "Comment ça marche",
+      "steps": {
+        "orientation": {
+          "title": "Orientation",
+          "text": "Choix du pays, du programme et de l'université."
+        },
+        "file": {
+          "title": "Dossier",
+          "text": "Documents, traductions et lettre de motivation."
+        },
+        "applications": {
+          "title": "Candidatures",
+          "text": "Campus France et dépôts auprès des établissements."
+        },
+        "visa": {
+          "title": "Visa",
+          "text": "Préparation de l'entretien et du dossier visa."
+        }
+      },
+      "routeLabel": "Départ d'Alger vers {city}",
+      "ctaTitle": "Un projet d'études à l'étranger ?",
+      "ctaText": "Parlez-en à notre pôle Études à l'étranger.",
+      "cta": "Être accompagné"
+    },
+    "why": {
+      "muted": "Plus qu'une",
+      "strong": "",
+      "cells": {
+        "smallGroups": {
+          "title": "Petits groupes",
+          "text": "Plus de temps de parole pour chacun."
+        },
+        "teachers": {
+          "title": "Enseignants qualifiés",
+          "text": "Des professeurs expérimentés et à l'écoute."
+        },
+        "schedule": {
+          "title": "Horaires adaptés",
+          "text": "En semaine comme le week-end."
+        },
+        "progress": {
+          "title": "Suivi du niveau",
+          "text": "Un test à l'entrée, un bilan à chaque niveau."
+        }
+      },
+      "statText": "personnes suivent Imagine sur Instagram.",
+      "accent": "école."
+    },
+    "test": {
+      "muted": "Quel est",
+      "strong": "votre niveau ?",
+      "cta": "Commencer le test",
+      "badgeLabel": "Niveau estimé",
+      "facts": {
+        "questions": "10 questions",
+        "minutes": "5 minutes",
+        "result": "Résultat immédiat"
+      }
+    },
+    "booking": {
+      "muted": "Réservez",
+      "strong": "votre place.",
+      "text": "Laissez vos coordonnées, notre équipe vous rappelle.",
+      "form": {
+        "name": "Nom complet",
+        "phone": "Téléphone",
+        "phoneHelp": "Ex. 0560 12 34 56",
+        "pole": "Pôle",
+        "poleLanguages": "Cours de langues",
+        "poleAbroad": "Études à l'étranger",
+        "interest": "Langue ou destination (facultatif)",
+        "submit": "Envoyer ma demande",
+        "success": "Merci ! Notre équipe vous rappelle très vite.",
+        "sendAnother": "Envoyer une autre demande",
+        "errors": {
+          "nameRequired": "Indiquez votre nom complet.",
+          "phoneRequired": "Indiquez votre numéro de téléphone.",
+          "phoneInvalid": "Numéro algérien attendu : 05, 06 ou 07 suivi de 8 chiffres."
+        },
+        "sending": "Envoi…",
+        "phoneValid": "Numéro valide"
+      },
+      "branch": {
+        "address": "Adresse",
+        "hours": "Horaires",
+        "addressPending": "Adresse à confirmer",
+        "hoursPending": "Horaires à confirmer",
+        "directions": "Itinéraire",
+        "call": "Appeler"
+      },
+      "whatsapp": "Écrire sur WhatsApp"
+    },
+    "departures": {
+      "muted": "Une langue aujourd'hui,",
+      "strong": "un départ demain.",
+      "text": "Quatre destinations, un même accompagnement : de l'orientation jusqu'au visa.",
+      "columns": {
+        "code": "Vers",
+        "city": "Ville",
+        "programs": "Programmes"
+      },
+      "boardLabel": "Destinations accompagnées par Imagine Center"
+    }
+  },
+  "placementTest": {
+    "metaTitle": "Test de niveau",
+    "topbar": {
+      "home": "Retour à l'accueil",
+      "quit": "Quitter",
+      "progressLabel": "Progression du test"
+    },
+    "quit": {
+      "title": "Quitter le test ?",
+      "text": "Votre progression reste enregistrée sur cet appareil : vous pourrez reprendre plus tard.",
+      "confirm": "Quitter",
+      "cancel": "Continuer le test"
+    },
+    "intro": {
+      "muted": "Quel est",
+      "strong": "votre niveau ?",
+      "languageLabel": "Langue du test",
+      "soon": "Bientôt",
+      "soonTooltip": "Ce test sera bientôt disponible.",
+      "languages": {
+        "english": "English",
+        "french": "Français",
+        "german": "Deutsch",
+        "spanish": "Español",
+        "turkish": "Türkçe"
+      },
+      "facts": {
+        "questions": "10 questions",
+        "minutes": "≈ 5 minutes",
+        "result": "Résultat immédiat"
+      },
+      "skillsLabel": "Compétences évaluées",
+      "start": "Commencer le test",
+      "resume": "Reprendre le test",
+      "hint": "Astuce : utilisez <keys>A–D</keys> et <enter>Entrée</enter>.",
+      "note": "Niveau estimé — confirmé par un court entretien oral au centre.",
+      "resumeNote": "Vous vous êtes arrêté à la question {n} sur {total}.",
+      "restart": "Recommencer"
+    },
+    "skills": {
+      "grammar": "Grammaire",
+      "vocabulary": "Vocabulaire",
+      "reading": "Compréhension"
+    },
+    "question": {
+      "counter": "Question {n} / {total}",
+      "live": "Question {n} sur {total}",
+      "optionsLabel": "Réponses",
+      "passageLabel": "Texte",
+      "back": "Retour",
+      "next": "Suivant",
+      "seeResult": "Voir mon résultat"
+    },
+    "result": {
+      "eyebrow": "Votre niveau estimé",
+      "scoreLabel": "Score pondéré",
+      "correct": "{correct} bonnes réponses sur {total}",
+      "levels": {
+        "A1": {
+          "name": "Débutant",
+          "description": "Vous comprenez et utilisez des expressions familières et très simples."
+        },
+        "A2": {
+          "name": "Élémentaire",
+          "description": "Vous échangez sur des sujets simples et habituels du quotidien."
+        },
+        "B1": {
+          "name": "Intermédiaire",
+          "description": "Vous gérez la plupart des situations du quotidien."
+        },
+        "B2": {
+          "name": "Intermédiaire avancé",
+          "description": "Vous discutez avec aisance et comprenez des textes complexes."
+        },
+        "C1": {
+          "name": "Avancé",
+          "description": "Vous vous exprimez couramment et avec précision, même dans des contextes exigeants."
+        }
+      },
+      "skillsTitle": "Par compétence",
+      "courseLabel": "Cours recommandé",
+      "courseName": "Anglais {level}",
+      "onsite": "En présentiel",
+      "courseCta": "Voir le cours",
+      "bookMuted": "Réservez",
+      "bookStrong": "votre place.",
+      "bookText": "Laissez vos coordonnées : notre équipe vous rappelle pour fixer l'entretien oral.",
+      "restart": "Recommencer",
+      "whatsapp": "Recevoir mon résultat sur WhatsApp",
+      "whatsappMessage": "Bonjour Imagine Center, j'ai passé le test de niveau d'anglais sur votre site : niveau estimé {level} ({score} %). Je souhaite réserver ma place.",
+      "note": "Niveau estimé. Un entretien oral au centre confirme votre niveau.",
+      "skipHint": "Cliquez pour passer l'animation"
+    }
+  },
+  "dashboard": {
+    "searchLabel": "Rechercher",
+    "searchPlaceholder": "Étudiant, groupe, téléphone…",
+    "accountLabel": "Compte administrateur",
+    "accountInitials": "IC",
+    "overview": {
+      "greetingMuted": "Bonjour,",
+      "greetingStrong": "voici votre centre aujourd'hui.",
+      "period": {
+        "label": "Période",
+        "month": "Ce mois",
+        "quarter": "3 mois",
+        "half": "6 mois"
+      },
+      "newStudent": {
+        "cta": "Nouvel étudiant",
+        "title": "Nouvel étudiant",
+        "description": "Ajout rapide. Démo : rien n'est enregistré.",
+        "firstName": "Prénom",
+        "lastName": "Nom",
+        "phone": "Téléphone",
+        "group": "Groupe",
+        "submit": "Ajouter l'étudiant",
+        "cancel": "Annuler",
+        "toast": "{name} ajouté au groupe {group} (démo)",
+        "required": "Prénom et nom requis."
+      },
+      "lead": {
+        "title": "Nouveau prospect",
+        "text": "Test de niveau terminé : anglais {level}, {score} %",
+        "cta": "Voir les prospects",
+        "dismiss": "Masquer"
+      },
+      "insights": {
+        "label": "À traiter",
+        "unpaidTitle": "{count, plural, =0 {Tous les paiements sont à jour} one {# étudiant a un paiement en attente} other {# étudiants ont un paiement en attente}}",
+        "unpaidText": "{amount} à récupérer ce mois-ci",
+        "unpaidCta": "Voir les impayés",
+        "riskTitle": "{count, plural, =0 {Aucun étudiant à risque} one {# étudiant risque d'abandonner} other {# étudiants risquent d'abandonner}}",
+        "riskText": "2 absences ou plus sur les 4 dernières séances",
+        "riskCta": "Les contacter",
+        "nextTitle": "{count, plural, =0 {Aucun étudiant en fin de niveau} one {# étudiant termine son niveau} other {# étudiants terminent leur niveau}}",
+        "nextText": "Proposez-leur le niveau suivant",
+        "nextCta": "Voir la liste"
+      },
+      "kpis": {
+        "collected": {
+          "month": "Encaissé ce mois",
+          "quarter": "Encaissé sur 3 mois",
+          "half": "Encaissé sur 6 mois"
+        },
+        "vsPrevious": "vs période précédente",
+        "noComparison": "Pas de période précédente",
+        "active": "Étudiants actifs",
+        "newThisMonth": "+{count} ce mois",
+        "outstanding": "Reste à encaisser",
+        "outstandingStudents": "{count} étudiants",
+        "atRisk": "Étudiants à risque",
+        "atRiskSub": "≥ 2 absences récentes",
+        "open": "Ouvrir"
+      },
+      "revenue": {
+        "title": "Encaissements",
+        "collected": "Encaissé",
+        "expected": "Attendu",
+        "rate": "{percent} de l'attendu encaissé",
+        "tableCaption": "Encaissé et attendu par mois"
+      },
+      "sources": {
+        "title": "Sources d'inscription",
+        "takeaway": "{source} apporte {percent} de vos inscriptions.",
+        "students": "{count} étudiants",
+        "names": {
+          "instagram": "Instagram",
+          "facebook": "Facebook",
+          "wordOfMouth": "Bouche-à-oreille",
+          "walkIn": "Passage au centre",
+          "onlineTest": "Test en ligne"
+        }
+      },
+      "schedule": {
+        "title": "Planning de la semaine",
+        "today": "Aujourd'hui",
+        "empty": "Aucun cours ce jour-là.",
+        "count": "{count, plural, =0 {Aucun cours} one {# cours} other {# cours}}",
+        "with": "avec {teacher}"
+      },
+      "nextLevel": {
+        "title": "Niveau suivant",
+        "description": "Étudiants qui terminent leur niveau",
+        "sessions": "{done}/{total} séances",
+        "cta": "Inscrire au niveau suivant",
+        "done": "Inscrit",
+        "toast": "{name} inscrit en {level} (démo)",
+        "undo": "Annuler",
+        "empty": "Aucun étudiant en fin de niveau pour le moment."
+      },
+      "recent": {
+        "title": "Derniers paiements",
+        "seeAll": "Voir tout",
+        "columns": {
+          "student": "Étudiant",
+          "group": "Groupe",
+          "amount": "Montant",
+          "method": "Moyen",
+          "date": "Date",
+          "status": "Statut"
+        },
+        "methods": {
+          "cash": "Espèces",
+          "ccp": "CCP",
+          "baridimob": "BaridiMob"
+        },
+        "status": {
+          "paid": "Payé",
+          "partial": "Partiel",
+          "unpaid": "Impayé"
+        }
+      },
+      "atRiskEmpty": "Aucun étudiant à risque cette semaine.",
+      "group": "{language} {level}",
+      "sections": {
+        "todo": "À traiter",
+        "today": "Aujourd'hui",
+        "finances": "Finances",
+        "students": "Élèves",
+        "activity": "Activité récente"
+      },
+      "disclosure": {
+        "show": "Afficher",
+        "hide": "Masquer",
+        "nextLevelSummary": "{count, plural, =0 {Aucun étudiant} one {# étudiant} other {# étudiants}} en fin de niveau",
+        "sourcesSummary": "{source} en tête avec {percent}",
+        "recentSummary": "Dernier paiement {when}"
+      },
+      "todayCta": "Faire l'appel"
+    },
+    "payments": {
+      "titleMuted": "Paiements",
+      "titleStrong": "de {month}.",
+      "export": "Exporter (Excel)",
+      "record": "Enregistrer un paiement",
+      "summary": {
+        "expected": "Attendu",
+        "collected": "Encaissé",
+        "remaining": "Reste à encaisser",
+        "rate": "{percent} encaissés"
+      },
+      "status": {
+        "all": "Tous",
+        "paid": "Payés",
+        "partial": "Partiels",
+        "unpaid": "Impayés"
+      },
+      "statusOne": {
+        "paid": "Payé",
+        "partial": "Partiel",
+        "unpaid": "Impayé"
+      },
+      "search": "Nom ou téléphone",
+      "searchLabel": "Rechercher un étudiant",
+      "group": "Groupe",
+      "allGroups": "Tous les groupes",
+      "month": "Mois",
+      "reset": "Réinitialiser",
+      "removeFilter": "Retirer le filtre {label}",
+      "filtersLabel": "Filtres",
+      "columns": {
+        "student": "Étudiant",
+        "group": "Groupe",
+        "amount": "Montant",
+        "paid": "Payé",
+        "remaining": "Reste",
+        "due": "Échéance",
+        "status": "Statut",
+        "actions": "Actions"
+      },
+      "overdue": "Retard {days} j",
+      "selectAll": "Tout sélectionner",
+      "selectRow": "Sélectionner {name}",
+      "remind": "Rappel WhatsApp à {name}",
+      "collect": "Encaisser",
+      "open": "Ouvrir la fiche de {name}",
+      "showMore": "Afficher plus",
+      "countShown": "{shown} sur {total}",
+      "empty": {
+        "all": "Aucun paiement pour ces filtres.",
+        "paid": "Aucun paiement complet pour l'instant.",
+        "partial": "Aucun paiement partiel.",
+        "unpaid": "Tout est encaissé ce mois-ci."
+      },
+      "bulk": {
+        "selected": "{count, plural, one {# sélectionné} other {# sélectionnés}}",
+        "copy": "Copier le message de rappel",
+        "copied": "Message de rappel copié",
+        "export": "Exporter la sélection",
+        "clear": "Désélectionner"
+      },
+      "reminder": "Bonjour {name}, ici Imagine Center. Petit rappel : il reste {amount} à régler pour le mois de {month} (échéance le {due}). Merci et à bientôt !",
+      "reminderBulk": "Bonjour, ici Imagine Center. Petit rappel : votre paiement du mois de {month} est en attente (échéance le {due}). Vous pouvez régler au centre, par CCP ou BaridiMob. Merci !",
+      "sheet": {
+        "current": "Ce mois-ci",
+        "due": "Dû",
+        "paid": "Payé",
+        "remaining": "Reste",
+        "history": "Historique",
+        "call": "Appeler",
+        "whatsapp": "WhatsApp",
+        "collect": "Encaisser",
+        "receipt": "Reçu",
+        "close": "Fermer"
+      },
+      "dialog": {
+        "title": "Enregistrer un paiement",
+        "student": "Étudiant",
+        "studentPlaceholder": "Rechercher un étudiant…",
+        "noStudent": "Aucun étudiant trouvé.",
+        "month": "Mois",
+        "amount": "Montant",
+        "amountHelp": "Maximum {max}",
+        "method": "Moyen de paiement",
+        "date": "Date",
+        "submit": "Enregistrer",
+        "cancel": "Annuler",
+        "errors": {
+          "student": "Choisissez un étudiant.",
+          "amount": "Montant entre 1 et {max}.",
+          "nothingDue": "Rien à encaisser pour ce mois."
+        }
+      },
+      "toast": {
+        "recorded": "{amount} encaissés pour {name}",
+        "undo": "Annuler"
+      },
+      "methods": {
+        "cash": "Espèces",
+        "ccp": "CCP",
+        "baridimob": "BaridiMob"
+      },
+      "receipt": {
+        "title": "Reçu de paiement",
+        "number": "Reçu n°",
+        "date": "Date",
+        "student": "Étudiant",
+        "group": "Groupe",
+        "month": "Mois",
+        "amount": "Montant",
+        "method": "Moyen de paiement",
+        "thanks": "Merci pour votre confiance.",
+        "print": "Imprimer",
+        "close": "Fermer"
+      },
+      "csv": {
+        "student": "Étudiant",
+        "phone": "Téléphone",
+        "group": "Groupe",
+        "month": "Mois",
+        "due": "Montant dû",
+        "paid": "Payé",
+        "remaining": "Reste",
+        "dueDate": "Échéance",
+        "status": "Statut",
+        "method": "Moyen",
+        "paidAt": "Payé le"
+      }
+    },
+    "attendance": {
+      "titleMuted": "Présences",
+      "titleStrong": "de la semaine.",
+      "rollCall": "Faire l'appel",
+      "noSessionToday": "Pas de séance aujourd'hui pour ce groupe.",
+      "groupsLabel": "Groupes",
+      "summary": {
+        "rate": "Taux de présence",
+        "sessions": "Séances",
+        "sessionsValue": "{done}/{total}",
+        "teacher": "Enseignant",
+        "next": "Prochaine séance",
+        "nextValue": "{day} · {time}",
+        "room": "{room}"
+      },
+      "atRisk": {
+        "title": "À contacter",
+        "description": "{count, plural, =0 {Aucun étudiant} one {# étudiant} other {# étudiants}} avec 2 absences ou plus sur les 4 dernières séances",
+        "thisGroup": "Ce groupe",
+        "allGroups": "Tous les groupes",
+        "absences": "{count} absences sur 4",
+        "lastSeen": "Dernière présence {when}",
+        "never": "Aucune présence récente",
+        "whatsapp": "WhatsApp",
+        "markContacted": "Marquer comme contacté",
+        "contacted": "Contacté",
+        "empty": "Aucun étudiant à risque dans ce groupe. Tout va bien.",
+        "message": "Bonjour {name}, ici Imagine Center. Nous avons remarqué votre absence aux dernières séances de {group}. Tout va bien ? Nous serions ravis de vous revoir bientôt — n'hésitez pas à nous dire si nous pouvons vous aider.",
+        "toast": "{name} marqué comme contacté",
+        "undo": "Annuler"
+      },
+      "grid": {
+        "title": "Feuille de présence",
+        "student": "Étudiant",
+        "rate": "Taux",
+        "streak": "Absences répétées",
+        "statuses": {
+          "present": "Présent",
+          "absent": "Absent",
+          "late": "En retard"
+        },
+        "cellLabel": "{name}, {date} : {status}. Cliquer pour changer.",
+        "today": "Aujourd'hui",
+        "empty": "Aucune séance enregistrée pour ce groupe."
+      },
+      "roll": {
+        "title": "Appel",
+        "marked": "{count}/{total} marqués",
+        "allPresent": "Tout présent",
+        "shortcuts": "Raccourcis : P présent · A absent · R retard",
+        "submit": "Valider l'appel",
+        "cancel": "Annuler",
+        "toast": "Appel enregistré · {present} présents, {absent} absents, {late} en retard",
+        "undo": "Annuler"
+      }
+    },
+    "command": {
+      "trigger": "Rechercher…",
+      "shortcut": "⌘K",
+      "placeholder": "Rechercher un étudiant, un groupe, une page…",
+      "empty": "Aucun résultat pour cette recherche.",
+      "groups": {
+        "pages": "Pages",
+        "actions": "Actions",
+        "students": "Étudiants",
+        "classGroups": "Groupes"
+      },
+      "actions": {
+        "recordPayment": "Enregistrer un paiement",
+        "rollCall": "Faire l'appel",
+        "unpaid": "Voir les impayés"
+      },
+      "hint": "Entrée pour ouvrir · Échap pour fermer",
+      "label": "Palette de commandes"
+    }
+  },
+  "portal": {
+    "title": "Espace étudiant",
+    "presentation": {
+      "titleMuted": "Tout leur parcours,",
+      "titleStrong": "dans leur poche.",
+      "languages": [
+        "Le prochain cours, la salle et l'enseignant, avec un compte à rebours.",
+        "Le niveau et la présence, séance après séance.",
+        "Le reste à payer et les supports de cours, protégés en lecture seule."
+      ],
+      "abroad": [
+        "Le dossier étape par étape, du premier rendez-vous au visa.",
+        "Les documents à fournir, avec les remarques de la conseillère.",
+        "Une conversation directe avec la conseillère."
+      ],
+      "personaLabel": "Profil de démonstration",
+      "personas": {
+        "languages": {
+          "name": "Yasmine",
+          "role": "Langues"
+        },
+        "abroad": {
+          "name": "Karim",
+          "role": "Étranger"
+        }
+      }
+    },
+    "statusBar": {
+      "time": "9:41"
+    },
+    "profile": {
+      "open": "Ouvrir le profil",
+      "persona": "Profil de démonstration",
+      "language": "Langue"
+    },
+    "seeAll": "Tout voir",
+    "details": "Détails",
+    "close": "Fermer",
+    "isNew": "Nouveau",
+    "today": "Aujourd'hui",
+    "home": {
+      "greeting": "Salut, {name}",
+      "languagesLine": "Prête pour le cours d'aujourd'hui ?",
+      "abroadLine": "Votre départ se prépare.",
+      "notifications": "Annonces, {count, plural, =0 {aucune non lue} one {# non lue} other {# non lues}}",
+      "weekLabel": "Jours de la semaine",
+      "hasClass": "cours prévu",
+      "nextClass": "Prochain cours",
+      "classOn": "Cours du {day}",
+      "noClass": "Pas de cours ce jour",
+      "nextOn": "Prochain cours {day} à {time}",
+      "countdown": "Dans {hours} h {minutes}",
+      "countdownA11y": "Le cours commence dans {hours} heures et {minutes} minutes",
+      "pastClass": "Séance passée",
+      "teacher": "Enseignant",
+      "level": {
+        "title": "Mon niveau",
+        "progress": "{done}/{total} séances",
+        "next": "Vers {level}"
+      },
+      "presence": {
+        "title": "Présence",
+        "sub": "8 dernières séances"
+      },
+      "payment": {
+        "title": "Paiement",
+        "remaining": "Reste {amount}",
+        "due": "Échéance le {date}",
+        "overdue": "Échéance dépassée le {date}",
+        "paid": "{month} réglé",
+        "paidSub": "Merci, tout est en ordre."
+      },
+      "announcements": "Annonces",
+      "pass": {
+        "from": "Alger",
+        "to": "Paris",
+        "program": "Master Informatique",
+        "intake": "Rentrée {date}",
+        "step": "Étape {current} sur {total}",
+        "departure": "Départ",
+        "arrival": "Arrivée",
+        "programLabel": "Programme",
+        "intakeLabel": "Rentrée"
+      },
+      "nextStep": "Prochaine étape",
+      "nextStepTitle": "Compléter vos documents",
+      "missing": "{count, plural, one {# document manquant} other {# documents manquants}}",
+      "seeDocuments": "Voir les documents",
+      "advisor": "Votre conseillère",
+      "appointment": "Prochain rendez-vous",
+      "appointmentAt": "{date} à {time}",
+      "whatsapp": "WhatsApp"
+    },
+    "announcements": {
+      "title": "Annonces",
+      "unread": "Non lue",
+      "items": {
+        "exam": {
+          "title": "Examen de fin de niveau le 12 décembre",
+          "body": "L'examen écrit aura lieu en salle 1 à 17 h. Apportez une pièce d'identité. La partie orale se fera la semaine suivante."
+        },
+        "speakingClub": {
+          "title": "Nouveau club de conversation",
+          "body": "Chaque jeudi de 18 h à 19 h, ouvert à tous les niveaux B1 et B2. Inscription gratuite à l'accueil."
+        },
+        "holiday": {
+          "title": "Fermeture le 1er novembre",
+          "body": "Le centre sera fermé pour la fête du 1er Novembre. Les cours reprennent normalement le lendemain."
+        },
+        "books": {
+          "title": "Les manuels B1 sont arrivés",
+          "body": "Récupérez votre exemplaire à l'accueil avant votre prochain cours."
+        }
+      }
+    },
+    "courses": {
+      "titleMuted": "Mes",
+      "titleStrong": "cours.",
+      "weeks": {
+        "label": "Semaine affichée",
+        "this": "Cette semaine",
+        "next": "Semaine prochaine"
+      },
+      "empty": "Aucun cours cette semaine.",
+      "recent": "Dernières séances",
+      "statuses": {
+        "present": "Présent",
+        "absent": "Absent",
+        "late": "Retard"
+      },
+      "group": {
+        "title": "Mon groupe",
+        "teacher": "Enseignant",
+        "schedule": "Horaires",
+        "classmates": "{count} camarades",
+        "objectives": "Objectifs du niveau {level}"
+      },
+      "objectives": [
+        "Parler de ses expériences et de ses projets avec le present perfect.",
+        "Comprendre l'essentiel d'une conversation sur un sujet familier.",
+        "Écrire un e-mail ou un court texte clair et organisé."
+      ]
+    },
+    "library": {
+      "titleMuted": "Ma",
+      "titleStrong": "bibliothèque.",
+      "search": "Rechercher un document",
+      "filters": {
+        "label": "Type de document",
+        "all": "Tous",
+        "pdf": "PDF",
+        "book": "Livres"
+      },
+      "types": {
+        "pdf": "PDF",
+        "book": "Livre"
+      },
+      "pages": "{count} pages",
+      "size": "{size} Mo",
+      "added": "ajouté {when}",
+      "empty": "Aucun document ne correspond.",
+      "open": "Ouvrir {title}",
+      "reader": {
+        "readOnly": "Lecture seule",
+        "page": "{current} / {total}",
+        "notice": "Ce document est réservé aux étudiants d'Imagine Center.",
+        "watermark": "{name} · Imagine Center",
+        "level": "Niveau {level}",
+        "preview": "Aperçu des pages {from} à {to}"
+      }
+    },
+    "payments": {
+      "titleMuted": "Mes",
+      "titleStrong": "paiements.",
+      "paidOf": "{paid} payés sur {due}",
+      "remaining": "Reste à payer",
+      "due": "Échéance",
+      "info": "Réglez à l'accueil du centre (espèces, CCP ou BaridiMob).",
+      "history": "Historique",
+      "statuses": {
+        "paid": "Réglé",
+        "partial": "Partiel",
+        "unpaid": "À régler"
+      },
+      "openReceipt": "Reçu de {month}"
+    },
+    "file": {
+      "titleMuted": "Mon",
+      "titleStrong": "dossier.",
+      "status": {
+        "done": "Terminé",
+        "current": "En cours",
+        "upcoming": "À venir"
+      },
+      "toConfirm": "Date à confirmer",
+      "steps": {
+        "orientation": {
+          "title": "Orientation",
+          "items": {
+            "meeting": "Premier rendez-vous avec la conseillère",
+            "shortlist": "Choix de quatre universités"
+          }
+        },
+        "file": {
+          "title": "Dossier",
+          "items": {
+            "campus": "Compte Études en France créé",
+            "cv": "CV et projet d'études rédigés",
+            "fee": "Frais de dossier réglés"
+          }
+        },
+        "applications": {
+          "title": "Candidatures",
+          "items": {
+            "submitted": "Candidatures envoyées",
+            "documents": "Documents complémentaires",
+            "interview": "Entretien pédagogique"
+          }
+        },
+        "visa": {
+          "title": "Visa",
+          "items": {
+            "appointment": "Rendez-vous consulaire",
+            "housing": "Logement et billet d'avion"
+          }
+        }
+      }
+    },
+    "documents": {
+      "titleMuted": "Mes",
+      "titleStrong": "documents.",
+      "progress": "{done} / {total} documents validés",
+      "items": {
+        "passport": "Passeport",
+        "bac": "Diplôme du bac",
+        "transcripts": "Relevés de notes",
+        "motivation": "Lettre de motivation",
+        "translations": "Traductions certifiées",
+        "languageCert": "Attestation de niveau de langue"
+      },
+      "status": {
+        "validated": "Validé",
+        "review": "À revoir",
+        "missing": "Manquant",
+        "pending": "En vérification"
+      },
+      "notes": {
+        "motivation": "Ajoutez un paragraphe sur votre projet professionnel."
+      },
+      "upload": "Téléverser",
+      "sheet": {
+        "title": "Téléverser un document",
+        "zone": "Glissez votre fichier ici",
+        "zoneTap": "ou touchez pour le choisir",
+        "formats": "PDF, JPG ou PNG, 10 Mo maximum.",
+        "uploading": "Envoi en cours",
+        "sent": "{name} envoyé pour vérification",
+        "undo": "Annuler",
+        "cancel": "Annuler"
+      }
+    },
+    "messages": {
+      "titleMuted": "Mes",
+      "titleStrong": "messages.",
+      "role": "Conseillère études à l'étranger",
+      "placeholder": "Écrire un message",
+      "send": "Envoyer",
+      "read": "Lu",
+      "sent": "Envoyé",
+      "thread": {
+        "m1": "Bonjour Karim, votre candidature à Paris-Saclay a bien été enregistrée. Il manque encore les traductions certifiées et l'attestation de langue.",
+        "m2": "Merci Lina ! Je dépose les traductions chez le traducteur lundi.",
+        "m3": "Parfait. Pour la lettre de motivation, ajoutez un paragraphe sur votre projet professionnel, j'ai laissé une remarque dans vos documents.",
+        "m4": "D'accord, je vous l'envoie avant notre rendez-vous de mercredi."
+      }
+    },
+    "loading": "Chargement"
+  }
+}

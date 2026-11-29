@@ -1,0 +1,713 @@
+/*
+ * Imagine Center — design tokens · "Soft Tactile Monochrome".
+ * Single source of truth for color, type, shape, depth and motion.
+ * Components reference these tokens only — never raw hex values.
+ * Reference: /DESIGN.md (and the visual references in /ref).
+ */
+
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------ */
+/* 1. Brand primitives                                                 */
+/* ------------------------------------------------------------------ */
+@theme {
+  /* Neutrals — 60% */
+  --color-canvas: #eeeff2;
+  --color-surface: #ffffff;
+  --color-surface-inset: #f5f6f8;
+  --color-line: #e6e8ec;
+
+  /* Ink — 30% */
+  --color-ink-900: #0e1220;
+  --color-ink-800: #1a1f2e;
+  --color-ink-600: #4a5063;
+  /* Muted text. Darkened from #9097A8 so it passes 3:1 (large text) on canvas and white. */
+  --color-ink-400: #7d8498;
+  /* Non-text neutral (chart series, decorative strokes) — never for text. */
+  --color-ink-300: #9097a8;
+  --color-ink-200: #c9cdd6;
+
+  /* Imagine Blue — 10% */
+  --color-brand: #3550dc;
+  --color-brand-hover: #2b44c4;
+  --color-brand-50: #eef1fd;
+  --color-brand-tile-top: #4361e8;
+  --color-brand-deep: #1e3594;
+  /* Sky — secondary card color (blue-100) */
+  --color-sky: #dce2fb;
+  --color-blue-100: #dce2fb;
+
+  /* Status — small doses. base (icons, dots) · tint (10% pill bg) · ink (AA text on tint) */
+  --color-success: #16a36b;
+  --color-success-tint: rgb(22 163 107 / 0.1);
+  --color-success-ink: #0e7a4f;
+  --color-warning: #d98a0b;
+  --color-warning-tint: rgb(217 138 11 / 0.1);
+  --color-warning-ink: #8f5a05;
+  --color-danger: #e0344b;
+  --color-danger-tint: rgb(224 52 75 / 0.1);
+  --color-danger-ink: #b51f33;
+
+  /* Scrim for sheets/dialogs — ink, no blur */
+  --color-overlay: rgb(14 18 32 / 0.32);
+
+  /* Typography — one grotesk + one accent; switched per direction below */
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-accent: var(--font-instrument-serif), ui-serif, Georgia, serif;
+
+  /* Shape — the only radii allowed */
+  --radius-*: initial;
+  --radius-input: 12px;
+  --radius-card: 20px;
+  --radius-tile: 28px;
+  --radius-sheet: 40px;
+  --radius-pill: 999px;
+
+  /* Depth — soft, layered, low opacity */
+  --shadow-*: initial;
+  --shadow-soft: 0 1px 2px rgb(14 18 32 / 0.04), 0 8px 24px -12px rgb(14 18 32 / 0.1);
+  --shadow-float: 0 2px 4px rgb(14 18 32 / 0.04), 0 24px 48px -24px rgb(14 18 32 / 0.18);
+  --shadow-pressed: 0 1px 2px rgb(14 18 32 / 0.06);
+  --shadow-tile: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 20px 40px -20px rgb(14 18 32 / 0.45);
+  --shadow-tile-blue:
+    inset 0 1px 0 rgb(255 255 255 / 0.18), 0 20px 40px -20px rgb(53 80 220 / 0.45);
+
+  /* Drop shadow — for masked shapes (boarding passes) where box-shadow would be clipped */
+  --drop-shadow-soft: 0 8px 16px rgb(14 18 32 / 0.08);
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Layout */
+  --container-content: 1120px;
+}
+
+:root {
+  --duration-hover: 150ms;
+  --duration-ui: 220ms;
+  --duration-sheet: 320ms;
+  --duration-micro: 150ms;
+  --duration-slow: 500ms;
+  --duration-reveal: 600ms;
+  --duration-hero: 900ms;
+
+  --tracking-hero: -0.045em;
+  --tracking-display: -0.04em;
+  --tracking-h1: -0.035em;
+  --tracking-h2: -0.03em;
+  --tracking-h3: -0.02em;
+
+  /* Page frame: sheets are inset 12px from the viewport and 12px apart (8px on phones) */
+  --frame-gap: 8px;
+  --sidebar-width: 260px;
+  --phone-width: 390px;
+  --phone-height: 844px;
+
+  /* ---------------------------------------------------------------- */
+  /* 2. shadcn/ui semantic variables mapped onto the primitives        */
+  /* ---------------------------------------------------------------- */
+  --background: var(--color-canvas);
+  --foreground: var(--color-ink-900);
+  --card: var(--color-surface);
+  --card-foreground: var(--color-ink-900);
+  --popover: var(--color-surface);
+  --popover-foreground: var(--color-ink-900);
+  --primary: var(--color-brand);
+  --primary-foreground: var(--color-surface);
+  --primary-hover: var(--color-brand-hover);
+  --secondary: var(--color-surface);
+  --secondary-foreground: var(--color-ink-900);
+  --muted: var(--color-surface-inset);
+  --muted-foreground: var(--color-ink-600);
+  /* shadcn "accent" = subtle hover surface. Imagine Blue is `primary`/`brand`. */
+  --accent: var(--color-surface-inset);
+  --accent-foreground: var(--color-ink-900);
+  --destructive: var(--color-danger);
+  --border: var(--color-line);
+  --input: var(--color-line);
+  --ring: var(--color-brand);
+  --radius: var(--radius-input);
+
+  --chart-1: var(--color-brand);
+  --chart-2: var(--color-ink-900);
+  --chart-3: var(--color-ink-300);
+  --chart-4: var(--color-ink-200);
+
+  --sidebar: var(--color-surface);
+  --sidebar-foreground: var(--color-ink-600);
+  --sidebar-primary: var(--color-ink-900);
+  --sidebar-primary-foreground: var(--color-surface);
+  --sidebar-accent: var(--color-surface-inset);
+  --sidebar-accent-foreground: var(--color-ink-900);
+  --sidebar-border: var(--color-line);
+  --sidebar-ring: var(--color-brand);
+}
+
+@media (width >= 48rem) {
+  :root {
+    --frame-gap: 12px;
+  }
+}
+
+/* Arabic: switch families; negative Latin tracking breaks Arabic joining. */
+[dir='rtl'] {
+  --font-sans: var(--font-plex-arabic), var(--font-instrument-sans), ui-sans-serif, sans-serif;
+  --font-accent: var(--font-naskh-arabic), var(--font-instrument-serif), serif;
+  --tracking-hero: 0;
+  --tracking-display: 0;
+  --tracking-h1: 0;
+  --tracking-h2: 0;
+  --tracking-h3: 0;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-heading: var(--font-sans);
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. Type scale — desktop values from DESIGN.md, clamped down on phones */
+/* ------------------------------------------------------------------ */
+/* Hero display — the page's loudest type */
+@utility text-hero {
+  font-size: clamp(3rem, 8vw, 9.5rem);
+  line-height: 0.9;
+  font-weight: 500;
+  letter-spacing: var(--tracking-hero);
+}
+[dir='rtl'] .text-hero {
+  line-height: 1.12;
+}
+
+@utility text-display {
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: var(--tracking-display);
+}
+@utility text-h1 {
+  font-size: clamp(2.5rem, 4.6vw, 3.5rem);
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: var(--tracking-h1);
+}
+@utility text-h2 {
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: var(--tracking-h2);
+}
+@utility text-h3 {
+  font-size: clamp(1.5rem, 2.4vw, 1.75rem);
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: var(--tracking-h3);
+}
+@utility text-h4 {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  font-weight: 500;
+}
+@utility text-body-lg {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+@utility text-body {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+@utility text-small {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+@utility text-caption {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+/* The ONE serif italic accent phrase per page */
+@utility font-accent-italic {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+[dir='rtl'] .font-accent-italic {
+  font-style: normal;
+}
+
+/* Comfortable reading measure */
+@utility measure {
+  max-width: 65ch;
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. Surfaces, depth, motion                                          */
+/* ------------------------------------------------------------------ */
+@utility tile-dark {
+  background-image: linear-gradient(180deg, var(--color-ink-800) 0%, var(--color-ink-900) 100%);
+  background-color: var(--color-ink-900);
+  color: var(--color-surface);
+  box-shadow: var(--shadow-tile);
+}
+@utility tile-blue {
+  background-image: linear-gradient(
+    180deg,
+    var(--color-brand-tile-top) 0%,
+    var(--color-brand) 100%
+  );
+  background-color: var(--color-brand);
+  color: var(--color-surface);
+  box-shadow: var(--shadow-tile-blue);
+}
+
+/* Deep blue tile (landmark cards): brand → brand-deep, a step darker than tile-blue */
+@utility tile-deep {
+  background-image: linear-gradient(180deg, var(--color-brand) 0%, var(--color-brand-deep) 100%);
+  background-color: var(--color-brand-deep);
+  color: var(--color-surface);
+  box-shadow: var(--shadow-tile-blue);
+}
+
+/* Film grain (3%) for printed-poster surfaces */
+@utility grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+}
+
+/* Torn paper edge on top, straight elsewhere */
+@utility torn-top {
+  clip-path: polygon(
+    0% 14%,
+    4% 9%,
+    8% 13%,
+    13% 6%,
+    18% 11%,
+    23% 5%,
+    29% 10%,
+    34% 4%,
+    40% 9%,
+    45% 3%,
+    51% 8%,
+    57% 2%,
+    62% 8%,
+    68% 3%,
+    73% 9%,
+    79% 4%,
+    84% 10%,
+    90% 5%,
+    95% 11%,
+    100% 6%,
+    100% 100%,
+    0% 100%
+  );
+}
+
+/* Pressed state: 1px down + reduced shadow */
+@utility pressable {
+  transition-property: transform, box-shadow, background-color, color;
+  transition-duration: var(--duration-hover);
+  transition-timing-function: var(--ease-standard);
+  &:active {
+    transform: translateY(1px);
+    box-shadow: var(--shadow-pressed);
+  }
+}
+
+/* Subtle lift for interactive cards only */
+@utility lift {
+  transition-property: transform, box-shadow;
+  transition-duration: var(--duration-ui);
+  transition-timing-function: var(--ease-standard);
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-float);
+  }
+}
+
+@utility duration-hover {
+  transition-duration: var(--duration-hover);
+}
+@utility duration-ui {
+  transition-duration: var(--duration-ui);
+}
+@utility duration-slow {
+  transition-duration: var(--duration-slow);
+}
+@utility duration-micro {
+  transition-duration: var(--duration-micro);
+}
+@utility duration-hero {
+  transition-duration: var(--duration-hero);
+}
+@utility duration-reveal {
+  transition-duration: var(--duration-reveal);
+}
+@utility duration-sheet {
+  transition-duration: var(--duration-sheet);
+  animation-duration: var(--duration-sheet);
+}
+
+/* 2px brand ring, 2px offset — beats `outline-none` through :focus-visible specificity */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. Layout                                                           */
+/* ------------------------------------------------------------------ */
+
+/* Gray canvas frame: sheets inset 12px from the viewport, 12px apart */
+@utility page-frame {
+  display: flex;
+  flex-direction: column;
+  gap: var(--frame-gap);
+  padding: var(--frame-gap);
+}
+
+/* Sheet padding: 64 desktop (≥1280) / 40 tablet / 24 mobile */
+@utility sheet-pad {
+  padding: 1.5rem;
+  @media (width >= 48rem) {
+    padding: 2.5rem;
+  }
+  @media (width >= 80rem) {
+    padding: 4rem;
+  }
+}
+
+/* Content column inside a sheet: max 1120 */
+@utility container-content {
+  width: 100%;
+  max-width: var(--container-content);
+  margin-inline: auto;
+}
+
+/* Rhythm between blocks inside a sheet: 96 desktop / 64 mobile */
+@utility block-gap {
+  row-gap: 4rem;
+  @media (width >= 64rem) {
+    row-gap: 6rem;
+  }
+}
+
+/* Boarding pass: two half-circle notches cut from the top and bottom edges at
+   --notch-x (the perforation line). Logical: the photo sits at inline-start. */
+@utility boarding-pass {
+  --notch-x: 38%;
+  --notch-r: 10px;
+  mask:
+    radial-gradient(circle var(--notch-r) at var(--notch-x) 0, transparent 98%, #000 100%) top /
+      100% 51% no-repeat,
+    radial-gradient(circle var(--notch-r) at var(--notch-x) 100%, transparent 98%, #000 100%)
+      bottom / 100% 51% no-repeat;
+  &:where([dir='rtl'] *) {
+    --notch-x: 62%;
+  }
+}
+
+/* Vertical text along the inline-start edge (Latin only) */
+@utility vertical-title {
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+
+/* ------------------------------------------------------------------ */
+/* 6. Base                                                             */
+/* ------------------------------------------------------------------ */
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-sans;
+    scroll-padding-top: 6rem;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-body text-foreground;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  html {
+    scrollbar-color: var(--color-ink-200) transparent;
+    accent-color: var(--color-brand);
+  }
+  input,
+  textarea {
+    caret-color: var(--color-brand);
+  }
+  ::selection {
+    background-color: var(--color-brand-50);
+    color: var(--color-ink-900);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 7. Motion & interaction patterns                                    */
+/* ------------------------------------------------------------------ */
+
+/* Hover-capable pointers only (mouse/trackpad). Touch shows revealed content by default. */
+@custom-variant can-hover {
+  @media (hover: hover) and (pointer: fine) {
+    @slot;
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* SpotlightCard — radial highlight + 1px edge highlight following the pointer */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+  --mx: 50%;
+  --my: 50%;
+}
+.spotlight::before,
+.spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-ui) var(--ease-out);
+}
+.spotlight::before {
+  background: radial-gradient(
+    320px circle at var(--mx) var(--my),
+    var(--spot-fill),
+    transparent 65%
+  );
+}
+.spotlight::after {
+  padding: 1px;
+  background: radial-gradient(
+    180px circle at var(--mx) var(--my),
+    var(--spot-edge),
+    transparent 70%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+.spotlight-dark {
+  --spot-fill: rgb(255 255 255 / 0.07);
+  --spot-edge: rgb(255 255 255 / 0.4);
+}
+.spotlight-light {
+  --spot-fill: rgb(53 80 220 / 0.06);
+  --spot-edge: rgb(53 80 220 / 0.45);
+}
+@media (hover: hover) and (pointer: fine) {
+  .spotlight:hover::before,
+  .spotlight:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Split-flap board (departures) — one-shot mechanical flip per character step */
+@keyframes flap-top {
+  from {
+    transform: rotateX(0deg);
+  }
+  to {
+    transform: rotateX(-90deg);
+  }
+}
+@keyframes flap-bottom {
+  from {
+    transform: rotateX(90deg);
+  }
+  to {
+    transform: rotateX(0deg);
+  }
+}
+
+/* Row highlight after a mutation (one-shot) */
+@keyframes flash-sky {
+  from {
+    background-color: var(--color-sky);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+.flash-sky {
+  animation: flash-sky 1.6s var(--ease-out) both;
+}
+
+/* Receipt printing: only the receipt, black on white */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #receipt-print,
+  #receipt-print * {
+    visibility: visible !important;
+    color: #000 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+  #receipt-print {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: 0 auto !important;
+    max-width: 148mm !important;
+    padding: 16mm !important;
+    transform: none !important;
+  }
+  @page {
+    size: A5;
+    margin: 0;
+  }
+}
+
+/* FocusGroup — siblings recede, the hovered item lifts */
+.focus-item {
+  transition-property: opacity, scale, filter, translate, rotate, box-shadow;
+  transition-duration: var(--duration-ui);
+  transition-timing-function: var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .focus-group:has(.focus-item:hover) .focus-item:not(:hover) {
+    opacity: 0.55;
+    scale: 0.985;
+    filter: blur(2px);
+  }
+  .focus-group .focus-item:hover {
+    translate: 0 -6px;
+    box-shadow: var(--shadow-float);
+  }
+}
+.focus-group:has(.focus-item:focus-visible) .focus-item:not(:focus-within) {
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Boarding pass cut horizontally: two notches on the inline edges at the perforation */
+@utility boarding-pass-y {
+  --notch-y: calc(100% - 4.75rem);
+  --notch-r: 12px;
+  mask:
+    radial-gradient(circle var(--notch-r) at 0 var(--notch-y), transparent 98%, #000 100%) left /
+      51% 100% no-repeat,
+    radial-gradient(circle var(--notch-r) at 100% var(--notch-y), transparent 98%, #000 100%)
+      right / 51% 100% no-repeat;
+}
+
+/* Morph menu open: the page recedes slightly around the viewport centre */
+.page-frame {
+  transform-origin: 50% var(--menu-origin, 0px);
+  transition: scale var(--duration-sheet) var(--ease-out);
+}
+html[data-menu='open'] .page-frame {
+  scale: 0.98;
+}
+
+/* Split-flap: the folding half darkens as it turns away */
+@keyframes flap-shade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.55;
+  }
+}
+
+/* Hero pin (scroll morph): desktop with enough height, motion allowed */
+@custom-variant pin (@media (width >= 64rem) and (height >= 47.5rem) and (prefers-reduced-motion: no-preference));
+
+/* Blueprint grid behind the hero, faded toward the edges */
+@utility blueprint {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--color-ink-900) 4%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--color-ink-900) 4%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, #000 30%, transparent 100%);
+}

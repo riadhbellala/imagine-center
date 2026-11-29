@@ -1,0 +1,1107 @@
+{
+  "common": {
+    "metadata": {
+      "title": "إيماجين سنتر — اللغات والدراسة في الخارج",
+      "description": "دروس لغات من المستوى A1 إلى C2، اختبار مستوى مجاني، ومرافقة للدراسة في الخارج انطلاقًا من الجزائر."
+    },
+    "skipToContent": "الانتقال إلى المحتوى",
+    "close": "إغلاق",
+    "menu": "القائمة",
+    "openMenu": "فتح القائمة",
+    "languageSwitcher": {
+      "label": "لغة الموقع",
+      "fr": "FR",
+      "ar": "عربي",
+      "frFull": "Français",
+      "arFull": "العربية"
+    },
+    "demoSwitcher": {
+      "label": "تغيير الشاشة (عرض تجريبي)",
+      "site": "الموقع",
+      "test": "الاختبار",
+      "dashboard": "لوحة التحكم",
+      "portal": "البوابة"
+    },
+    "wireframe": {
+      "label": "مخطط",
+      "records": "{count, plural, =0 {لا توجد بيانات — تُربط في المرحلة 2} other {# سجل}}"
+    },
+    "branches": {
+      "languages": "قطب اللغات",
+      "studyAbroad": "قطب الدراسة في الخارج"
+    },
+    "contact": {
+      "call": "اتصل",
+      "whatsapp": "واتساب",
+      "email": "راسلنا"
+    },
+    "footer": {
+      "tagline": "مدرسة لغات ومرافقة للدراسة في الخارج.",
+      "phonesTitle": "الهاتف",
+      "addressesTitle": "العناوين",
+      "addressPlaceholder": "العنوان قيد التأكيد",
+      "followTitle": "إنستغرام",
+      "hrTitle": "انضم إلى الفريق",
+      "rights": "جميع الحقوق محفوظة.",
+      "navTitle": "روابط تذييل الصفحة",
+      "socialTitle": "شبكات التواصل",
+      "social": {
+        "instagram": "إنستغرام",
+        "facebook": "فيسبوك"
+      },
+      "emailTitle": "التوظيف",
+      "copyright": "© 2026 إيماجين سنتر",
+      "contactTitle": "تواصل معنا",
+      "websiteTitle": "الموقع"
+    },
+    "notFound": {
+      "muted": "هذه الصفحة",
+      "strong": "غير موجودة.",
+      "description": "ربما يكون الرابط غير صحيح، أو أن الصفحة نُقلت.",
+      "backHome": "العودة إلى الرئيسية"
+    },
+    "brand": {
+      "tagline": "استثمر في لغتك واستثمر في مستقبلك",
+      "sloganLabel": "Imagine more, achieve more."
+    }
+  },
+  "nav": {
+    "primaryLabel": "التنقل الرئيسي",
+    "home": "الرئيسية",
+    "languages": "اللغات",
+    "studyAbroad": "الخارج",
+    "placementTest": "اختبار المستوى",
+    "contact": "اتصل بنا",
+    "cta": "اجتز الاختبار",
+    "dashboard": {
+      "label": "تنقل لوحة التحكم",
+      "titlePrefix": "لوحة التحكم،",
+      "overview": "نظرة عامة",
+      "payments": "المدفوعات",
+      "attendance": "الحضور",
+      "adminName": "الإدارة",
+      "adminRole": "إيماجين سنتر — الإدارة"
+    },
+    "portal": {
+      "label": "تنقل فضاء الطالب",
+      "home": "الرئيسية",
+      "courses": "الدروس",
+      "library": "المكتبة",
+      "payments": "المدفوعات",
+      "file": "الملف",
+      "documents": "الوثائق",
+      "messages": "الرسائل"
+    },
+    "whyImagine": "لماذا Imagine",
+    "menu": {
+      "label": "القائمة",
+      "open": "فتح القائمة",
+      "close": "إغلاق القائمة",
+      "title": "قائمة الموقع",
+      "indicator": "القسم الحالي: {section}. فتح القائمة",
+      "rights": "© Imagine Center",
+      "social": "شبكات التواصل"
+    }
+  },
+  "home": {
+    "images": {
+      "hero": "أستاذة أمام السبورة مع فوج صغير من الطلاب المنتبهين",
+      "poleLanguages": "طالبة ترفع يدها أثناء درس لغة",
+      "poleAbroad": "طالب يحمل جواز سفره في بهو مطار",
+      "whyGroup": "فوج صغير من الطلاب يعمل حول طاولة مستديرة",
+      "whyTeacher": "أستاذ يشرح على السبورة لفوج من الطلاب",
+      "test": "طالب يراجع بتركيز واضعًا سمّاعات على أذنيه",
+      "placeholder": "الصورة قريبًا"
+    },
+    "hero": {
+      "muted": "حلمك،",
+      "strong": "مصدر إلهامنا.",
+      "text": "تعلّم لغة ضمن أفواج صغيرة، وحضّر لسفرك للدراسة في الخارج، مع مرافقة في كل خطوة.",
+      "ctaPrimary": "اجتز اختبار المستوى",
+      "ctaSecondary": "اكتشف دروسنا",
+      "statsLabel": "إيماجين سنتر بالأرقام",
+      "board": {
+        "learn": "أتعلّم",
+        "go": "أسافر إلى",
+        "learnShort": "أتعلّم",
+        "goShort": "أسافر إلى"
+      },
+      "pick": "اختر لغتك",
+      "announce": "أتعلّم {language}، أسافر إلى {city}",
+      "ctaCourses": {
+        "english": "دروس الإنجليزية",
+        "french": "دروس الفرنسية",
+        "german": "دروس الألمانية",
+        "spanish": "دروس الإسبانية",
+        "turkish": "دروس التركية"
+      },
+      "pairs": {
+        "english": {
+          "board": "الإنجليزية",
+          "city": "لندن",
+          "spoken": "الإنجليزية",
+          "cityName": "لندن"
+        },
+        "french": {
+          "board": "الفرنسية",
+          "city": "باريس",
+          "spoken": "الفرنسية",
+          "cityName": "باريس"
+        },
+        "german": {
+          "board": "الألمانية",
+          "city": "برلين",
+          "spoken": "الألمانية",
+          "cityName": "برلين"
+        },
+        "spanish": {
+          "board": "الإسبانية",
+          "city": "برشلونة",
+          "spoken": "الإسبانية",
+          "cityName": "برشلونة"
+        },
+        "turkish": {
+          "board": "التركية",
+          "city": "إسطنبول",
+          "spoken": "التركية",
+          "cityName": "إسطنبول"
+        }
+      },
+      "level": "المستوى المقدّر",
+      "groups": "أفواج",
+      "batna": "باتنة",
+      "caption": "حلمك يبدأ هنا، في باتنة.",
+      "discover": "اكتشف المركز",
+      "pickLabel": "لغة المسار"
+    },
+    "stats": {
+      "instagram": "متابع على إنستغرام",
+      "poles": "أقطاب",
+      "languages": "لغات",
+      "levels": "مستويات",
+      "levelsValue": "A1 → C1"
+    },
+    "poles": {
+      "muted": "قطبان،",
+      "strong": "وهدف واحد.",
+      "helper": "فريقان ورقمان، لمشروع واحد: مشروعك.",
+      "expand": "عرض",
+      "languages": {
+        "title": "دروس اللغات",
+        "description": "الإنجليزية والفرنسية والألمانية والإسبانية والتركية — من A1 إلى C1.",
+        "facts": {
+          "smallGroups": "أفواج صغيرة",
+          "audience": "للكبار والمراهقين",
+          "onsite": "حضوريًا"
+        },
+        "cta": "اطّلع على الدروس",
+        "teaser": "5 لغات، من A1 إلى C1."
+      },
+      "abroad": {
+        "title": "الدراسة في الخارج",
+        "description": "نحن نُعِدّ ملفك، وأنت تُعِدّ مستقبلك.",
+        "steps": {
+          "orientation": "التوجيه",
+          "file": "الملف",
+          "applications": "الترشّحات",
+          "visa": "التأشيرة"
+        },
+        "stepsLabel": "المراحل",
+        "cta": "اطلب المرافقة",
+        "teaser": "فرنسا، ألمانيا، تركيا، كندا."
+      }
+    },
+    "languageNames": {
+      "english": "الإنجليزية",
+      "french": "الفرنسية",
+      "german": "الألمانية",
+      "spanish": "الإسبانية",
+      "turkish": "التركية"
+    },
+    "audiences": {
+      "adults": "الكبار",
+      "teens": "المراهقون",
+      "both": "الكبار والمراهقون"
+    },
+    "catalog": {
+      "muted": "اختر",
+      "strong": "لغتك.",
+      "cta": "اطّلع على الدرس",
+      "prev": "اللغة السابقة",
+      "next": "اللغة التالية",
+      "carouselLabel": "كتالوج اللغات",
+      "slideLabel": "{index} من {total}",
+      "descriptions": {
+        "english": "للدراسة والعمل والسفر.",
+        "french": "لتنجح في دراستك وتنجز معاملاتك بالفرنسية.",
+        "german": "للتحضير للـ Studienkolleg وللحياة في ألمانيا.",
+        "spanish": "للسفر والتواصل وفتح آفاق جديدة.",
+        "turkish": "للدراسة في تركيا والشعور فيها وكأنك في بيتك."
+      },
+      "drag": "اسحب",
+      "light": "أفواج",
+      "featured": "الأكثر طلبًا",
+      "formats": {
+        "groups": "أفواج",
+        "intensive": "مكثف",
+        "teens": "مراهقون"
+      },
+      "schedules": {
+        "english": "السبت والثلاثاء، 17:00",
+        "french": "الأحد والأربعاء، 9:00",
+        "german": "السبت والثلاثاء، 9:00",
+        "spanish": "الإثنين والخميس، 9:00",
+        "turkish": "السبت والأربعاء، 17:00"
+      },
+      "landmarks": {
+        "english": "ساعة بيغ بن، لندن",
+        "french": "برج إيفل، باريس",
+        "german": "بوابة براندنبورغ، برلين",
+        "spanish": "كنيسة ساغرادا فاميليا، برشلونة",
+        "turkish": "برج غلطة، إسطنبول"
+      },
+      "cardLabel": "دروس {language} — المستويات من {from} إلى {to}",
+      "scheduleLabel": "التوقيت",
+      "nameLower": {
+        "english": "الإنجليزية",
+        "french": "الفرنسية",
+        "german": "الألمانية",
+        "spanish": "الإسبانية",
+        "turkish": "التركية"
+      }
+    },
+    "countries": {
+      "france": "فرنسا",
+      "germany": "ألمانيا",
+      "turkey": "تركيا",
+      "canada": "كندا"
+    },
+    "programs": {
+      "licence": "ليسانس",
+      "master": "ماستر",
+      "studienkolleg": "Studienkolleg",
+      "dec": "DEC",
+      "bachelor": "بكالوريوس"
+    },
+    "studyAbroad": {
+      "muted": "ملفك،",
+      "strong": "من الألف إلى الياء.",
+      "howTitle": "كيف نرافقك",
+      "steps": {
+        "orientation": {
+          "title": "التوجيه",
+          "text": "اختيار البلد والبرنامج والجامعة."
+        },
+        "file": {
+          "title": "الملف",
+          "text": "الوثائق والترجمات ورسالة التحفيز."
+        },
+        "applications": {
+          "title": "الترشّحات",
+          "text": "كامبوس فرانس وإيداع الملفات لدى المؤسسات."
+        },
+        "visa": {
+          "title": "التأشيرة",
+          "text": "التحضير للمقابلة ولملف التأشيرة."
+        }
+      },
+      "routeLabel": "انطلاقًا من الجزائر العاصمة نحو {city}",
+      "ctaTitle": "لديك مشروع دراسة في الخارج؟",
+      "ctaText": "تحدّث عنه مع قطب الدراسة في الخارج.",
+      "cta": "اطلب المرافقة"
+    },
+    "why": {
+      "muted": "أكثر من",
+      "strong": "مجرد",
+      "cells": {
+        "smallGroups": {
+          "title": "أفواج صغيرة",
+          "text": "وقت أطول للكلام لكل متعلّم."
+        },
+        "teachers": {
+          "title": "أساتذة مؤهَّلون",
+          "text": "أساتذة ذوو خبرة يُصغون إليك."
+        },
+        "schedule": {
+          "title": "مواعيد مرنة",
+          "text": "في أيام الأسبوع كما في عطلته."
+        },
+        "progress": {
+          "title": "متابعة المستوى",
+          "text": "اختبار عند الالتحاق، وتقييم في نهاية كل مستوى."
+        }
+      },
+      "statText": "شخص يتابعون إيماجين على إنستغرام.",
+      "accent": "مدرسة."
+    },
+    "test": {
+      "muted": "ما هو",
+      "strong": "مستواك؟",
+      "cta": "ابدأ الاختبار",
+      "badgeLabel": "المستوى المقدَّر",
+      "facts": {
+        "questions": "10 أسئلة",
+        "minutes": "5 دقائق",
+        "result": "نتيجة فورية"
+      }
+    },
+    "booking": {
+      "muted": "احجز",
+      "strong": "مقعدك.",
+      "text": "اترك بياناتك، وسيتصل بك فريقنا.",
+      "form": {
+        "name": "الاسم الكامل",
+        "phone": "رقم الهاتف",
+        "phoneHelp": "مثال: 0560 12 34 56",
+        "pole": "القطب",
+        "poleLanguages": "دروس اللغات",
+        "poleAbroad": "الدراسة في الخارج",
+        "interest": "اللغة أو الوجهة (اختياري)",
+        "submit": "أرسل طلبي",
+        "success": "شكرًا! سيتصل بك فريقنا في أقرب وقت.",
+        "sendAnother": "إرسال طلب آخر",
+        "errors": {
+          "nameRequired": "اكتب اسمك الكامل.",
+          "phoneRequired": "اكتب رقم هاتفك.",
+          "phoneInvalid": "نتوقّع رقمًا جزائريًا: 05 أو 06 أو 07 متبوعًا بثمانية أرقام."
+        },
+        "sending": "جارٍ الإرسال…",
+        "phoneValid": "رقم صالح"
+      },
+      "branch": {
+        "address": "العنوان",
+        "hours": "أوقات العمل",
+        "addressPending": "العنوان قيد التأكيد",
+        "hoursPending": "أوقات العمل قيد التأكيد",
+        "directions": "الاتجاهات",
+        "call": "اتصل"
+      },
+      "whatsapp": "راسلنا على واتساب"
+    },
+    "departures": {
+      "muted": "لغةٌ اليوم،",
+      "strong": "وسفرٌ غدًا.",
+      "text": "أربع وجهات، ومرافقة واحدة: من التوجيه حتى التأشيرة.",
+      "columns": {
+        "code": "إلى",
+        "city": "المدينة",
+        "programs": "البرامج"
+      },
+      "boardLabel": "الوجهات التي يرافقك إليها إيماجين سنتر"
+    }
+  },
+  "placementTest": {
+    "metaTitle": "اختبار المستوى",
+    "topbar": {
+      "home": "العودة إلى الرئيسية",
+      "quit": "خروج",
+      "progressLabel": "تقدّم الاختبار"
+    },
+    "quit": {
+      "title": "الخروج من الاختبار؟",
+      "text": "يبقى تقدّمك محفوظًا على هذا الجهاز، ويمكنك المتابعة لاحقًا.",
+      "confirm": "خروج",
+      "cancel": "متابعة الاختبار"
+    },
+    "intro": {
+      "muted": "ما هو",
+      "strong": "مستواك؟",
+      "languageLabel": "لغة الاختبار",
+      "soon": "قريبًا",
+      "soonTooltip": "سيتوفر هذا الاختبار قريبًا.",
+      "languages": {
+        "english": "English",
+        "french": "Français",
+        "german": "Deutsch",
+        "spanish": "Español",
+        "turkish": "Türkçe"
+      },
+      "facts": {
+        "questions": "10 أسئلة",
+        "minutes": "≈ 5 دقائق",
+        "result": "نتيجة فورية"
+      },
+      "skillsLabel": "المهارات المقيَّمة",
+      "start": "ابدأ الاختبار",
+      "resume": "تابع الاختبار",
+      "hint": "نصيحة: استخدم <keys>A–D</keys> و<enter>Enter</enter>.",
+      "note": "مستوى تقديري — يؤكّده حوار شفهي قصير في المركز.",
+      "resumeNote": "توقّفت عند السؤال {n} من {total}.",
+      "restart": "إعادة من البداية"
+    },
+    "skills": {
+      "grammar": "القواعد",
+      "vocabulary": "المفردات",
+      "reading": "الفهم"
+    },
+    "question": {
+      "counter": "السؤال {n} / {total}",
+      "live": "السؤال {n} من {total}",
+      "optionsLabel": "الإجابات",
+      "passageLabel": "النص",
+      "back": "رجوع",
+      "next": "التالي",
+      "seeResult": "اعرض نتيجتي"
+    },
+    "result": {
+      "eyebrow": "مستواك التقديري",
+      "scoreLabel": "النتيجة الموزونة",
+      "correct": "{correct} إجابات صحيحة من {total}",
+      "levels": {
+        "A1": {
+          "name": "مبتدئ",
+          "description": "تفهم عبارات مألوفة وبسيطة جدًا وتستعملها."
+        },
+        "A2": {
+          "name": "أساسي",
+          "description": "تتبادل الحديث في مواضيع بسيطة ومعتادة من الحياة اليومية."
+        },
+        "B1": {
+          "name": "متوسط",
+          "description": "تتعامل مع معظم مواقف الحياة اليومية."
+        },
+        "B2": {
+          "name": "فوق المتوسط",
+          "description": "تتناقش بسهولة وتفهم نصوصًا معقّدة."
+        },
+        "C1": {
+          "name": "متقدّم",
+          "description": "تعبّر بطلاقة ودقة، حتى في السياقات المتطلّبة."
+        }
+      },
+      "skillsTitle": "حسب المهارة",
+      "courseLabel": "الدورة المقترحة",
+      "courseName": "الإنجليزية {level}",
+      "onsite": "حضوريًا",
+      "courseCta": "اطّلع على الدورة",
+      "bookMuted": "احجز",
+      "bookStrong": "مقعدك.",
+      "bookText": "اترك بياناتك، وسيتصل بك فريقنا لتحديد موعد الحوار الشفهي.",
+      "restart": "إعادة الاختبار",
+      "whatsapp": "استلم نتيجتي على واتساب",
+      "whatsappMessage": "مرحبًا إيماجين سنتر، أجريت اختبار مستوى الإنجليزية على موقعكم: المستوى التقديري {level} ({score}٪). أرغب في حجز مقعدي.",
+      "note": "مستوى تقديري. يؤكّد الحوار الشفهي في المركز مستواك.",
+      "skipHint": "انقر لتخطّي الحركة"
+    }
+  },
+  "dashboard": {
+    "searchLabel": "بحث",
+    "searchPlaceholder": "طالب، فوج، رقم هاتف…",
+    "accountLabel": "حساب المسؤول",
+    "accountInitials": "IC",
+    "overview": {
+      "greetingMuted": "مرحبًا،",
+      "greetingStrong": "هذا هو مركزك اليوم.",
+      "period": {
+        "label": "الفترة",
+        "month": "هذا الشهر",
+        "quarter": "3 أشهر",
+        "half": "6 أشهر"
+      },
+      "newStudent": {
+        "cta": "طالب جديد",
+        "title": "طالب جديد",
+        "description": "إضافة سريعة. عرض تجريبي: لا يُحفظ شيء.",
+        "firstName": "الاسم",
+        "lastName": "اللقب",
+        "phone": "الهاتف",
+        "group": "الفوج",
+        "submit": "أضف الطالب",
+        "cancel": "إلغاء",
+        "toast": "أُضيف {name} إلى فوج {group} (تجريبي)",
+        "required": "الاسم واللقب مطلوبان."
+      },
+      "lead": {
+        "title": "مترشّح جديد",
+        "text": "اختبار مستوى مكتمل: الإنجليزية {level}، {score}٪",
+        "cta": "عرض المترشّحين",
+        "dismiss": "إخفاء"
+      },
+      "insights": {
+        "label": "للمعالجة",
+        "unpaidTitle": "{count, plural, =0 {كل المدفوعات مسدّدة} one {طالب واحد لديه دفعة معلّقة} two {طالبان لديهما دفعة معلّقة} few {# طلاب لديهم دفعة معلّقة} other {# طالبًا لديهم دفعة معلّقة}}",
+        "unpaidText": "{amount} للتحصيل هذا الشهر",
+        "unpaidCta": "عرض غير المدفوع",
+        "riskTitle": "{count, plural, =0 {لا يوجد طالب معرّض للانقطاع} one {طالب واحد معرّض للانقطاع} two {طالبان معرّضان للانقطاع} few {# طلاب معرّضون للانقطاع} other {# طالبًا معرّضون للانقطاع}}",
+        "riskText": "غيابان أو أكثر في آخر 4 حصص",
+        "riskCta": "التواصل معهم",
+        "nextTitle": "{count, plural, =0 {لا يوجد طالب في نهاية مستواه} one {طالب واحد ينهي مستواه} two {طالبان ينهيان مستواهما} few {# طلاب ينهون مستواهم} other {# طالبًا ينهون مستواهم}}",
+        "nextText": "اقترح عليهم المستوى التالي",
+        "nextCta": "عرض القائمة"
+      },
+      "kpis": {
+        "collected": {
+          "month": "المحصّل هذا الشهر",
+          "quarter": "المحصّل في 3 أشهر",
+          "half": "المحصّل في 6 أشهر"
+        },
+        "vsPrevious": "مقارنة بالفترة السابقة",
+        "noComparison": "لا توجد فترة سابقة",
+        "active": "الطلاب النشطون",
+        "newThisMonth": "+{count} هذا الشهر",
+        "outstanding": "المتبقّي للتحصيل",
+        "outstandingStudents": "{count} طالبًا",
+        "atRisk": "طلاب معرّضون للانقطاع",
+        "atRiskSub": "غيابان حديثان أو أكثر",
+        "open": "فتح"
+      },
+      "revenue": {
+        "title": "المداخيل",
+        "collected": "المحصّل",
+        "expected": "المتوقّع",
+        "rate": "تم تحصيل {percent} من المتوقّع",
+        "tableCaption": "المحصّل والمتوقّع حسب الشهر"
+      },
+      "sources": {
+        "title": "مصادر التسجيل",
+        "takeaway": "{source} يجلب {percent} من تسجيلاتك.",
+        "students": "{count} طالبًا",
+        "names": {
+          "instagram": "إنستغرام",
+          "facebook": "فيسبوك",
+          "wordOfMouth": "التوصية الشفهية",
+          "walkIn": "زيارة المركز",
+          "onlineTest": "الاختبار عبر الموقع"
+        }
+      },
+      "schedule": {
+        "title": "برنامج الأسبوع",
+        "today": "اليوم",
+        "empty": "لا توجد حصص في هذا اليوم.",
+        "count": "{count, plural, =0 {لا حصص} one {حصة واحدة} two {حصتان} few {# حصص} other {# حصة}}",
+        "with": "مع {teacher}"
+      },
+      "nextLevel": {
+        "title": "المستوى التالي",
+        "description": "طلاب ينهون مستواهم",
+        "sessions": "{done}/{total} حصة",
+        "cta": "سجّله في المستوى التالي",
+        "done": "تم التسجيل",
+        "toast": "سُجّل {name} في {level} (تجريبي)",
+        "undo": "تراجع",
+        "empty": "لا يوجد طالب في نهاية مستواه حاليًا."
+      },
+      "recent": {
+        "title": "آخر المدفوعات",
+        "seeAll": "عرض الكل",
+        "columns": {
+          "student": "الطالب",
+          "group": "الفوج",
+          "amount": "المبلغ",
+          "method": "الوسيلة",
+          "date": "التاريخ",
+          "status": "الحالة"
+        },
+        "methods": {
+          "cash": "نقدًا",
+          "ccp": "CCP",
+          "baridimob": "بريدي موب"
+        },
+        "status": {
+          "paid": "مدفوع",
+          "partial": "جزئي",
+          "unpaid": "غير مدفوع"
+        }
+      },
+      "atRiskEmpty": "لا يوجد طالب معرّض للانقطاع هذا الأسبوع.",
+      "group": "{language} {level}",
+      "sections": {
+        "todo": "للمعالجة",
+        "today": "اليوم",
+        "finances": "المالية",
+        "students": "الطلاب",
+        "activity": "آخر النشاطات"
+      },
+      "disclosure": {
+        "show": "عرض",
+        "hide": "إخفاء",
+        "nextLevelSummary": "{count, plural, =0 {لا طلاب} one {طالب واحد} two {طالبان} few {# طلاب} other {# طالبًا}} في نهاية المستوى",
+        "sourcesSummary": "{source} في المقدّمة بنسبة {percent}",
+        "recentSummary": "آخر دفعة {when}"
+      },
+      "todayCta": "تسجيل الحضور"
+    },
+    "payments": {
+      "titleMuted": "مدفوعات",
+      "titleStrong": "شهر {month}.",
+      "export": "تصدير (Excel)",
+      "record": "تسجيل دفعة",
+      "summary": {
+        "expected": "المتوقّع",
+        "collected": "المحصّل",
+        "remaining": "المتبقّي للتحصيل",
+        "rate": "تم تحصيل {percent}"
+      },
+      "status": {
+        "all": "الكل",
+        "paid": "مدفوع",
+        "partial": "جزئي",
+        "unpaid": "غير مدفوع"
+      },
+      "statusOne": {
+        "paid": "مدفوع",
+        "partial": "جزئي",
+        "unpaid": "غير مدفوع"
+      },
+      "search": "الاسم أو الهاتف",
+      "searchLabel": "البحث عن طالب",
+      "group": "الفوج",
+      "allGroups": "كل الأفواج",
+      "month": "الشهر",
+      "reset": "إعادة الضبط",
+      "removeFilter": "إزالة عامل التصفية {label}",
+      "filtersLabel": "عوامل التصفية",
+      "columns": {
+        "student": "الطالب",
+        "group": "الفوج",
+        "amount": "المبلغ",
+        "paid": "المدفوع",
+        "remaining": "المتبقّي",
+        "due": "الاستحقاق",
+        "status": "الحالة",
+        "actions": "إجراءات"
+      },
+      "overdue": "تأخّر {days} ي",
+      "selectAll": "تحديد الكل",
+      "selectRow": "تحديد {name}",
+      "remind": "تذكير عبر واتساب إلى {name}",
+      "collect": "تحصيل",
+      "open": "فتح بطاقة {name}",
+      "showMore": "عرض المزيد",
+      "countShown": "{shown} من {total}",
+      "empty": {
+        "all": "لا توجد مدفوعات لهذه المعايير.",
+        "paid": "لا توجد مدفوعات كاملة حاليًا.",
+        "partial": "لا توجد مدفوعات جزئية.",
+        "unpaid": "تم تحصيل كل شيء هذا الشهر."
+      },
+      "bulk": {
+        "selected": "{count, plural, one {عنصر واحد محدّد} two {عنصران محدّدان} few {# عناصر محدّدة} other {# عنصرًا محدّدًا}}",
+        "copy": "نسخ رسالة التذكير",
+        "copied": "تم نسخ رسالة التذكير",
+        "export": "تصدير المحدّد",
+        "clear": "إلغاء التحديد"
+      },
+      "reminder": "مرحبًا {name}، معك إيماجين سنتر. تذكير لطيف: يتبقّى {amount} لشهر {month} (الاستحقاق يوم {due}). شكرًا وإلى اللقاء!",
+      "reminderBulk": "مرحبًا، معك إيماجين سنتر. تذكير لطيف: دفعة شهر {month} لم تُسدَّد بعد (الاستحقاق يوم {due}). يمكنك الدفع في المركز أو عبر CCP أو بريدي موب. شكرًا!",
+      "sheet": {
+        "current": "هذا الشهر",
+        "due": "المستحق",
+        "paid": "المدفوع",
+        "remaining": "المتبقّي",
+        "history": "السجل",
+        "call": "اتصال",
+        "whatsapp": "واتساب",
+        "collect": "تحصيل",
+        "receipt": "وصل",
+        "close": "إغلاق"
+      },
+      "dialog": {
+        "title": "تسجيل دفعة",
+        "student": "الطالب",
+        "studentPlaceholder": "ابحث عن طالب…",
+        "noStudent": "لم يُعثر على أي طالب.",
+        "month": "الشهر",
+        "amount": "المبلغ",
+        "amountHelp": "الحد الأقصى {max}",
+        "method": "وسيلة الدفع",
+        "date": "التاريخ",
+        "submit": "تسجيل",
+        "cancel": "إلغاء",
+        "errors": {
+          "student": "اختر طالبًا.",
+          "amount": "مبلغ بين 1 و{max}.",
+          "nothingDue": "لا شيء للتحصيل لهذا الشهر."
+        }
+      },
+      "toast": {
+        "recorded": "تم تحصيل {amount} من {name}",
+        "undo": "تراجع"
+      },
+      "methods": {
+        "cash": "نقدًا",
+        "ccp": "CCP",
+        "baridimob": "بريدي موب"
+      },
+      "receipt": {
+        "title": "وصل دفع",
+        "number": "وصل رقم",
+        "date": "التاريخ",
+        "student": "الطالب",
+        "group": "الفوج",
+        "month": "الشهر",
+        "amount": "المبلغ",
+        "method": "وسيلة الدفع",
+        "thanks": "شكرًا على ثقتكم.",
+        "print": "طباعة",
+        "close": "إغلاق"
+      },
+      "csv": {
+        "student": "الطالب",
+        "phone": "الهاتف",
+        "group": "الفوج",
+        "month": "الشهر",
+        "due": "المبلغ المستحق",
+        "paid": "المدفوع",
+        "remaining": "المتبقّي",
+        "dueDate": "الاستحقاق",
+        "status": "الحالة",
+        "method": "الوسيلة",
+        "paidAt": "تاريخ الدفع"
+      }
+    },
+    "attendance": {
+      "titleMuted": "الحضور",
+      "titleStrong": "هذا الأسبوع.",
+      "rollCall": "تسجيل الحضور",
+      "noSessionToday": "لا توجد حصة اليوم لهذا الفوج.",
+      "groupsLabel": "الأفواج",
+      "summary": {
+        "rate": "نسبة الحضور",
+        "sessions": "الحصص",
+        "sessionsValue": "{done}/{total}",
+        "teacher": "الأستاذ",
+        "next": "الحصة القادمة",
+        "nextValue": "{day} · {time}",
+        "room": "{room}"
+      },
+      "atRisk": {
+        "title": "للتواصل",
+        "description": "{count, plural, =0 {لا يوجد طالب} one {طالب واحد} two {طالبان} few {# طلاب} other {# طالبًا}} بغيابين أو أكثر في آخر 4 حصص",
+        "thisGroup": "هذا الفوج",
+        "allGroups": "كل الأفواج",
+        "absences": "{count} غيابات من 4",
+        "lastSeen": "آخر حضور {when}",
+        "never": "لا حضور حديث",
+        "whatsapp": "واتساب",
+        "markContacted": "تم التواصل",
+        "contacted": "تم التواصل",
+        "empty": "لا يوجد طالب معرّض للانقطاع في هذا الفوج.",
+        "message": "مرحبًا {name}، معك إيماجين سنتر. لاحظنا غيابك عن الحصص الأخيرة في فوج {group}. هل كل شيء على ما يرام؟ يسعدنا أن نراك قريبًا، ولا تتردّد في إخبارنا إن كان بإمكاننا مساعدتك.",
+        "toast": "تم تسجيل التواصل مع {name}",
+        "undo": "تراجع"
+      },
+      "grid": {
+        "title": "ورقة الحضور",
+        "student": "الطالب",
+        "rate": "النسبة",
+        "streak": "غيابات متكرّرة",
+        "statuses": {
+          "present": "حاضر",
+          "absent": "غائب",
+          "late": "متأخّر"
+        },
+        "cellLabel": "{name}، {date}: {status}. انقر للتغيير.",
+        "today": "اليوم",
+        "empty": "لا توجد حصص مسجّلة لهذا الفوج."
+      },
+      "roll": {
+        "title": "تسجيل الحضور",
+        "marked": "{count}/{total} مسجّل",
+        "allPresent": "الكل حاضر",
+        "shortcuts": "اختصارات: P حاضر · A غائب · R متأخّر",
+        "submit": "تأكيد الحضور",
+        "cancel": "إلغاء",
+        "toast": "تم تسجيل الحضور · {present} حاضر، {absent} غائب، {late} متأخّر",
+        "undo": "تراجع"
+      }
+    },
+    "command": {
+      "trigger": "بحث…",
+      "shortcut": "⌘K",
+      "placeholder": "ابحث عن طالب أو فوج أو صفحة…",
+      "empty": "لا توجد نتائج لهذا البحث.",
+      "groups": {
+        "pages": "الصفحات",
+        "actions": "إجراءات",
+        "students": "الطلاب",
+        "classGroups": "الأفواج"
+      },
+      "actions": {
+        "recordPayment": "تسجيل دفعة",
+        "rollCall": "تسجيل الحضور",
+        "unpaid": "عرض غير المدفوع"
+      },
+      "hint": "Enter للفتح · Esc للإغلاق",
+      "label": "لوحة الأوامر"
+    }
+  },
+  "portal": {
+    "title": "فضاء الطالب",
+    "presentation": {
+      "titleMuted": "مسارهم كله،",
+      "titleStrong": "في جيبهم.",
+      "languages": [
+        "الحصة القادمة والقاعة والأستاذ، مع عدّ تنازلي.",
+        "المستوى والحضور، حصة بعد حصة.",
+        "المبلغ المتبقي ومراجع الدروس، محمية للقراءة فقط."
+      ],
+      "abroad": [
+        "الملف خطوة بخطوة، من أول موعد حتى التأشيرة.",
+        "الوثائق المطلوبة مع ملاحظات المستشارة.",
+        "محادثة مباشرة مع المستشارة."
+      ],
+      "personaLabel": "ملف العرض التجريبي",
+      "personas": {
+        "languages": {
+          "name": "ياسمين",
+          "role": "اللغات"
+        },
+        "abroad": {
+          "name": "كريم",
+          "role": "الدراسة بالخارج"
+        }
+      }
+    },
+    "statusBar": {
+      "time": "9:41"
+    },
+    "profile": {
+      "open": "فتح الملف الشخصي",
+      "persona": "ملف العرض التجريبي",
+      "language": "اللغة"
+    },
+    "seeAll": "عرض الكل",
+    "details": "التفاصيل",
+    "close": "إغلاق",
+    "isNew": "جديد",
+    "today": "اليوم",
+    "home": {
+      "greeting": "مرحبا {name}",
+      "languagesLine": "مستعدة لحصة اليوم؟",
+      "abroadLine": "سفرك قيد التحضير.",
+      "notifications": "الإعلانات، {count, plural, =0 {لا جديد} one {إعلان غير مقروء} two {إعلانان غير مقروءين} few {# إعلانات غير مقروءة} many {# إعلانًا غير مقروء} other {# إعلان غير مقروء}}",
+      "weekLabel": "أيام الأسبوع",
+      "hasClass": "حصة مبرمجة",
+      "nextClass": "الحصة القادمة",
+      "classOn": "حصة {day}",
+      "noClass": "لا توجد حصة في هذا اليوم",
+      "nextOn": "الحصة القادمة {day} على {time}",
+      "countdown": "بعد {hours} سا {minutes} د",
+      "countdownA11y": "تبدأ الحصة بعد {hours} ساعات و{minutes} دقيقة",
+      "pastClass": "حصة سابقة",
+      "teacher": "الأستاذ",
+      "level": {
+        "title": "مستواي",
+        "progress": "{done}/{total} حصة",
+        "next": "نحو {level}"
+      },
+      "presence": {
+        "title": "الحضور",
+        "sub": "آخر 8 حصص"
+      },
+      "payment": {
+        "title": "الدفع",
+        "remaining": "المتبقي {amount}",
+        "due": "آخر أجل {date}",
+        "overdue": "انقضى الأجل في {date}",
+        "paid": "شهر {month} مسدد",
+        "paidSub": "شكرا، كل شيء على ما يرام."
+      },
+      "announcements": "الإعلانات",
+      "pass": {
+        "from": "الجزائر",
+        "to": "باريس",
+        "program": "ماستر إعلام آلي",
+        "intake": "دخول {date}",
+        "step": "المرحلة {current} من {total}",
+        "departure": "الانطلاق",
+        "arrival": "الوصول",
+        "programLabel": "البرنامج",
+        "intakeLabel": "الدخول"
+      },
+      "nextStep": "الخطوة القادمة",
+      "nextStepTitle": "استكمال وثائقك",
+      "missing": "{count, plural, one {وثيقة ناقصة} two {وثيقتان ناقصتان} few {# وثائق ناقصة} many {# وثيقة ناقصة} other {# وثيقة ناقصة}}",
+      "seeDocuments": "عرض الوثائق",
+      "advisor": "مستشارتك",
+      "appointment": "الموعد القادم",
+      "appointmentAt": "{date} على {time}",
+      "whatsapp": "واتساب"
+    },
+    "announcements": {
+      "title": "الإعلانات",
+      "unread": "غير مقروء",
+      "items": {
+        "exam": {
+          "title": "امتحان نهاية المستوى يوم 12 ديسمبر",
+          "body": "يجرى الامتحان الكتابي في القاعة 1 على الساعة 17:00. أحضر بطاقة هويتك. يكون الجزء الشفهي في الأسبوع الموالي."
+        },
+        "speakingClub": {
+          "title": "نادي محادثة جديد",
+          "body": "كل خميس من 18:00 إلى 19:00، مفتوح لمستويي B1 وB2. التسجيل مجاني في الاستقبال."
+        },
+        "holiday": {
+          "title": "إغلاق يوم 1 نوفمبر",
+          "body": "يغلق المركز بمناسبة عيد الفاتح من نوفمبر. تستأنف الدروس بشكل عادي في اليوم الموالي."
+        },
+        "books": {
+          "title": "وصلت كتب المستوى B1",
+          "body": "استلم نسختك من الاستقبال قبل حصتك القادمة."
+        }
+      }
+    },
+    "courses": {
+      "titleMuted": "جدول",
+      "titleStrong": "دروسي.",
+      "weeks": {
+        "label": "الأسبوع المعروض",
+        "this": "هذا الأسبوع",
+        "next": "الأسبوع القادم"
+      },
+      "empty": "لا توجد حصص هذا الأسبوع.",
+      "recent": "آخر الحصص",
+      "statuses": {
+        "present": "حاضر",
+        "absent": "غائب",
+        "late": "متأخر"
+      },
+      "group": {
+        "title": "فوجي",
+        "teacher": "الأستاذ",
+        "schedule": "التوقيت",
+        "classmates": "{count} زملاء",
+        "objectives": "أهداف المستوى {level}"
+      },
+      "objectives": [
+        "التحدث عن التجارب والمشاريع باستعمال present perfect.",
+        "فهم أساس محادثة حول موضوع مألوف.",
+        "كتابة رسالة إلكترونية أو نص قصير واضح ومنظم."
+      ]
+    },
+    "library": {
+      "titleMuted": "وثائق",
+      "titleStrong": "الدروس.",
+      "search": "البحث عن وثيقة",
+      "filters": {
+        "label": "نوع الوثيقة",
+        "all": "الكل",
+        "pdf": "PDF",
+        "book": "كتب"
+      },
+      "types": {
+        "pdf": "PDF",
+        "book": "كتاب"
+      },
+      "pages": "{count} صفحة",
+      "size": "{size} م.ب",
+      "added": "أضيف {when}",
+      "empty": "لا توجد وثيقة مطابقة.",
+      "open": "فتح {title}",
+      "reader": {
+        "readOnly": "قراءة فقط",
+        "page": "{current} / {total}",
+        "notice": "هذه الوثيقة مخصصة لطلاب Imagine Center.",
+        "watermark": "{name} · Imagine Center",
+        "level": "المستوى {level}",
+        "preview": "معاينة الصفحات {from} إلى {to}"
+      }
+    },
+    "payments": {
+      "titleMuted": "سجل",
+      "titleStrong": "مدفوعاتي.",
+      "paidOf": "دفع {paid} من {due}",
+      "remaining": "المتبقي للدفع",
+      "due": "آخر أجل",
+      "info": "الدفع في استقبال المركز (نقدا، CCP أو BaridiMob).",
+      "history": "السجل",
+      "statuses": {
+        "paid": "مسدد",
+        "partial": "جزئي",
+        "unpaid": "غير مسدد"
+      },
+      "openReceipt": "وصل {month}"
+    },
+    "file": {
+      "titleMuted": "مسار",
+      "titleStrong": "ملفي.",
+      "status": {
+        "done": "مكتمل",
+        "current": "جارٍ",
+        "upcoming": "قادم"
+      },
+      "toConfirm": "التاريخ سيؤكد",
+      "steps": {
+        "orientation": {
+          "title": "التوجيه",
+          "items": {
+            "meeting": "أول موعد مع المستشارة",
+            "shortlist": "اختيار أربع جامعات"
+          }
+        },
+        "file": {
+          "title": "الملف",
+          "items": {
+            "campus": "إنشاء حساب Études en France",
+            "cv": "كتابة السيرة الذاتية ومشروع الدراسة",
+            "fee": "تسديد مصاريف الملف"
+          }
+        },
+        "applications": {
+          "title": "الترشحات",
+          "items": {
+            "submitted": "إرسال الترشحات",
+            "documents": "وثائق تكميلية",
+            "interview": "مقابلة بيداغوجية"
+          }
+        },
+        "visa": {
+          "title": "التأشيرة",
+          "items": {
+            "appointment": "موعد القنصلية",
+            "housing": "السكن وتذكرة الطائرة"
+          }
+        }
+      }
+    },
+    "documents": {
+      "titleMuted": "وثائق",
+      "titleStrong": "ملفي.",
+      "progress": "{done} / {total} وثائق مقبولة",
+      "items": {
+        "passport": "جواز السفر",
+        "bac": "شهادة البكالوريا",
+        "transcripts": "كشوف النقاط",
+        "motivation": "رسالة التحفيز",
+        "translations": "ترجمات معتمدة",
+        "languageCert": "شهادة مستوى اللغة"
+      },
+      "status": {
+        "validated": "مقبولة",
+        "review": "للمراجعة",
+        "missing": "ناقصة",
+        "pending": "قيد التحقق"
+      },
+      "notes": {
+        "motivation": "أضف فقرة عن مشروعك المهني."
+      },
+      "upload": "رفع",
+      "sheet": {
+        "title": "رفع وثيقة",
+        "zone": "اسحب ملفك هنا",
+        "zoneTap": "أو المس لاختياره",
+        "formats": "PDF أو JPG أو PNG، 10 م.ب كحد أقصى.",
+        "uploading": "جارٍ الإرسال",
+        "sent": "أرسلت {name} للتحقق",
+        "undo": "تراجع",
+        "cancel": "إلغاء"
+      }
+    },
+    "messages": {
+      "titleMuted": "محادثتي",
+      "titleStrong": "مع المستشارة.",
+      "role": "مستشارة الدراسة بالخارج",
+      "placeholder": "اكتب رسالة",
+      "send": "إرسال",
+      "read": "مقروءة",
+      "sent": "أرسلت",
+      "thread": {
+        "m1": "مرحبا كريم، تم تسجيل ترشحك في جامعة Paris-Saclay. لا تزال الترجمات المعتمدة وشهادة اللغة ناقصة.",
+        "m2": "شكرا لينا! سأسلم الوثائق للمترجم يوم الإثنين.",
+        "m3": "ممتاز. بالنسبة لرسالة التحفيز، أضف فقرة عن مشروعك المهني، تركت لك ملاحظة في وثائقك.",
+        "m4": "حسنا، سأرسلها قبل موعدنا يوم الأربعاء."
+      }
+    },
+    "loading": "جارٍ التحميل"
+  }
+}
