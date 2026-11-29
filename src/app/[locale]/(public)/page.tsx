@@ -26,12 +26,13 @@ export default async function HomePage() {
 
   return (
     <>
-      <HeroSection stats={stats} photo={images.hero} />
+      <HeroSection photo={images.hero} students={images.heroStudents} />
       <PolesSection
         languages={languages}
         destinations={destinations}
         languagesImage={images.poleLanguages}
         abroadImage={images.poleAbroad}
+        stats={stats}
       />
       <LanguagesCatalogSection languages={languages} />
       <StudyAbroadSection

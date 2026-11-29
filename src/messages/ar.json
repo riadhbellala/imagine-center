@@ -111,7 +111,8 @@
       "whyGroup": "فوج صغير من الطلاب يعمل حول طاولة مستديرة",
       "whyTeacher": "أستاذ يشرح على السبورة لفوج من الطلاب",
       "test": "طالب يراجع بتركيز واضعًا سمّاعات على أذنيه",
-      "placeholder": "الصورة قريبًا"
+      "placeholder": "الصورة قريبًا",
+      "heroStudents": "ثلاثة طلاب مبتسمين يحملون دفاترهم"
     },
     "hero": {
       "muted": "حلمك،",
@@ -120,14 +121,7 @@
       "ctaPrimary": "اجتز اختبار المستوى",
       "ctaSecondary": "اكتشف دروسنا",
       "statsLabel": "إيماجين سنتر بالأرقام",
-      "board": {
-        "learn": "أتعلّم",
-        "go": "أسافر إلى",
-        "learnShort": "أتعلّم",
-        "goShort": "أسافر إلى"
-      },
       "pick": "اختر لغتك",
-      "announce": "أتعلّم {language}، أسافر إلى {city}",
       "ctaCourses": {
         "english": "دروس الإنجليزية",
         "french": "دروس الفرنسية",
@@ -135,44 +129,23 @@
         "spanish": "دروس الإسبانية",
         "turkish": "دروس التركية"
       },
-      "pairs": {
-        "english": {
-          "board": "الإنجليزية",
-          "city": "لندن",
-          "spoken": "الإنجليزية",
-          "cityName": "لندن"
-        },
-        "french": {
-          "board": "الفرنسية",
-          "city": "باريس",
-          "spoken": "الفرنسية",
-          "cityName": "باريس"
-        },
-        "german": {
-          "board": "الألمانية",
-          "city": "برلين",
-          "spoken": "الألمانية",
-          "cityName": "برلين"
-        },
-        "spanish": {
-          "board": "الإسبانية",
-          "city": "برشلونة",
-          "spoken": "الإسبانية",
-          "cityName": "برشلونة"
-        },
-        "turkish": {
-          "board": "التركية",
-          "city": "إسطنبول",
-          "spoken": "التركية",
-          "cityName": "إسطنبول"
-        }
-      },
-      "level": "المستوى المقدّر",
-      "groups": "أفواج",
-      "batna": "باتنة",
       "caption": "حلمك يبدأ هنا، في باتنة.",
       "discover": "اكتشف المركز",
-      "pickLabel": "لغة المسار"
+      "pickLabel": "اختيار لغة",
+      "testLink": "اجتياز اختبار المستوى",
+      "eyebrowSchool": "مدرسة لغات — باتنة",
+      "announceGreeting": "{word} — {language}",
+      "sentence": "تعلّم لغة في أفواج صغيرة، من A1 إلى C1، في باتنة.",
+      "sayIn": "قلها بـ",
+      "langLower": {
+        "english": "الإنجليزية",
+        "french": "الفرنسية",
+        "german": "الألمانية",
+        "spanish": "الإسبانية",
+        "turkish": "التركية"
+      },
+      "chipGroups": "أفواج صغيرة",
+      "captionSub": "مسارك يبدأ هنا، في باتنة."
     },
     "stats": {
       "instagram": "متابع على إنستغرام",

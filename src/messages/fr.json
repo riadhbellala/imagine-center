@@ -111,7 +111,8 @@
       "whyGroup": "Un petit groupe d'étudiants travaille autour d'une table ronde",
       "whyTeacher": "Un enseignant explique au tableau à un groupe d'étudiants",
       "test": "Un étudiant concentré révise avec un casque audio",
-      "placeholder": "Photo à venir"
+      "placeholder": "Photo à venir",
+      "heroStudents": "Trois étudiants souriants, cahiers à la main"
     },
     "hero": {
       "muted": "Votre rêve,",
@@ -120,14 +121,7 @@
       "ctaPrimary": "Passer le test de niveau",
       "ctaSecondary": "Découvrir nos cours",
       "statsLabel": "Imagine Center en chiffres",
-      "board": {
-        "learn": "J'APPRENDS",
-        "go": "JE PARS À",
-        "learnShort": "J'APPRENDS",
-        "goShort": "JE PARS À"
-      },
       "pick": "Choisissez votre langue",
-      "announce": "J'apprends {language}, je pars à {city}",
       "ctaCourses": {
         "english": "Voir les cours d'anglais",
         "french": "Voir les cours de français",
@@ -135,44 +129,23 @@
         "spanish": "Voir les cours d'espagnol",
         "turkish": "Voir les cours de turc"
       },
-      "pairs": {
-        "english": {
-          "board": "L'ANGLAIS",
-          "city": "LONDRES",
-          "spoken": "l'anglais",
-          "cityName": "Londres"
-        },
-        "french": {
-          "board": "LE FRANÇAIS",
-          "city": "PARIS",
-          "spoken": "le français",
-          "cityName": "Paris"
-        },
-        "german": {
-          "board": "L'ALLEMAND",
-          "city": "BERLIN",
-          "spoken": "l'allemand",
-          "cityName": "Berlin"
-        },
-        "spanish": {
-          "board": "L'ESPAGNOL",
-          "city": "BARCELONE",
-          "spoken": "l'espagnol",
-          "cityName": "Barcelone"
-        },
-        "turkish": {
-          "board": "LE TURC",
-          "city": "ISTANBUL",
-          "spoken": "le turc",
-          "cityName": "Istanbul"
-        }
-      },
-      "level": "Niveau estimé",
-      "groups": "Groupes",
-      "batna": "BATNA",
       "caption": "Votre rêve commence ici — à Batna.",
       "discover": "Découvrir le centre",
-      "pickLabel": "Langue du parcours"
+      "pickLabel": "Choisir une langue",
+      "testLink": "Passer le test de niveau",
+      "eyebrowSchool": "École de langues — Batna",
+      "announceGreeting": "{word} — {language}",
+      "sentence": "Apprenez une langue en petits groupes, du A1 au C1, à Batna.",
+      "sayIn": "Dites-le en",
+      "langLower": {
+        "english": "anglais",
+        "french": "français",
+        "german": "allemand",
+        "spanish": "espagnol",
+        "turkish": "turc"
+      },
+      "chipGroups": "Petits groupes",
+      "captionSub": "Votre parcours commence ici — à Batna."
     },
     "stats": {
       "instagram": "abonnés Instagram",

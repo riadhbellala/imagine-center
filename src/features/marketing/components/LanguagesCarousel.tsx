@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import * as m from 'motion/react-m';
 import { useLocale } from 'next-intl';
 
 import { DragCursor } from '@/components/motion/DragCursor';
@@ -112,7 +113,16 @@ export function LanguagesCarousel({
       <DragCursor label={labels.drag}>
         <div role="region" aria-roledescription="carousel" aria-label={labels.carousel}>
           {/* The sheet clips horizontally; vertical room lets tilted cards breathe. */}
-          <div ref={viewportRef} dir={rtl ? 'rtl' : 'ltr'} className="-my-8 py-8">
+          {/* Reveals every card at once when the carousel enters view (off-screen cards too),
+              so the peeking next card is visible on phones. */}
+          <m.div
+            ref={viewportRef}
+            dir={rtl ? 'rtl' : 'ltr'}
+            className="-my-8 py-8"
+            initial="hidden"
+            whileInView="shown"
+            viewport={{ once: true, amount: 0.2 }}
+          >
             <FocusGroup className="flex touch-pan-y gap-4 md:gap-5">
               {items.map((item, index) => (
                 <div
@@ -135,7 +145,7 @@ export function LanguagesCarousel({
                 </div>
               ))}
             </FocusGroup>
-          </div>
+          </m.div>
         </div>
       </DragCursor>
     </div>

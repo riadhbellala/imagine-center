@@ -446,14 +446,32 @@ JS tokens live in `src/lib/config/motion.ts`; motion runs through `LazyMotion` +
   slogan, language + CTA row. Radix Dialog for focus trap / Escape / focus return.
 - Dashboard, portal and the placement-test header are untouched.
 
-## 19. Hero — "From the dream to the center"
+## 19. Hero — "The portal"
 
-- Start column: two-tone headline (word mask), split-flap departure board (11 cells, per-letter
-  Solari flips; Arabic flips whole words), flag-chip picker, one sentence, adaptive CTA + test.
-- End column: arch window (deep tile, skyline, grain) with the landmark rising 15% above it and
-  three floating white fragments (boarding pass, level ring, groups chip).
-- Background: blueprint grid (4% ink, radial fade) + dashed flight path BATNA → arch.
-- Auto-cycle 3.6s; user pick pauses 10s; paused off-screen / hidden tab / hover / menu open.
-- `pin:` variant (≥1024 wide, ≥760 tall, motion allowed): 165svh track, sticky stage; the arch
-  clip-path morphs into a full-width 40px window revealing the classroom photo + caption.
-  Otherwise the photo is a separate card under the stats.
+**Rule: max 6 elements, one focal path.** Eyebrow · flag selector ("Dites-le en" + 5 flags) ·
+giant greeting · blue portal with the students · one sentence (the h1, h3 size, ink) · actions
+(blue "Passer le test de niveau" + rolling underline link). Nothing else — stats live in the
+Poles section, study abroad in the menu and the Poles section.
+
+**Hierarchy:** 1 greeting word → 2 portal + students → 3 sentence → 4 actions; eyebrow and
+selector are small metadata. Eye path (Z): eyebrow → word → into the blue → faces → the
+hand/gaze leads back to the sentence and the CTA.
+
+**Geometry (single source of truth):** `.hero-portal` CSS variables (`--portal-x-start`,
+`--portal-top-start`, `--portal-top-end`, `--portal-radius`) read by
+`features/marketing/lib/portal-geometry.ts`, which builds every dependent shape: the portal
+path, the word colour split (ink outside / white inside, even-odd clip), the students' strip
+(clipped on the sides and bottom, open at the top so heads break out) and the path end.
+Mirrored in RTL.
+
+Defaults: portal from 52% of the width, top edge 34% → 22% of the hero height; heads rise
+~14% of the hero above the edge (10% on phones). The word (clamp 6rem → 14rem) starts at the
+content edge, short greetings shift so ≥ 1.5 letters land on the blue. Above the edge the
+students go through an alpha threshold filter (no cut-out halo). Everything rests at 100%
+opacity; scroll-driven fades start after 5% of the track.
+
+Cycle 3.6s: flag → dot travels the dotted path (ink 28% / white 45%) to the waving hand
+(`studentsArt.hand`) → ring pulse → word rolls at ~70%.
+`pin:` (motion allowed; phones ≥700px tall, larger screens ≥760px tall): the portal straightens
+and grows into the classroom window + caption. Phones: stacked, word in full ink, portal under
+the content (geometry measured from the content bottom) with heads popping out.

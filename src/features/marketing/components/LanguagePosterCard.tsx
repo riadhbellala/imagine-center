@@ -4,14 +4,15 @@ import { useState, type FocusEvent, type PointerEvent } from 'react';
 import { ArrowUpRight, Clock } from 'lucide-react';
 import Image from 'next/image';
 import * as m from 'motion/react-m';
+import { useLocale } from 'next-intl';
 import { useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
 
 import { FillButton } from '@/components/motion/FillButton';
 import { FOCUS_ITEM } from '@/components/motion/FocusGroup';
-import { Reveal } from '@/components/motion/Reveal';
 import { useFinePointer } from '@/components/motion/useFinePointer';
 import { FlagCircle } from '@/components/shared/FlagCircle';
 import { Link } from '@/i18n/navigation';
+import { getDirection } from '@/i18n/routing';
 import { DURATION, EASE_OUT, SPRING, SPRING_CONFIG } from '@/lib/config/motion';
 import type { FlagCode, ImageAsset, SkylineKey } from '@/lib/types';
 import { cn } from '@/lib/utils/cn';
@@ -56,6 +57,7 @@ const ITEM = {
 export function LanguagePosterCard({ item, index, labels, ctaHref }: LanguagePosterCardProps) {
   const fine = useFinePointer();
   const reduce = useReducedMotion() ?? false;
+  const rtl = getDirection(useLocale()) === 'rtl';
   const interactive = fine && !reduce;
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -88,7 +90,18 @@ export function LanguagePosterCard({ item, index, labels, ctaHref }: LanguagePos
   }
 
   return (
-    <Reveal from="end" delay={index * 0.07} blur={10} className="h-full">
+    <m.div
+      className="h-full"
+      variants={{
+        hidden: reduce ? { opacity: 0 } : { opacity: 0, x: rtl ? -48 : 48, filter: 'blur(10px)' },
+        shown: {
+          opacity: 1,
+          x: 0,
+          filter: 'blur(0px)',
+          transition: { duration: DURATION.reveal, delay: index * 0.07, ease: EASE_OUT },
+        },
+      }}
+    >
       <div className="h-full">
         <m.article
           aria-label={item.label}
@@ -117,12 +130,16 @@ export function LanguagePosterCard({ item, index, labels, ctaHref }: LanguagePos
           {/* Landmark: the subject. Rises from behind the strip on enter, lifts on hover. */}
           <m.div
             className="pointer-events-none absolute start-[10%] bottom-[13%] z-[1] h-[72%] w-[80%]"
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: '30%' }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={
-              reduce ? { duration: 0.3 } : { ...SPRING.smooth, delay: 0.3 + index * 0.08 }
-            }
+            variants={{
+              hidden: reduce ? { opacity: 0 } : { opacity: 0, y: '30%' },
+              shown: {
+                opacity: 1,
+                y: 0,
+                transition: reduce
+                  ? { duration: 0.3 }
+                  : { ...SPRING.smooth, delay: 0.3 + index * 0.08 },
+              },
+            }}
           >
             <m.div className="size-full" style={interactive ? { x: landmarkX } : undefined}>
               <m.div
@@ -269,6 +286,6 @@ export function LanguagePosterCard({ item, index, labels, ctaHref }: LanguagePos
           ) : null}
         </m.article>
       </div>
-    </Reveal>
+    </m.div>
   );
 }

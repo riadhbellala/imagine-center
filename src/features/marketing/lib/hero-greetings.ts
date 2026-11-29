@@ -1,53 +1,52 @@
-import type { FlagCode, ImageAsset, LanguageProgram, SkylineKey } from '@/lib/types';
+import type { FlagCode, ImageAsset, LanguageProgram } from '@/lib/types';
 
-/** One "language → city" pair of the hero story. Labels live in `home.hero.pairs.<id>`. */
-export interface HeroPair {
+/**
+ * "Dites bonjour." — one greeting per language. The word and its phonetic stay in their own
+ * language/script in both locales; every other label lives in `home.hero`.
+ */
+export interface HeroGreeting {
   id: LanguageProgram['id'];
-  /** IATA-like city code for the boarding pass (Latin in both locales). */
-  airport: string;
+  word: string;
+  phonetic: string;
   countryCodes: FlagCode[];
-  skyline: SkylineKey;
+  /** Shown inside the postage stamp. */
   landmark: ImageAsset;
 }
 
-/**
- * Spain uses Barcelona (not Madrid): the landmark cut-out we have is the Sagrada Família,
- * and the skyline art is Barcelona's.
- */
-export const heroPairs: HeroPair[] = [
+export const heroGreetings: HeroGreeting[] = [
   {
     id: 'english',
-    airport: 'LON',
+    word: 'Hello',
+    phonetic: '/həˈləʊ/',
     countryCodes: ['GB', 'US'],
-    skyline: 'london',
     landmark: { src: '/images/languages/landmark-english.png', width: 235, height: 1074 },
   },
   {
     id: 'french',
-    airport: 'PAR',
+    word: 'Bonjour',
+    phonetic: '/bɔ̃.ʒuʁ/',
     countryCodes: ['FR', 'CA'],
-    skyline: 'paris',
     landmark: { src: '/images/languages/landmark-french.png', width: 567, height: 1045 },
   },
   {
     id: 'german',
-    airport: 'BER',
+    word: 'Hallo',
+    phonetic: '/haˈloː/',
     countryCodes: ['DE'],
-    skyline: 'berlin',
     landmark: { src: '/images/languages/landmark-german.png', width: 733, height: 732 },
   },
   {
     id: 'spanish',
-    airport: 'BCN',
+    word: 'Hola',
+    phonetic: '/ˈo.la/',
     countryCodes: ['ES'],
-    skyline: 'barcelona',
     landmark: { src: '/images/languages/landmark-spanish.png', width: 581, height: 970 },
   },
   {
     id: 'turkish',
-    airport: 'IST',
+    word: 'Merhaba',
+    phonetic: '/meɾ.ha.ba/',
     countryCodes: ['TR'],
-    skyline: 'istanbul',
     landmark: { src: '/images/languages/landmark-turkish.png', width: 307, height: 1062 },
   },
 ];

@@ -1,9 +1,11 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import * as m from 'motion/react-m';
 import {
   AnimatePresence,
+  animate,
   useMotionValue,
   useReducedMotion,
   useScroll,
@@ -12,118 +14,194 @@ import {
 } from 'motion/react';
 import { useLocale } from 'next-intl';
 
+import { UnderlineBar, underlineLink } from '@/components/motion/AnimatedUnderline';
 import { FillButton } from '@/components/motion/FillButton';
 import { Magnetic } from '@/components/motion/Magnetic';
 import { useFinePointer } from '@/components/motion/useFinePointer';
+import { Link } from '@/i18n/navigation';
 import { getDirection, type AppLocale } from '@/i18n/routing';
-import { DURATION, EASE_OUT, SPRING_CONFIG } from '@/lib/config/motion';
+import { DURATION, EASE_OUT, SPRING, SPRING_CONFIG } from '@/lib/config/motion';
 import type { ImageAsset } from '@/lib/types';
-import { INTL_LOCALE } from '@/lib/utils/format';
+import { cn } from '@/lib/utils/cn';
 
-import type { HeroPair } from '../../lib/hero-pairs';
-import { ArchStage } from './ArchStage';
-import { DepartureBoard } from './DepartureBoard';
-import { FlightPath } from './FlightPath';
-import { LanguagePicker } from './LanguagePicker';
+import type { HeroGreeting } from '../../lib/hero-greetings';
+import {
+  abovePath,
+  edgeAt,
+  insidePanel,
+  mx,
+  outsidePath,
+  panelPath,
+  panelPoints,
+  readPortalVars,
+  studentsArt,
+  type PortalBox,
+} from '../../lib/portal-geometry';
+import { FlagSelector } from './FlagSelector';
+import { GREETING_DESKTOP_SIZE, GreetingWord } from './GreetingWord';
+import { GreetingPath } from './GreetingPath';
+import { PortalPanel } from './PortalPanel';
+import { PortalStudents } from './PortalStudents';
 
 const CYCLE_MS = 3600;
 const USER_PAUSE_MS = 10_000;
-const INTRO_MS = 2200;
+/** The word rolls when the dot is ~70% along the path. */
+const ARRIVE_MS = 630;
+/** Mirrors the CSS `pin:` variant: phones ≥700px tall, larger screens ≥760px tall, motion OK. */
 const PIN_QUERY =
-  '(min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference)';
+  '(prefers-reduced-motion: no-preference) and (((max-width: 1023px) and (min-height: 700px)) or (min-height: 760px))';
+const DESKTOP_QUERY = '(min-width: 1024px)';
+/** Outgoing elements start moving only after this much scroll (full opacity at rest). */
+const REST = 0.05;
 
-export interface HeroPairView extends HeroPair {
+export interface HeroGreetingView extends HeroGreeting {
   name: string;
-  board: string;
-  city: string;
+  lower: string;
   cta: string;
   announce: string;
-  alt: string;
 }
 
 interface HeroStageProps {
-  /** Server-rendered headline (word-mask reveal). */
-  headline: ReactNode;
-  paragraph: string;
-  pairs: HeroPairView[];
+  greetings: HeroGreetingView[];
   photo: ImageAsset | null;
+  students: ImageAsset | null;
   labels: {
-    learn: string;
-    go: string;
-    pick: string;
+    eyebrow: string;
+    sayIn: string;
     pickGroup: string;
+    sentence: string;
+    sentenceId: string;
     test: string;
     coursesHref: string;
-    batna: string;
+    chipGroups: string;
+    chipLevels: string;
     photoAlt: string;
-    caption: string;
+    studentsAlt: string;
+    captionMuted: string;
+    captionStrong: string;
+    captionSub: string;
     discover: string;
     discoverHref: string;
-    level: string;
-    groups: string;
-    levels: string;
   };
 }
 
+interface Layout {
+  box: PortalBox;
+  /** Desktop word metrics (0 on phones). */
+  fontSize: number;
+  widths: number[];
+  /** Word zone placeholder (content padding x, top). */
+  zoneLeft: number;
+  zoneTop: number;
+}
+
 /**
- * The hero's single client orchestrator: the active pair (auto-cycle every 3.6s, paused off
- * screen / tab hidden / hovered / menu open / 10s after a pick), pointer depth, the intro and
- * the desktop pin (scroll: dream → reality).
+ * "The portal" — six elements: eyebrow, flag selector, giant greeting, blue portal with the
+ * students, one sentence (h1), actions. Desktop: the word is drawn twice (ink outside / white
+ * inside the portal), the students pop out above the angled edge, a dotted path links the
+ * active flag to the waving hand. Phones: stacked, the portal below; both pin and morph into
+ * the classroom window when there is room.
  */
-export function HeroStage({ headline, paragraph, pairs, photo, labels }: HeroStageProps) {
+export function HeroStage({ greetings, photo, students, labels }: HeroStageProps) {
   const locale = useLocale() as AppLocale;
   const rtl = getDirection(locale) === 'rtl';
   const reduce = useReducedMotion() ?? false;
   const fine = useFinePointer();
   const trackRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const slotRef = useRef<HTMLDivElement>(null);
-  const markerRef = useRef<HTMLSpanElement | null>(null);
+  const columnRef = useRef<HTMLDivElement>(null);
+  const zoneRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const measureRefs = useRef<Array<HTMLSpanElement | null>>([]);
+  const flagRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const arriveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const activeRef = useRef(0);
 
   const [active, setActive] = useState(0);
+  const [shown, setShown] = useState(0);
   const [changeKey, setChangeKey] = useState(0);
   const [announce, setAnnounce] = useState('');
-  const [skipped, setSkipped] = useState(false);
-  const [loadAll, setLoadAll] = useState(false);
   const [pinned, setPinned] = useState(false);
+  const [desktop, setDesktop] = useState(false);
+  const [layout, setLayout] = useState<Layout | null>(null);
+  const [pathD, setPathD] = useState<string | null>(null);
   const state = useRef({ inView: true, hover: false, pausedUntil: 0, introDone: false });
 
-  // Desktop pin (mirrors the CSS `pin:` variant).
   useEffect(() => {
-    const media = window.matchMedia(PIN_QUERY);
-    const sync = () => setPinned(media.matches);
+    const pin = window.matchMedia(PIN_QUERY);
+    const wide = window.matchMedia(DESKTOP_QUERY);
+    const sync = () => {
+      setPinned(pin.matches);
+      setDesktop(wide.matches);
+    };
     const frame = requestAnimationFrame(sync);
-    media.addEventListener('change', sync);
+    pin.addEventListener('change', sync);
+    wide.addEventListener('change', sync);
     return () => {
       cancelAnimationFrame(frame);
-      media.removeEventListener('change', sync);
+      pin.removeEventListener('change', sync);
+      wide.removeEventListener('change', sync);
     };
   }, []);
 
-  // Intro: done after ~2.2s, or skipped by the first scroll / click / key.
+  // One measurement pass: stage box, portal geometry (CSS variables on desktop; on phones the
+  // portal starts under the content), word metrics and the word zone (resize + font load).
+  const boxMv = useMotionValue<PortalBox | null>(null);
   useEffect(() => {
-    const done = window.setTimeout(() => {
-      state.current.introDone = true;
-      setLoadAll(true);
-    }, INTRO_MS);
-    function skip() {
-      if (state.current.introDone) return;
-      state.current.introDone = true;
-      setSkipped(true);
-      setLoadAll(true);
+    const stage = stageRef.current;
+    if (!stage) return;
+    function measure() {
+      const column = columnRef.current;
+      const zone = zoneRef.current;
+      const content = contentRef.current;
+      if (!stage || !column) return;
+      const w = stage.offsetWidth;
+      const h = stage.offsetHeight;
+      let vars = readPortalVars(stage);
+      if (!desktop && content) {
+        const bottom = column.offsetTop + content.offsetTop + content.offsetHeight;
+        const topEnd = Math.min(0.9, (bottom + 56) / h);
+        vars = { ...vars, xStart: 0, topEnd, topStart: Math.min(0.94, topEnd + 0.06) };
+      }
+      const box: PortalBox = { w, h, rtl, vars };
+      boxMv.set(box);
+      const first = measureRefs.current[0];
+      setLayout({
+        box,
+        fontSize: desktop && first ? parseFloat(getComputedStyle(first).fontSize) : 0,
+        widths: measureRefs.current.map((el) => el?.offsetWidth ?? 0),
+        zoneLeft: zone ? column.offsetLeft + zone.offsetLeft : 0,
+        zoneTop: zone ? column.offsetTop + zone.offsetTop : 0,
+      });
     }
-    window.addEventListener('wheel', skip, { once: true, passive: true });
-    window.addEventListener('pointerdown', skip, { once: true });
-    window.addEventListener('keydown', skip, { once: true });
+    const frame = requestAnimationFrame(measure);
+    void document.fonts?.ready.then(measure);
+    const observer = new ResizeObserver(measure);
+    observer.observe(stage);
+    if (contentRef.current) observer.observe(contentRef.current);
     return () => {
-      window.clearTimeout(done);
-      window.removeEventListener('wheel', skip);
-      window.removeEventListener('pointerdown', skip);
-      window.removeEventListener('keydown', skip);
+      cancelAnimationFrame(frame);
+      observer.disconnect();
     };
-  }, []);
+  }, [rtl, desktop, boxMv]);
 
-  // Visibility of the hero.
+  // Intro: the portal rises while its angle settles (final value at once for reduced motion).
+  const intro = useMotionValue(reduce ? 1 : 0);
+  useEffect(() => {
+    if (reduce) {
+      intro.set(1);
+      state.current.introDone = true;
+      return;
+    }
+    const controls = animate(intro, 1, { ...SPRING.smooth, delay: 0.1 });
+    const done = window.setTimeout(() => (state.current.introDone = true), 1500);
+    return () => {
+      controls.stop();
+      intro.set(1);
+      window.clearTimeout(done);
+    };
+  }, [intro, reduce]);
+
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
@@ -134,58 +212,166 @@ export function HeroStage({ headline, paragraph, pairs, photo, labels }: HeroSta
     return () => observer.disconnect();
   }, []);
 
-  const go = useCallback((index: number) => {
-    setActive(index);
-    setChangeKey((k) => k + 1);
-  }, []);
+  /** flag activates → dot travels → word rolls at ~70% (instantly without the path). */
+  const change = useCallback(
+    (next: number) => {
+      activeRef.current = next;
+      setActive(next);
+      setChangeKey((k) => k + 1);
+      clearTimeout(arriveTimer.current);
+      arriveTimer.current = setTimeout(() => setShown(next), desktop && !reduce ? ARRIVE_MS : 0);
+    },
+    [desktop, reduce],
+  );
 
-  // Auto-cycle.
+  useEffect(() => () => clearTimeout(arriveTimer.current), []);
+
   useEffect(() => {
     const id = window.setInterval(() => {
       const s = state.current;
       const menuOpen = document.documentElement.dataset.menu === 'open';
       if (!s.introDone || !s.inView || s.hover || menuOpen || document.hidden) return;
       if (Date.now() < s.pausedUntil) return;
-      setActive((current) => (current + 1) % pairs.length);
-      setChangeKey((k) => k + 1);
+      change((activeRef.current + 1) % greetings.length);
     }, CYCLE_MS);
     return () => window.clearInterval(id);
-  }, [pairs.length]);
+  }, [greetings.length, change]);
 
   function pick(index: number) {
     state.current.pausedUntil = Date.now() + USER_PAUSE_MS;
-    if (index !== active) go(index);
-    const pair = pairs[index];
-    if (pair) setAnnounce(pair.announce);
+    if (index !== active) change(index);
+    const greeting = greetings[index];
+    if (greeting) setAnnounce(greeting.announce);
   }
 
-  // Pointer depth (desktop fine pointer only).
-  const rawX = useMotionValue(0);
-  const rawY = useMotionValue(0);
-  const px = useSpring(rawX, SPRING_CONFIG.float);
-  const py = useSpring(rawY, SPRING_CONFIG.float);
-  const depth = fine && !reduce;
+  const box = layout?.box ?? null;
 
-  function onPointerMove(event: PointerEvent<HTMLDivElement>) {
-    if (!depth) return;
-    const box = event.currentTarget.getBoundingClientRect();
-    rawX.set((event.clientX - box.left) / box.width - 0.5);
-    rawY.set((event.clientY - box.top) / box.height - 0.5);
+  // Word: starts at the content edge; short words shift so ≥ 1.5 letters land on the blue.
+  const fs = layout?.fontSize ?? 0;
+  const shownWidth = layout?.widths[shown] ?? 0;
+  const lineH = fs * 0.98;
+  let wordLeft = 0;
+  const wordTop = layout?.zoneTop ?? 0;
+  if (box && fs > 0 && layout) {
+    const x0 = box.w * box.vars.xStart;
+    const ltr = Math.max(layout.zoneLeft, x0 + fs * 0.87 - shownWidth);
+    wordLeft = rtl ? box.w - ltr - shownWidth : ltr;
+  }
+  const leftTarget = useMotionValue(0);
+  const wordX = useSpring(leftTarget, SPRING_CONFIG.smooth);
+  useEffect(() => {
+    if (wordLeft === 0) return;
+    if (leftTarget.get() === 0) wordX.jump(wordLeft);
+    leftTarget.set(wordLeft);
+  }, [wordLeft, leftTarget, wordX]);
+
+  // Students: spanning the portal's width (side cuts clipped), heads ~14% of the hero above
+  // the edge (10% on phones), bottom always below the portal bottom.
+  let studentsBox = { left: 0, top: 0, width: 0, height: 0 };
+  if (box) {
+    const p = panelPoints(box, 0, 1);
+    const panelW = box.w - p.x0;
+    let width = panelW + 16;
+    let height = width / studentsArt.ratio;
+    const centerEdge = edgeAt(box, p.x0 + panelW / 2);
+    const top = centerEdge - box.h * (desktop ? 0.14 : 0.1) - studentsArt.headTop * height;
+    if (top + height < box.h + 8) {
+      height = box.h + 8 - top;
+      width = height * studentsArt.ratio;
+    }
+    const ltrLeft = Math.min(p.x0 - 8, p.x0 + panelW / 2 - width / 2);
+    studentsBox = { left: rtl ? box.w - ltrLeft - width : ltrLeft, top, width, height };
   }
 
-  // Scroll: dream → reality (pinned only).
+  // Path: centre-bottom of the active flag → under the word → the waving hand.
+  useEffect(() => {
+    const stage = stageRef.current;
+    const flag = flagRefs.current[active];
+    if (!stage || !flag || !box || !desktop || studentsBox.width === 0) {
+      const frame = requestAnimationFrame(() => setPathD(null));
+      return () => cancelAnimationFrame(frame);
+    }
+    const s = stage.getBoundingClientRect();
+    const f = flag.getBoundingClientRect();
+    const sx = f.left + f.width / 2 - s.left;
+    const sy = f.top + f.height - s.top + 4;
+    const hx = studentsBox.left + studentsBox.width * studentsArt.hand.x;
+    const hy = studentsBox.top + studentsBox.height * studentsArt.hand.y;
+    const under = wordTop + lineH + 28;
+    const d = `M ${sx} ${sy} C ${sx} ${under}, ${hx + (rtl ? 240 : -240)} ${under + 24}, ${hx} ${hy}`;
+    const frame = requestAnimationFrame(() => setPathD(d));
+    return () => cancelAnimationFrame(frame);
+  }, [
+    active,
+    box,
+    desktop,
+    rtl,
+    studentsBox.left,
+    studentsBox.top,
+    studentsBox.width,
+    studentsBox.height,
+    wordTop,
+    lineH,
+  ]);
+
+  // Scroll: dream → reality (pinned). Everything rests at full opacity until REST.
   const { scrollYProgress } = useScroll({ target: trackRef, offset: ['start start', 'end end'] });
   const zero = useMotionValue(0);
   const progress = pinned ? scrollYProgress : zero;
-  const startOpacity = useTransform(progress, [0, 0.45], [1, 0]);
-  const startY = useTransform(progress, [0, 0.35], [0, -40]);
-  const startEvents = useTransform(progress, (v) => (v > 0.4 ? 'none' : 'auto'));
+  const morph = useTransform(progress, [0.2, 0.8], [0, 1], { clamp: true });
+  const panelClip = useTransform((): string => {
+    const b = boxMv.get();
+    return b ? `path('${panelPath(b, morph.get(), intro.get())}')` : 'inset(100% 0 0 0)';
+  });
+  const outsideClip = useTransform((): string => {
+    const b = boxMv.get();
+    return b ? `path(evenodd, '${outsidePath(b, 0, 1)}')` : 'none';
+  });
+  const insideClip = useTransform((): string => {
+    const b = boxMv.get();
+    return b ? `path('${panelPath(b, 0, intro.get())}')` : 'inset(100% 0 0 0)';
+  });
+  const aboveClip = useTransform((): string => {
+    const b = boxMv.get();
+    return b ? `path('${abovePath(b, intro.get())}')` : 'inset(100% 0 0 0)';
+  });
+  const startOpacity = useTransform(progress, [REST, 0.35], [1, 0]);
+  const startY = useTransform(progress, [REST, 0.35], [0, -40]);
+  const whiteWordOpacity = useTransform(progress, [0.15, 0.35], [1, 0]);
+  const studentsY = useTransform(progress, [REST, 0.4], [0, 40]);
+  const studentsOpacity = useTransform(progress, [0.1, 0.4], [1, 0]);
+  const pathOpacity = useTransform(progress, [REST, 0.25], [1, 0]);
+  const startEvents = useTransform(progress, (v) => (v > 0.3 ? 'none' : 'auto'));
 
-  const pair = pairs[active] ?? pairs[0];
-  if (!pair) return null;
-  const first = changeKey === 0;
-  const instant = reduce || (skipped && first);
-  const boardDelay = first ? 700 : 0;
+  // Pointer depth: students only (+10px).
+  const rawX = useMotionValue(0);
+  const px = useSpring(rawX, SPRING_CONFIG.float);
+  const studentsX = useTransform(px, (v) => (fine && !reduce ? v * 20 : 0));
+
+  function onPointerMove(event: PointerEvent<HTMLDivElement>) {
+    const r = event.currentTarget.getBoundingClientRect();
+    const x = event.clientX - r.left;
+    const y = event.clientY - r.top;
+    if (fine && !reduce) rawX.set(x / r.width - 0.5);
+    const overWord = desktop && y >= wordTop && y <= wordTop + lineH;
+    state.current.hover = Boolean(box && (overWord || insidePanel(box, x, y)));
+  }
+
+  const greeting = greetings[active] ?? greetings[0];
+  const shownGreeting = greetings[shown] ?? greetings[0];
+  if (!greeting || !shownGreeting) return null;
+  const wordDelay = changeKey === 0 ? 0.6 : 0;
+  const fadeUp = (delay: number) => ({
+    initial: reduce ? { opacity: 1 } : { opacity: 0, y: 12, filter: 'blur(6px)' },
+    animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
+    transition: reduce ? { duration: 0 } : { duration: DURATION.reveal, delay, ease: EASE_OUT },
+  });
+  const edge = box
+    ? (() => {
+        const p = panelPoints(box, 0, 1);
+        return `M ${mx(box, p.x0)} ${p.yStart} L ${mx(box, box.w)} ${p.yEnd}`;
+      })()
+    : '';
 
   return (
     <div ref={trackRef} className="relative pin:h-[165svh]">
@@ -194,150 +380,224 @@ export function HeroStage({ headline, paragraph, pairs, photo, labels }: HeroSta
         onPointerMove={onPointerMove}
         onPointerLeave={() => {
           rawX.set(0);
-          rawY.set(0);
+          state.current.hover = false;
         }}
-        className="relative pin:sticky pin:top-0 pin:h-svh pin:pt-28 pin:pb-6"
+        className="hero-portal relative isolate flex flex-col lg:h-[max(46rem,100svh)] pin:sticky pin:top-0 pin:h-svh"
       >
-        {/* Blueprint grid. */}
-        <m.div
+        {/* A — canvas. */}
+        <div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-x-6 inset-y-0 blueprint md:-inset-x-10 xl:-inset-x-16"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.3 }}
-        />
-        <FlightPath
-          containerRef={stageRef}
-          startRef={markerRef}
-          endRef={slotRef}
-          flightKey={changeKey}
-          delay={first ? 0.9 : 0.25}
-          disabled={reduce}
-        />
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+        >
+          <div className="absolute inset-0 blueprint opacity-75" />
+          <div className="absolute end-[10%] bottom-[10%] size-[min(60vw,42rem)] rounded-pill bg-brand-50 blur-[100px]" />
+        </div>
 
-        <div className="relative grid gap-12 lg:h-full lg:grid-cols-12 lg:items-center lg:gap-8">
-          <m.div
-            className="relative z-[2] flex flex-col gap-6 lg:col-span-7 xl:gap-7"
-            style={{ opacity: startOpacity, y: startY, pointerEvents: startEvents }}
-          >
-            {headline}
-            <div
-              onPointerEnter={() => (state.current.hover = true)}
-              onPointerLeave={() => (state.current.hover = false)}
-              className="max-w-[36rem]"
+        {/* Measurers (desktop word size). */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none invisible absolute start-0 top-0 hidden lg:block"
+        >
+          {greetings.map((g, i) => (
+            <span
+              key={g.id}
+              ref={(node) => {
+                measureRefs.current[i] = node;
+              }}
+              className={cn(
+                'absolute block leading-[0.9] font-semibold tracking-[-0.05em] whitespace-nowrap',
+                GREETING_DESKTOP_SIZE,
+              )}
             >
-              <DepartureBoard
-                learnLabel={labels.learn}
-                goLabel={labels.go}
-                language={pair.board}
-                city={pair.city}
-                changeKey={changeKey}
-                delay={boardDelay}
-                instant={instant}
-                wordMode={locale === 'ar'}
+              {g.word}
+              <span className="ms-[0.04em] inline-block size-[0.15em]" />
+            </span>
+          ))}
+        </div>
+
+        {/* B portal, C students (all sizes), D word split + E path (desktop). */}
+        {box ? (
+          <>
+            <PortalPanel
+              clipPath={panelClip}
+              edge={edge}
+              chipStart={box.w * box.vars.xStart}
+              progress={progress}
+              pinned={pinned}
+              photo={photo}
+              labels={{
+                chipGroups: labels.chipGroups,
+                chipLevels: labels.chipLevels,
+                photoAlt: labels.photoAlt,
+                captionMuted: labels.captionMuted,
+                captionStrong: labels.captionStrong,
+                captionSub: labels.captionSub,
+                discover: labels.discover,
+                discoverHref: labels.discoverHref,
+              }}
+            />
+            {students ? (
+              <PortalStudents
+                image={students}
+                alt={labels.studentsAlt}
+                insideClip={insideClip}
+                aboveClip={aboveClip}
+                box={studentsBox}
+                x={studentsX}
+                y={studentsY}
+                opacity={studentsOpacity}
+                reduce={reduce}
                 rtl={rtl}
-                markerRef={(node) => {
-                  markerRef.current = node;
-                }}
-                batnaLabel={labels.batna}
               />
-            </div>
-            <div className="pt-3 lg:pt-5">
-              <LanguagePicker
-                label={labels.pick}
+            ) : null}
+            {desktop && fs > 0 ? (
+              <>
+                <m.div
+                  className="pointer-events-none absolute inset-0 z-[3]"
+                  style={{ clipPath: outsideClip, opacity: startOpacity }}
+                >
+                  <m.div className="absolute" style={{ left: 0, x: wordX, top: wordTop }}>
+                    <GreetingWord
+                      word={shownGreeting.word}
+                      delay={wordDelay}
+                      reduce={reduce}
+                      className={cn(GREETING_DESKTOP_SIZE, 'text-ink-900')}
+                    />
+                  </m.div>
+                </m.div>
+                <m.div
+                  className="pointer-events-none absolute inset-0 z-[3]"
+                  style={{ clipPath: insideClip, opacity: whiteWordOpacity }}
+                >
+                  <m.div className="absolute" style={{ left: 0, x: wordX, top: wordTop }}>
+                    <GreetingWord
+                      word={shownGreeting.word}
+                      delay={wordDelay}
+                      reduce={reduce}
+                      className={cn(GREETING_DESKTOP_SIZE, 'text-surface')}
+                      dotClassName="bg-surface"
+                    />
+                  </m.div>
+                </m.div>
+                {!reduce ? (
+                  <GreetingPath
+                    d={pathD}
+                    box={box}
+                    outsideClip={outsideClip}
+                    insideClip={insideClip}
+                    travelKey={changeKey}
+                    delay={0.9}
+                    opacity={pathOpacity}
+                  />
+                ) : null}
+              </>
+            ) : null}
+          </>
+        ) : null}
+
+        {/* Elements 1, 2, (3 on phones), 5, 6 — vertically centred on desktop. */}
+        <m.div
+          ref={columnRef}
+          className="pointer-events-none relative z-[5] flex flex-col px-4 pt-[5.5rem] md:px-10 lg:h-full lg:justify-center lg:pt-20 lg:pb-12 xl:px-16"
+          style={{ opacity: startOpacity, y: startY }}
+        >
+          <div ref={contentRef} className="flex flex-col">
+            <m.p
+              className="pointer-events-auto flex items-center gap-2.5 text-caption font-medium tracking-[0.12em] text-ink-600 uppercase rtl:tracking-normal"
+              {...fadeUp(1)}
+            >
+              <span aria-hidden="true" className="size-2 shrink-0 rounded-pill bg-brand" />
+              {labels.eyebrow}
+            </m.p>
+            <m.div
+              className="pointer-events-auto mt-6"
+              style={{ pointerEvents: startEvents }}
+              {...fadeUp(1.05)}
+            >
+              <FlagSelector
+                label={labels.sayIn}
                 groupLabel={labels.pickGroup}
-                options={pairs.map((p) => ({
-                  id: p.id,
-                  name: p.name,
-                  flag: p.countryCodes[0] ?? 'GB',
+                options={greetings.map((g) => ({
+                  id: g.id,
+                  name: g.name,
+                  lower: g.lower,
+                  flag: g.countryCodes[0] ?? 'GB',
                 }))}
                 value={active}
                 onChange={pick}
-                delay={reduce ? 0 : 1}
+                flagRefs={flagRefs}
+                pulseKey={changeKey}
+              />
+            </m.div>
+
+            {/* Desktop: the word zone (the split word is drawn on top of it). Phones: the word. */}
+            <div
+              ref={zoneRef}
+              aria-hidden="true"
+              className={cn('mt-12 hidden h-[0.98em] lg:block', GREETING_DESKTOP_SIZE)}
+            />
+            <div className="mt-8 lg:hidden">
+              <GreetingWord
+                word={shownGreeting.word}
+                delay={wordDelay}
+                reduce={reduce}
+                className="text-[clamp(3.5rem,17vw,7rem)] text-ink-900"
               />
             </div>
-            <m.p
-              className="max-w-[46ch] text-body-lg text-ink-600"
-              initial={{ opacity: 0, y: 12, filter: 'blur(6px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              transition={{ duration: DURATION.reveal, delay: reduce ? 0 : 1.2, ease: EASE_OUT }}
-            >
-              {paragraph}
-            </m.p>
-            <m.div
-              className="flex flex-wrap items-center gap-3"
-              initial={{ opacity: 0, y: 12, filter: 'blur(6px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              transition={{ duration: DURATION.reveal, delay: reduce ? 0 : 1.3, ease: EASE_OUT }}
-            >
-              <Magnetic>
-                <FillButton href={labels.coursesHref} arrow>
+
+            <div className="pointer-events-auto mt-8 flex flex-col gap-6 lg:mt-12 lg:w-[min(34rem,calc(var(--portal-x-start)-6rem))]">
+              <m.h1
+                id={labels.sentenceId}
+                className="max-w-[34ch] text-h3 text-ink-800"
+                {...fadeUp(1.1)}
+              >
+                {labels.sentence}
+              </m.h1>
+              <m.div
+                className="flex flex-wrap items-center gap-x-6 gap-y-4"
+                style={{ pointerEvents: startEvents }}
+                {...fadeUp(1.2)}
+              >
+                <Magnetic>
+                  <FillButton href="/placement-test" arrow>
+                    {labels.test}
+                  </FillButton>
+                </Magnetic>
+                <Link
+                  href={labels.coursesHref}
+                  className={cn(
+                    underlineLink,
+                    'rounded-pill text-small font-medium text-ink-900 focus-ring outline-none',
+                  )}
+                >
                   <span className="relative inline-grid overflow-hidden">
                     <AnimatePresence initial={false} mode="popLayout">
                       <m.span
-                        key={pair.id}
+                        key={shownGreeting.id}
                         className="block whitespace-nowrap"
                         initial={{ y: '110%' }}
                         animate={{ y: '0%' }}
                         exit={{ y: '-110%' }}
-                        transition={{
-                          duration: DURATION.ui + 0.1,
-                          delay: first ? 0 : 1,
-                          ease: EASE_OUT,
-                        }}
+                        transition={{ duration: DURATION.ui + 0.1, delay: 0.15, ease: EASE_OUT }}
                       >
-                        {pair.cta}
+                        {shownGreeting.cta}
                       </m.span>
                     </AnimatePresence>
                   </span>
-                </FillButton>
-              </Magnetic>
-              <FillButton href="/placement-test" variant="outline">
-                {labels.test}
-              </FillButton>
-            </m.div>
-          </m.div>
-
-          <div
-            className="relative z-[2] lg:col-span-5"
-            onPointerEnter={() => (state.current.hover = true)}
-            onPointerLeave={() => (state.current.hover = false)}
-          >
-            {/* The arch slot: only measured; ArchStage draws on top of it. */}
-            <div
-              ref={slotRef}
-              className="relative mx-auto mt-[18%] aspect-[4/5.2] w-[min(100%,17rem)] sm:w-[min(100%,20rem)] lg:mt-[12%] lg:w-[min(100%,22rem)] xl:w-[min(100%,25rem)]"
-            />
+                  <ArrowUpRight
+                    className="size-4 rtl:-scale-x-100"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <UnderlineBar />
+                </Link>
+              </m.div>
+            </div>
           </div>
-        </div>
+        </m.div>
 
-        <ArchStage
-          stageRef={stageRef}
-          slotRef={slotRef}
-          pairs={pairs}
-          active={active}
-          changeKey={changeKey}
-          swapDelay={0.85}
-          pinned={pinned}
-          progress={progress}
-          px={depth ? px : zero}
-          py={depth ? py : zero}
-          reduce={reduce}
-          photo={photo}
-          intlLocale={INTL_LOCALE[locale]}
-          loadAll={loadAll}
-          rtl={rtl}
-          labels={{
-            photoAlt: labels.photoAlt,
-            caption: labels.caption,
-            discover: labels.discover,
-            discoverHref: labels.discoverHref,
-            level: labels.level,
-            groups: labels.groups,
-            levels: labels.levels,
-            from: 'ALG',
-          }}
-        />
+        {/* Phones: room for the portal under the content (the portal itself is the layer above). */}
+        <div aria-hidden="true" className="min-h-[96vw] flex-1 sm:min-h-[64vw] lg:hidden pin:min-h-0" />
 
         <p className="sr-only" aria-live="polite">
           {announce}

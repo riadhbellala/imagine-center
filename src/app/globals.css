@@ -573,24 +573,6 @@ html.lenis body {
   }
 }
 
-/* Split-flap board (departures) — one-shot mechanical flip per character step */
-@keyframes flap-top {
-  from {
-    transform: rotateX(0deg);
-  }
-  to {
-    transform: rotateX(-90deg);
-  }
-}
-@keyframes flap-bottom {
-  from {
-    transform: rotateX(90deg);
-  }
-  to {
-    transform: rotateX(0deg);
-  }
-}
-
 /* Row highlight after a mutation (one-shot) */
 @keyframes flash-sky {
   from {
@@ -682,18 +664,8 @@ html[data-menu='open'] .page-frame {
   scale: 0.98;
 }
 
-/* Split-flap: the folding half darkens as it turns away */
-@keyframes flap-shade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 0.55;
-  }
-}
-
 /* Hero pin (scroll morph): desktop with enough height, motion allowed */
-@custom-variant pin (@media (width >= 64rem) and (height >= 47.5rem) and (prefers-reduced-motion: no-preference));
+@custom-variant pin (@media (prefers-reduced-motion: no-preference) and (((width < 64rem) and (height >= 43.75rem)) or (height >= 47.5rem)));
 
 /* Blueprint grid behind the hero, faded toward the edges */
 @utility blueprint {
@@ -710,4 +682,22 @@ html[data-menu='open'] .page-frame {
     );
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, #000 30%, transparent 100%);
+}
+
+/* Postage stamp: perforated edge (holes only in the 8px padding band) */
+@utility stamp-edge {
+  padding: 8px;
+  --hole: 4px;
+  mask:
+    radial-gradient(var(--hole) at var(--hole) var(--hole), #0000 97%, #000) calc(var(--hole) * -1)
+      calc(var(--hole) * -1) / 12px 12px round,
+    linear-gradient(#000 0 0) content-box;
+}
+
+/* Hero portal geometry — the single source of truth (read by the hero's JS too). */
+.hero-portal {
+  --portal-x-start: 52%;
+  --portal-top-start: 34%;
+  --portal-top-end: 22%;
+  --portal-radius: 40px;
 }

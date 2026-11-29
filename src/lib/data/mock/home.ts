@@ -7,6 +7,7 @@ import type { Branch, Destination, HomeStat, LanguageProgram, StudyAbroadStep } 
 /** Image paths relative to /public. Existence is checked by the data layer. */
 export const homeImages = {
   hero: { src: '/images/home/hero.jpg', width: 1800, height: 1200 },
+  heroStudents: { src: '/images/home/hero-students.png', width: 1024, height: 1310 },
   poleLanguages: { src: '/images/home/languages.jpg', width: 1800, height: 1440 },
   poleAbroad: { src: '/images/home/abroad.jpg', width: 1350, height: 1800 },
   whyGroup: { src: '/images/home/why-group.jpg', width: 1800, height: 1440 },
