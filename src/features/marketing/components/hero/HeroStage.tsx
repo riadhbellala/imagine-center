@@ -257,13 +257,6 @@ export function HeroStage({ greetings, photo, students, labels }: HeroStageProps
     const ltr = Math.max(layout.zoneLeft, x0 + fs * 0.87 - shownWidth);
     wordLeft = rtl ? box.w - ltr - shownWidth : ltr;
   }
-  const leftTarget = useMotionValue(0);
-  const wordX = useSpring(leftTarget, SPRING_CONFIG.smooth);
-  useEffect(() => {
-    if (wordLeft === 0) return;
-    if (leftTarget.get() === 0) wordX.jump(wordLeft);
-    leftTarget.set(wordLeft);
-  }, [wordLeft, leftTarget, wordX]);
 
   // Students: spanning the portal's width (side cuts clipped), heads ~14% of the hero above
   // the edge (10% on phones), bottom always below the portal bottom.
@@ -479,7 +472,13 @@ export function HeroStage({ greetings, photo, students, labels }: HeroStageProps
                   className="pointer-events-none absolute inset-0 z-[3]"
                   style={{ clipPath: outsideClip, opacity: startOpacity }}
                 >
-                  <m.div className="absolute" style={{ left: 0, x: wordX, top: wordTop }}>
+                  <m.div
+                    className="absolute"
+                    style={{ left: 0, top: wordTop }}
+                    initial={false}
+                    animate={{ x: wordLeft }}
+                    transition={reduce ? { duration: 0 } : SPRING.smooth}
+                  >
                     <GreetingWord
                       word={shownGreeting.word}
                       delay={wordDelay}
@@ -492,7 +491,13 @@ export function HeroStage({ greetings, photo, students, labels }: HeroStageProps
                   className="pointer-events-none absolute inset-0 z-[3]"
                   style={{ clipPath: insideClip, opacity: whiteWordOpacity }}
                 >
-                  <m.div className="absolute" style={{ left: 0, x: wordX, top: wordTop }}>
+                  <m.div
+                    className="absolute"
+                    style={{ left: 0, top: wordTop }}
+                    initial={false}
+                    animate={{ x: wordLeft }}
+                    transition={reduce ? { duration: 0 } : SPRING.smooth}
+                  >
                     <GreetingWord
                       word={shownGreeting.word}
                       delay={wordDelay}

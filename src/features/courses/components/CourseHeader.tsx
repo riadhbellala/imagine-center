@@ -4,6 +4,8 @@ import Image from 'next/image';
 import { FlagCircle } from '@/components/shared/FlagCircle';
 import type { CourseInfo } from '@/lib/types';
 
+import { morphName } from '../lib/course-morph';
+import { HEADER_LANDMARK_SIZES } from '../lib/header-landmark';
 import { CourseActions } from './CourseActions';
 import { CourseBackButton } from './CourseBackButton';
 import { SkylineArt } from './SkylineArt';
@@ -28,9 +30,9 @@ interface CourseHeaderProps {
 export function CourseHeader({ course, labels }: CourseHeaderProps) {
   const { program } = course;
   return (
-    <ViewTransition name={`course-card-${course.languageId}`} share="morph" default="none">
+    <ViewTransition name={morphName('card', course.languageId)} share="morph-card" default="none">
       <header
-        data-course-header
+        data-course-header={course.languageId}
         className="relative mt-16 rounded-sheet tile-deep text-surface md:mt-24"
       >
         <div className="absolute inset-0 overflow-hidden rounded-sheet">
@@ -43,28 +45,32 @@ export function CourseHeader({ course, labels }: CourseHeaderProps) {
 
         {program.landmark ? (
           <ViewTransition
-            name={`course-landmark-${course.languageId}`}
-            share="morph"
+            name={morphName('landmark', course.languageId)}
+            share="morph-part"
             default="none"
           >
-            <div className="pointer-events-none absolute end-[4%] -top-[14%] bottom-0 w-[38%] max-md:hidden">
+            <div className="pointer-events-none absolute inset-x-[10%] bottom-0 h-56 md:start-auto md:end-[4%] md:-top-[14%] md:h-auto md:w-[38%]">
               <span className="absolute start-1/2 bottom-[-1%] h-[4%] w-[60%] -translate-x-1/2 rounded-pill bg-ink-900/40 blur-md rtl:translate-x-1/2" />
               <Image
                 src={program.landmark.src}
                 alt={labels.landmarkAlt}
                 fill
                 priority
-                sizes="(min-width: 768px) 38vw, 0px"
+                sizes={HEADER_LANDMARK_SIZES}
                 className="object-contain object-bottom"
               />
             </div>
           </ViewTransition>
         ) : null}
 
-        <div className="relative flex min-h-[30rem] flex-col gap-10 p-6 md:p-10 xl:p-16">
+        <div className="relative flex min-h-[30rem] flex-col gap-10 p-6 pb-60 md:p-10 xl:p-16">
           <div className="flex items-center justify-between gap-4">
             <CourseBackButton label={labels.back} />
-            <ViewTransition name={`course-flags-${course.languageId}`} share="morph" default="none">
+            <ViewTransition
+              name={morphName('flags', course.languageId)}
+              share="morph-part"
+              default="none"
+            >
               <span className="flex">
                 {program.countryCodes.map((code) => (
                   <FlagCircle key={code} code={code} className="-ms-2 size-9 first:ms-0" />
@@ -73,11 +79,15 @@ export function CourseHeader({ course, labels }: CourseHeaderProps) {
             </ViewTransition>
           </div>
           <div className="mt-auto flex max-w-2xl flex-col gap-5 md:max-w-[58%]">
-            <ViewTransition name={`course-title-${course.languageId}`} share="morph" default="none">
+            <ViewTransition
+              name={morphName('title', course.languageId)}
+              share="morph-part"
+              default="none"
+            >
               <h1
                 data-course-title
                 tabIndex={-1}
-                className="text-[clamp(3rem,8vw,7rem)] leading-[0.86] font-semibold tracking-[-0.04em] uppercase outline-none rtl:font-bold rtl:tracking-normal"
+                className="w-fit text-[clamp(3rem,8vw,7rem)] leading-[0.86] font-semibold tracking-[-0.04em] uppercase outline-none rtl:font-bold rtl:tracking-normal"
               >
                 {labels.name}
                 <span className="block font-normal text-surface/65 normal-case rtl:font-light">
@@ -91,17 +101,6 @@ export function CourseHeader({ course, labels }: CourseHeaderProps) {
             <p className="max-w-[46ch] text-body-lg text-surface/75">{labels.intro}</p>
             <CourseActions seeGroups={labels.seeGroups} test={labels.test} />
           </div>
-          {program.landmark ? (
-            <div className="relative -mb-6 h-56 md:hidden">
-              <Image
-                src={program.landmark.src}
-                alt=""
-                fill
-                sizes="60vw"
-                className="object-contain object-bottom"
-              />
-            </div>
-          ) : null}
         </div>
       </header>
     </ViewTransition>

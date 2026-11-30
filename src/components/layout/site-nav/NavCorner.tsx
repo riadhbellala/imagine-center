@@ -121,7 +121,7 @@ export function NavCorner({ items, heroId, contacts, labels }: NavCornerProps) {
     <>
       <div
         ref={cornerRef}
-        className="pointer-events-none fixed inset-x-4 top-5 z-[60] flex items-start justify-between gap-3 md:inset-x-6 print:hidden"
+        className="vt-nav pointer-events-none fixed inset-x-4 top-5 z-[60] flex items-start justify-between gap-3 md:inset-x-6 print:hidden"
       >
         <div className="flex items-center gap-2">
           <Link

@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 
 import { Link } from '@/i18n/navigation';
 
-import { clearCourseOrigin, hasCourseOrigin } from '../lib/course-origin';
+import { readOrigin } from '../lib/course-morph';
 
 interface CourseBackButtonProps {
   label: string;
@@ -20,9 +20,8 @@ export function CourseBackButton({ label }: CourseBackButtonProps) {
   const router = useRouter();
 
   function onClick(event: MouseEvent<HTMLAnchorElement>) {
-    if (!hasCourseOrigin() || window.history.length < 2) return;
+    if (!readOrigin() || window.history.length < 2) return;
     event.preventDefault();
-    clearCourseOrigin();
     router.back();
   }
 

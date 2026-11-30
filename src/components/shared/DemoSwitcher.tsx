@@ -23,7 +23,7 @@ export function DemoSwitcher() {
   return (
     <nav
       aria-label={t('label')}
-      className="fixed start-4 bottom-4 z-50 hidden rounded-pill bg-surface p-1 shadow-float sm:block print:hidden"
+      className="vt-demo fixed start-4 bottom-4 z-50 hidden rounded-pill bg-surface p-1 shadow-float sm:block print:hidden"
     >
       <ul className="flex items-center gap-0.5">
         {demoNav.map((item) => {

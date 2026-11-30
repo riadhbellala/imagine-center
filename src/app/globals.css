@@ -702,23 +702,65 @@ html[data-menu='open'] .page-frame {
   --portal-radius: 40px;
 }
 
-/* Card ↔ course header morph (React <ViewTransition share="morph">) */
-::view-transition-group(.morph) {
-  animation-duration: 600ms;
-  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+/*
+ * Card ↔ course header morph. The blue surface is drawn by the pseudo-element itself (no stretched
+ * snapshot, real corner radius); the two contents only fade over it. Landmark, title and flags
+ * move as one image each (the destination's), so nothing ghosts. No filters: transform, size and
+ * opacity only.
+ */
+::view-transition-group(.morph-card),
+::view-transition-group(.morph-part) {
+  /* Unhurried: eases in, long soft landing. */
+  animation-duration: 1400ms;
+  animation-timing-function: cubic-bezier(0.5, 0, 0.1, 1);
 }
-::view-transition-image-pair(.morph) {
-  animation-name: morph-soften;
+::view-transition-image-pair(.morph-card) {
+  overflow: clip;
+  border-radius: 34px;
+  background: linear-gradient(180deg, var(--color-brand) 0%, var(--color-brand-deep) 100%);
 }
-@keyframes morph-soften {
-  35% {
-    filter: blur(2px);
+::view-transition-old(.morph-card),
+::view-transition-new(.morph-card) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  mix-blend-mode: normal;
+}
+::view-transition-old(.morph-card) {
+  animation: morph-fade 450ms ease-in-out both reverse;
+}
+::view-transition-new(.morph-card) {
+  animation: morph-fade 650ms ease-in-out 650ms both;
+}
+::view-transition-old(.morph-part) {
+  display: none;
+}
+::view-transition-new(.morph-part) {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  animation: none;
+}
+@keyframes morph-fade {
+  from {
+    opacity: 0;
   }
 }
+/* Fixed chrome stays above the morph instead of popping back at the end. */
+.vt-nav {
+  view-transition-name: site-nav;
+}
+.vt-demo {
+  view-transition-name: demo-switcher;
+}
+
 /* The rest of the page: a short crossfade. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 220ms;
+  animation-duration: 900ms;
+  animation-timing-function: ease-in-out;
 }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),

@@ -1,8 +1,16 @@
 'use client';
 
-import { useState, ViewTransition, type FocusEvent, type PointerEvent } from 'react';
+import {
+  useId,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  ViewTransition,
+  type FocusEvent,
+  type PointerEvent,
+} from 'react';
 import { ArrowUpRight, Clock } from 'lucide-react';
-import Image from 'next/image';
+import Image, { getImageProps } from 'next/image';
 import * as m from 'motion/react-m';
 import { useLocale } from 'next-intl';
 import { useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
@@ -17,7 +25,15 @@ import { DURATION, EASE_OUT, SPRING, SPRING_CONFIG } from '@/lib/config/motion';
 import type { FlagCode, ImageAsset, SkylineKey } from '@/lib/types';
 import { cn } from '@/lib/utils/cn';
 
-import { markCourseOrigin } from '../lib/course-origin';
+import {
+  getActiveCard,
+  morphName,
+  saveOrigin,
+  setActiveCard,
+  subscribeActiveCard,
+  type MorphPart,
+} from '../lib/course-morph';
+import { HEADER_LANDMARK_SIZES } from '../lib/header-landmark';
 import { SkylineArt } from './SkylineArt';
 
 export interface LandmarkCardData {
@@ -66,6 +82,34 @@ export function LandmarkCard({ item, index, labels }: LandmarkCardProps) {
   const [focused, setFocused] = useState(false);
   const open = interactive && (hovered || focused);
 
+  // Only the clicked card takes part in the morph.
+  const key = useId();
+  const active = useSyncExternalStore(subscribeActiveCard, getActiveCard, () => null) === key;
+  const warmed = useRef(false);
+  const shared = (part: MorphPart) =>
+    ({
+      name: active ? morphName(part, item.id) : undefined,
+      share: active ? (part === 'card' ? 'morph-card' : 'morph-part') : 'none',
+      default: 'none',
+    }) as const;
+
+  /** Fetch and decode the course header's landmark before the click, so the morph never waits. */
+  function warm() {
+    if (warmed.current || !item.landmark) return;
+    warmed.current = true;
+    const { props } = getImageProps({
+      src: item.landmark.src,
+      alt: '',
+      fill: true,
+      sizes: HEADER_LANDMARK_SIZES,
+    });
+    const image = new window.Image();
+    image.sizes = props.sizes ?? '';
+    image.srcset = props.srcSet ?? '';
+    image.src = props.src;
+    image.decode().catch(() => undefined);
+  }
+
   const px = useMotionValue(0);
   const sx = useSpring(px, SPRING_CONFIG.smooth);
   const skylineX = useTransform(sx, (v) => v * -12);
@@ -85,6 +129,7 @@ export function LandmarkCard({ item, index, labels }: LandmarkCardProps) {
   }
 
   function focusIn(event: FocusEvent<HTMLElement>) {
+    warm();
     if (event.target.matches(':focus-visible')) setFocused(true);
   }
 
@@ -106,14 +151,17 @@ export function LandmarkCard({ item, index, labels }: LandmarkCardProps) {
       }}
     >
       <div className="h-full">
-        <ViewTransition name={`course-card-${item.id}`} share="morph" default="none">
+        <ViewTransition {...shared('card')}>
           <m.article
             aria-label={item.label}
             data-course-card={item.id}
             onClickCapture={(event) => {
-              if ((event.target as HTMLElement).closest('a')) markCourseOrigin();
+              if (!(event.target as HTMLElement).closest('a')) return;
+              setActiveCard(key);
+              saveOrigin();
             }}
             onPointerEnter={(event) => {
+              warm();
               if (event.pointerType === 'mouse') setHovered(true);
             }}
             onPointerMove={move}
@@ -135,7 +183,7 @@ export function LandmarkCard({ item, index, labels }: LandmarkCardProps) {
             </m.div>
 
             {/* Landmark: the subject. Rises from behind the strip on enter, lifts on hover. */}
-            <ViewTransition name={`course-landmark-${item.id}`} share="morph" default="none">
+            <ViewTransition {...shared('landmark')}>
               <m.div
                 className="pointer-events-none absolute start-[10%] bottom-[13%] z-[1] h-[72%] w-[80%]"
                 variants={{
@@ -188,13 +236,14 @@ export function LandmarkCard({ item, index, labels }: LandmarkCardProps) {
             {/* The whole card opens the course (shared-element transition). */}
             <Link
               href={ctaHref}
+              prefetch
               aria-label={item.label}
               className="absolute inset-0 z-[3] rounded-tile focus-ring outline-none focus-visible:outline-surface"
             />
 
             {/* Title + flags. */}
             <div className="pointer-events-none absolute inset-x-5 top-5 z-[3] flex items-start justify-between gap-3">
-              <ViewTransition name={`course-title-${item.id}`} share="morph" default="none">
+              <ViewTransition {...shared('title')}>
                 <h3 className="text-[clamp(2.25rem,3.4vw,2.75rem)] leading-[0.88] font-semibold tracking-[-0.035em] uppercase rtl:font-bold rtl:tracking-normal">
                   {item.name}
                   <span className="block font-normal text-surface/65 normal-case rtl:font-light">
@@ -202,7 +251,7 @@ export function LandmarkCard({ item, index, labels }: LandmarkCardProps) {
                   </span>
                 </h3>
               </ViewTransition>
-              <ViewTransition name={`course-flags-${item.id}`} share="morph" default="none">
+              <ViewTransition {...shared('flags')}>
                 <span className="flex shrink-0 pt-1">
                   {item.flags.map((code, i) => (
                     <m.span

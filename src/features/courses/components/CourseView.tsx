@@ -51,7 +51,7 @@ export function CourseView({ course, groups, teachers, languages, testImage }: C
       />
 
       {/* Fades up once the card → header morph has landed. */}
-      <Reveal delay={0.25} blur={8}>
+      <Reveal delay={1.05} duration={0.9} blur={0}>
         <PageSheet aria-label={t('facts.title')}>
           <div className="container-content flex flex-col gap-14">
             <KeyFacts course={course} />

@@ -6,6 +6,9 @@ import { CourseView } from '@/features/courses/components/CourseView';
 import { loadCourse } from '@/features/courses/lib/load-course';
 import { ALL_SLUGS } from '@/features/courses/lib/slugs';
 
+/** The header must arrive with the navigation (no fallback) for the card to morph into it. */
+export const instant = false;
+
 export function generateStaticParams() {
   return ALL_SLUGS.map((slug) => ({ slug }));
 }
