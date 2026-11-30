@@ -89,7 +89,7 @@ export function NextLevelList({ students, className, bare = false }: NextLevelLi
                     >
                       {student.initials}
                     </span>
-                    <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+                    <span className="flex min-w-[min(100%,13rem)] flex-1 flex-col gap-1.5">
                       <span className="flex items-baseline justify-between gap-3">
                         <span className="truncate text-body font-medium text-ink-900">
                           {student.name}

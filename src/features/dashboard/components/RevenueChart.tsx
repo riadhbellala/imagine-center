@@ -101,7 +101,7 @@ export function RevenueChart({ revenue, period, className }: RevenueChartProps) 
       title={t('title')}
       className={className}
       action={
-        <ul className="flex items-center gap-2 text-caption text-ink-600">
+        <ul className="flex flex-wrap items-center gap-2 text-caption text-ink-600">
           <li className="inline-flex h-7 items-center gap-2 rounded-pill bg-surface-inset px-2.5">
             <span className="size-2.5 rounded-[3px] bg-brand" aria-hidden="true" />
             {t('collected')}

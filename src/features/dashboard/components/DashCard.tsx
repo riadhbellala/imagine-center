@@ -25,7 +25,7 @@ export function DashCard({ title, description, action, id, className, children }
       )}
     >
       {title ? (
-        <header className="flex items-start justify-between gap-4">
+        <header className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
           <div className="flex flex-col gap-1">
             <h3 className="text-h4 text-ink-900">{title}</h3>
             {description ? <p className="text-small text-ink-600">{description}</p> : null}
