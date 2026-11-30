@@ -58,16 +58,19 @@ function SheetContent({
   side = 'right',
   showCloseButton = true,
   closeLabel,
+  overlayClassName,
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Content> & {
   side?: 'top' | 'right' | 'bottom' | 'left';
   showCloseButton?: boolean;
+  /** e.g. a higher z-index when the sheet opens above another fixed layer. */
+  overlayClassName?: string;
   /** Accessible label for the close button (pass a translated string). */
   closeLabel?: string;
 }) {
   return (
     <SheetPortal>
-      <SheetOverlay />
+      <SheetOverlay className={overlayClassName} />
       <SheetPrimitive.Content
         data-slot="sheet-content"
         data-side={side}

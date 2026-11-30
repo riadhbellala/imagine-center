@@ -13,13 +13,15 @@ import { TestPhoto } from './TestPhoto';
 
 interface PlacementTestBandProps {
   image: ImageAsset | null;
+  /** Section anchor (defaults to the homepage one; the course pages pass their own). */
+  anchorId?: string;
 }
 
 /** 06 — The page's one centred moment: ink card + photo, directly on the canvas. */
-export function PlacementTestBand({ image }: PlacementTestBandProps) {
+export function PlacementTestBand({ image, anchorId }: PlacementTestBandProps) {
   const t = useTranslations('home.test');
   const ti = useTranslations('home.images');
-  const id = sectionIds.placementTest;
+  const id = anchorId ?? sectionIds.placementTest;
 
   return (
     <section

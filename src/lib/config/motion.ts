@@ -29,8 +29,11 @@ export const SPRING_CONFIG = {
 /** Over-damped settle for the self-assembling form: no visible bounce. */
 export const SPRING_SETTLE = { type: 'spring', stiffness: 140, damping: 26, mass: 1 } as const;
 
-/** Entrances run once, when ~30% of the element is visible. */
-export const VIEWPORT = { once: true, amount: 0.3 } as const;
+/**
+ * Entrances run once, as soon as the element's top is ~12% inside the viewport. Not an
+ * area ratio: very tall elements (long lists on phones) could never reach one.
+ */
+export const VIEWPORT = { once: true, amount: 'some', margin: '0px 0px -12% 0px' } as const;
 
 /** Stagger between words / list items (seconds). */
 export const STAGGER = 0.06;

@@ -309,3 +309,49 @@ export interface StudyAbroadFile {
   nextAppointment: { date: ISODate; time: string };
   messages: PortalMessage[];
 }
+
+/* ------------------------------------------------------------------ */
+/* Courses                                                              */
+/* ------------------------------------------------------------------ */
+
+export type GroupRhythm = 'weekday' | 'weekend';
+export type GroupAudience = 'adults' | 'teens';
+export type GroupAvailability = 'open' | 'almostFull' | 'waitlist';
+
+/** A bookable group of a course (public catalogue). */
+export interface CourseGroup {
+  id: ID;
+  languageId: LanguageProgram['id'];
+  level: CefrLevel;
+  /** Weekdays in order, e.g. ['sat', 'tue']. */
+  days: Weekday[];
+  start: string;
+  end: string;
+  rhythm: GroupRhythm;
+  audience: GroupAudience;
+  startDate: ISODate;
+  /** Already running (start date in the past). */
+  ongoing: boolean;
+  teacherId: ID;
+  room: string;
+  capacity: number;
+  enrolled: number;
+  monthlyFeeDA: AmountDA;
+  availability: GroupAvailability;
+}
+
+/** Course-level facts for one language. */
+export interface CourseInfo {
+  slug: string;
+  languageId: LanguageProgram['id'];
+  program: LanguageProgram;
+  levels: CefrLevel[];
+  sessionsPerLevel: number;
+  sessionsPerWeek: number;
+  hoursPerSession: number;
+  groupSize: { min: number; max: number };
+  /** TODO: confirm real prices with the client. */
+  feeFromDA: AmountDA;
+  audiences: GroupAudience[];
+  groupCount: number;
+}

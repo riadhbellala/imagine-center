@@ -23,6 +23,11 @@ import type {
   StudyAbroadStep,
   StudentSession,
   StudyAbroadFile,
+  CourseGroup,
+  CourseInfo,
+  GroupAudience,
+  GroupRhythm,
+  CefrLevel,
   LibraryItem,
   Teacher,
 } from '@/lib/types';
@@ -37,6 +42,7 @@ import {
 } from './mock/home';
 import { getDb } from './mock/db';
 import { ABROAD_FILES, ANNOUNCEMENTS, LIBRARY } from './mock/portal';
+import { buildCourseGroups } from './mock/courses';
 import { attendanceRate, recentAttendance, studentWeek } from './selectors/portal';
 import {
   activeStudents,
@@ -305,4 +311,70 @@ export async function getAnnouncements(): Promise<Announcement[]> {
 
 export async function getStudyAbroadFile(id: string): Promise<StudyAbroadFile | null> {
   return ABROAD_FILES.find((file) => file.id === id) ?? null;
+}
+
+/* ------------------------------------------------------------------ */
+/* Courses                                                              */
+/* ------------------------------------------------------------------ */
+
+const COURSE_SLUG: Record<LanguageProgram['id'], string> = {
+  english: 'anglais',
+  french: 'francais',
+  german: 'allemand',
+  spanish: 'espagnol',
+  turkish: 'turc',
+};
+
+let courseGroupsMemo: CourseGroup[] | null = null;
+function allCourseGroups(): CourseGroup[] {
+  courseGroupsMemo ??= buildCourseGroups(demoNow());
+  return courseGroupsMemo;
+}
+
+export interface CourseGroupFilters {
+  level?: CefrLevel;
+  rhythm?: GroupRhythm;
+  audience?: GroupAudience;
+}
+
+export async function getCourseGroups(
+  languageId: LanguageProgram['id'],
+  filters: CourseGroupFilters = {},
+): Promise<CourseGroup[]> {
+  return allCourseGroups()
+    .filter(
+      (g) =>
+        g.languageId === languageId &&
+        (!filters.level || g.level === filters.level) &&
+        (!filters.rhythm || g.rhythm === filters.rhythm) &&
+        (!filters.audience || g.audience === filters.audience),
+    )
+    .sort(
+      (a, b) => Number(a.ongoing) - Number(b.ongoing) || a.startDate.localeCompare(b.startDate),
+    );
+}
+
+export async function getCourses(): Promise<CourseInfo[]> {
+  const programs = await getLanguages();
+  return programs.map((program) => {
+    const groups = allCourseGroups().filter((g) => g.languageId === program.id);
+    return {
+      slug: COURSE_SLUG[program.id],
+      languageId: program.id,
+      program,
+      levels: ['A1', 'A2', 'B1', 'B2', 'C1'],
+      sessionsPerLevel: 24,
+      sessionsPerWeek: 2,
+      hoursPerSession: 2,
+      groupSize: { min: 8, max: 12 },
+      // TODO: confirm real prices with the client.
+      feeFromDA: Math.min(...groups.map((g) => g.monthlyFeeDA)),
+      audiences: Array.from(new Set(groups.map((g) => g.audience))),
+      groupCount: groups.length,
+    };
+  });
+}
+
+export async function getCourse(slug: string): Promise<CourseInfo | null> {
+  return (await getCourses()).find((course) => course.slug === slug) ?? null;
 }

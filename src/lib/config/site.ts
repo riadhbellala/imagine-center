@@ -112,9 +112,10 @@ export type NavPreview =
   | { kind: 'cutout'; src: string; width: number; height: number };
 
 export interface SiteNavItem {
-  id: 'home' | 'languages' | 'abroad' | 'why' | 'test' | 'contact';
+  id: 'home' | 'languages' | 'courses' | 'abroad' | 'why' | 'test' | 'contact';
   /** Message key under `nav`. */
-  labelKey: 'home' | 'languages' | 'studyAbroad' | 'whyImagine' | 'placementTest' | 'contact';
+  labelKey:
+    'home' | 'languages' | 'courses' | 'studyAbroad' | 'whyImagine' | 'placementTest' | 'contact';
   number: string;
   href: string;
   /** Homepage anchor the menu scrolls to. */
@@ -150,9 +151,17 @@ export const siteNav: SiteNavItem[] = [
     },
   },
   {
+    id: 'courses',
+    labelKey: 'courses',
+    number: '03',
+    href: '/cours',
+    watch: [],
+    preview: { kind: 'photo', key: 'poleLanguages' },
+  },
+  {
     id: 'abroad',
     labelKey: 'studyAbroad',
-    number: '03',
+    number: '04',
     href: `/#${sectionIds.studyAbroad}`,
     anchor: sectionIds.studyAbroad,
     watch: [sectionIds.studyAbroad],
@@ -161,7 +170,7 @@ export const siteNav: SiteNavItem[] = [
   {
     id: 'why',
     labelKey: 'whyImagine',
-    number: '04',
+    number: '05',
     href: `/#${sectionIds.whyImagine}`,
     anchor: sectionIds.whyImagine,
     watch: [sectionIds.whyImagine],
@@ -170,7 +179,7 @@ export const siteNav: SiteNavItem[] = [
   {
     id: 'test',
     labelKey: 'placementTest',
-    number: '05',
+    number: '06',
     href: '/placement-test',
     watch: [sectionIds.placementTest],
     preview: { kind: 'photo', key: 'test' },
@@ -178,7 +187,7 @@ export const siteNav: SiteNavItem[] = [
   {
     id: 'contact',
     labelKey: 'contact',
-    number: '06',
+    number: '07',
     href: `/#${sectionIds.contact}`,
     anchor: sectionIds.contact,
     watch: [sectionIds.contact],

@@ -1,4 +1,9 @@
+import { ArrowUpRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+
+import { UnderlineBar, underlineLink } from '@/components/motion/AnimatedUnderline';
+import { Link } from '@/i18n/navigation';
+import { cn } from '@/lib/utils/cn';
 
 import { Reveal } from '@/components/motion/Reveal';
 import { RevealHeading } from '@/components/motion/RevealHeading';
@@ -8,7 +13,7 @@ import { sectionIds } from '@/lib/config/site';
 import type { LanguageProgram } from '@/lib/types';
 
 import { LanguagesCarousel } from './LanguagesCarousel';
-import type { LanguagePosterData } from './LanguagePosterCard';
+import { useLandmarkCards } from '@/features/courses/lib/useLandmarkCards';
 
 interface LanguagesCatalogSectionProps {
   languages: LanguageProgram[];
@@ -17,30 +22,11 @@ interface LanguagesCatalogSectionProps {
 /** 03 — Languages carousel of poster cards (the landmark is the subject). The sheet clips x. */
 export function LanguagesCatalogSection({ languages }: LanguagesCatalogSectionProps) {
   const t = useTranslations('home.catalog');
-  const tn = useTranslations('home.languageNames');
   const tb = useTranslations('common.brand');
+  const tci = useTranslations('courses.index');
   const id = sectionIds.languages;
 
-  const items: LanguagePosterData[] = languages.map((language) => ({
-    id: language.id,
-    label: t('cardLabel', {
-      language: t(`nameLower.${language.id}`),
-      from: language.levels.from,
-      to: language.levels.to,
-    }),
-    name: tn(language.id),
-    light: t('light'),
-    nativeName: language.nativeName,
-    description: t(`descriptions.${language.id}`),
-    levels: `${language.levels.from} → ${language.levels.to}`,
-    formats: language.formats.map((format) => t(`formats.${format}`)),
-    schedule: t(`schedules.${language.id}`),
-    flags: language.countryCodes,
-    landmark: language.landmark,
-    landmarkAlt: t(`landmarks.${language.id}`),
-    skyline: language.skyline,
-    featured: Boolean(language.featured),
-  }));
+  const items = useLandmarkCards(languages);
 
   return (
     <PageSheet
@@ -54,7 +40,26 @@ export function LanguagesCatalogSection({ languages }: LanguagesCatalogSectionPr
           heading={<RevealHeading id={`${id}-title`} muted={t('muted')} strong={t('strong')} />}
           aside={
             <Reveal delay={0.2}>
-              <p className="max-w-[30ch] text-body-lg text-ink-600 md:text-end">{tb('tagline')}</p>
+              <div className="flex flex-col items-start gap-3 md:items-end">
+                <p className="max-w-[30ch] text-body-lg text-ink-600 md:text-end">
+                  {tb('tagline')}
+                </p>
+                <Link
+                  href="/cours"
+                  className={cn(
+                    underlineLink,
+                    'rounded-pill text-small font-medium text-ink-900 focus-ring outline-none',
+                  )}
+                >
+                  {tci('seeAll')}
+                  <ArrowUpRight
+                    className="size-4 rtl:-scale-x-100"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <UnderlineBar />
+                </Link>
+              </div>
             </Reveal>
           }
           items={items}
@@ -70,7 +75,6 @@ export function LanguagesCatalogSection({ languages }: LanguagesCatalogSectionPr
             featured: t('featured'),
             schedule: t('scheduleLabel'),
           }}
-          ctaHref={`/#${sectionIds.contact}`}
         />
       </Container>
     </PageSheet>

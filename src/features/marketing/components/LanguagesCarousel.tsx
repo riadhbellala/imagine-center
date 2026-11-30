@@ -11,12 +11,12 @@ import { FillButton } from '@/components/motion/FillButton';
 import { FocusGroup } from '@/components/motion/FocusGroup';
 import { getDirection } from '@/i18n/routing';
 
-import { LanguagePosterCard, type LanguagePosterData } from './LanguagePosterCard';
+import { LandmarkCard, type LandmarkCardData } from '@/features/courses/components/LandmarkCard';
 
 interface LanguagesCarouselProps {
   heading: ReactNode;
   aside?: ReactNode;
-  items: LanguagePosterData[];
+  items: LandmarkCardData[];
   slideLabels: string[];
   labels: {
     carousel: string;
@@ -27,7 +27,6 @@ interface LanguagesCarouselProps {
     featured: string;
     schedule: string;
   };
-  ctaHref: string;
 }
 
 /** Embla carousel (drag + snap + trimSnaps, RTL-aware), drag cursor, arrows + progress. */
@@ -37,7 +36,6 @@ export function LanguagesCarousel({
   items,
   slideLabels,
   labels,
-  ctaHref,
 }: LanguagesCarouselProps) {
   const rtl = getDirection(useLocale()) === 'rtl';
   const [viewportRef, api] = useEmblaCarousel({
@@ -132,10 +130,9 @@ export function LanguagesCarousel({
                   aria-label={slideLabels[index]}
                   className="min-w-0 shrink-0 basis-[82%] sm:basis-[46%] md:basis-[330px]"
                 >
-                  <LanguagePosterCard
+                  <LandmarkCard
                     item={item}
                     index={index}
-                    ctaHref={ctaHref}
                     labels={{
                       cta: labels.cta,
                       featured: labels.featured,

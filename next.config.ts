@@ -5,6 +5,8 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  // The demo switcher lives bottom-start; keep the dev badge out of its way.
+  devIndicators: { position: 'bottom-right' },
   partialPrefetching: true,
   turbopack: {
     rules: {

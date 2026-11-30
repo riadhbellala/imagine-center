@@ -101,7 +101,8 @@
       "indicator": "Section actuelle : {section}. Ouvrir le menu",
       "rights": "© Imagine Center",
       "social": "Réseaux sociaux"
-    }
+    },
+    "courses": "Cours"
   },
   "home": {
     "images": {
@@ -1076,5 +1077,148 @@
       }
     },
     "loading": "Chargement"
+  },
+  "courses": {
+    "index": {
+      "metaTitle": "Nos cours de langues",
+      "metaDescription": "Anglais, français, allemand, espagnol et turc à Batna, en petits groupes du A1 au C1.",
+      "muted": "Nos cours",
+      "strong": "de langues.",
+      "filterLabel": "Public",
+      "filters": {
+        "all": "Toutes",
+        "adults": "Adultes",
+        "teens": "Ados"
+      },
+      "empty": "Aucun cours pour ce public pour le moment.",
+      "booking": "Réserver un rendez-vous",
+      "seeAll": "Voir tous les cours"
+    },
+    "back": "Tous les cours",
+    "close": "Fermer le cours",
+    "seeGroups": "Voir les groupes",
+    "testLink": "Passer le test {language}",
+    "intro": {
+      "english": "La langue des études, du travail et des voyages — avec des enseignants qui vous suivent séance après séance.",
+      "french": "Pour réussir vos études et vos démarches en français, à l'écrit comme à l'oral.",
+      "german": "Du premier mot au Studienkolleg : une préparation sérieuse pour étudier et vivre en Allemagne.",
+      "spanish": "Pour voyager, échanger et s'ouvrir de nouvelles portes, dans une ambiance de groupe.",
+      "turkish": "Pour étudier en Turquie et s'y sentir chez soi, dès les premières semaines."
+    },
+    "meta": {
+      "title": "Cours {language}",
+      "description": "Groupes {language} à Batna, du A1 au C1 : horaires, places disponibles et réservation."
+    },
+    "facts": {
+      "title": "L'essentiel",
+      "levels": "Niveaux",
+      "sessions": "séances par niveau",
+      "rhythm": "{count} séances / semaine, {hours} h",
+      "group": "Groupes de {min} à {max}",
+      "fee": "À partir de",
+      "perMonth": "DA / mois"
+    },
+    "path": {
+      "title": "Le parcours",
+      "all": "Tous les niveaux",
+      "label": "Choisir un niveau"
+    },
+    "cefr": {
+      "A1": "Se présenter, poser des questions simples et comprendre des phrases du quotidien.",
+      "A2": "Échanger sur des sujets familiers : la famille, le travail, les achats, les loisirs.",
+      "B1": "Se débrouiller en voyage, raconter une expérience et donner son avis simplement.",
+      "B2": "Participer à une discussion avec aisance et comprendre l'essentiel de textes complexes.",
+      "C1": "S'exprimer couramment et précisément, à l'université comme dans le monde professionnel."
+    },
+    "groups": {
+      "title": "Groupes disponibles",
+      "count": "{count, plural, =0 {Aucun groupe} one {# groupe} other {# groupes}}",
+      "rhythmLabel": "Rythme",
+      "rhythm": {
+        "all": "Tous",
+        "weekday": "Semaine",
+        "weekend": "Week-end"
+      },
+      "audienceLabel": "Public",
+      "audience": {
+        "all": "Tous",
+        "adults": "Adultes",
+        "teens": "Ados"
+      },
+      "status": {
+        "open": "Ouvert",
+        "almostFull": "Bientôt complet",
+        "waitlist": "Liste d'attente"
+      },
+      "starts": "Début le {date}",
+      "started": "En cours depuis le {date}",
+      "seats": "{count, plural, =0 {Complet} one {# place restante} other {# places restantes}}",
+      "perMonth": "DA / mois",
+      "reserve": "Réserver ma place",
+      "waitlist": "Rejoindre la liste d'attente",
+      "teacher": "Enseignant",
+      "room": "Pôle Langues, {room}",
+      "empty": "Aucun groupe pour ces critères.",
+      "reset": "Réinitialiser",
+      "notify": "Être prévenu de la prochaine ouverture",
+      "days": {
+        "sat": "Sam",
+        "sun": "Dim",
+        "mon": "Lun",
+        "tue": "Mar",
+        "wed": "Mer",
+        "thu": "Jeu"
+      },
+      "month": "mois"
+    },
+    "sheet": {
+      "title": "Réserver une place",
+      "notifyTitle": "Être prévenu",
+      "summary": "Groupe sélectionné"
+    },
+    "included": {
+      "title": "Inclus dans chaque cours",
+      "library": {
+        "title": "Bibliothèque PDF",
+        "text": "Les supports de cours de votre niveau, en lecture dans votre espace."
+      },
+      "portal": {
+        "title": "Espace étudiant",
+        "text": "Horaires, paiements et annonces au même endroit."
+      },
+      "attendance": {
+        "title": "Suivi des présences",
+        "text": "Chaque séance est notée ; vous voyez votre assiduité."
+      },
+      "review": {
+        "title": "Bilan à chaque niveau",
+        "text": "Un point avec l'enseignant avant de passer au niveau suivant."
+      }
+    },
+    "faq": {
+      "title": "Questions fréquentes",
+      "items": [
+        {
+          "q": "Comment connaître mon niveau ?",
+          "a": "Passez le test de niveau en ligne (gratuit, environ 10 minutes) ou faites-le à l'accueil. Nous vous orientons ensuite vers le bon groupe."
+        },
+        {
+          "q": "Combien de séances par semaine ?",
+          "a": "Deux séances de deux heures par semaine, soit 24 séances par niveau. Les groupes du week-end regroupent les deux séances le samedi."
+        },
+        {
+          "q": "Comment se fait le paiement ?",
+          "a": "Le paiement est mensuel, à l'accueil du centre : en espèces, par CCP ou par BaridiMob."
+        },
+        {
+          "q": "Puis-je changer de groupe ?",
+          "a": "Oui, selon les places disponibles dans le groupe souhaité. Parlez-en à l'accueil."
+        }
+      ]
+    },
+    "others": "Les autres langues",
+    "notSure": {
+      "title": "Pas sûr de votre niveau ?"
+    }
   }
 }

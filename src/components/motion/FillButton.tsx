@@ -58,6 +58,8 @@ interface FillButtonProps extends VariantProps<typeof fillButton> {
   icon?: ReactNode;
   /** Required for icon-only buttons. */
   'aria-label'?: string;
+  /** Link only: keep the scroll position (e.g. opening an overlay route). */
+  scroll?: boolean;
   className?: string;
 }
 
@@ -77,6 +79,7 @@ export function FillButton({
   disabled,
   arrow = false,
   icon,
+  scroll,
   className,
   ...rest
 }: FillButtonProps) {
@@ -165,6 +168,7 @@ export function FillButton({
           ref.current = node;
         }}
         href={href}
+        scroll={scroll}
         onClick={onClick}
         {...shared}
       >

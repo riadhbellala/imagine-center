@@ -14,10 +14,7 @@ function isActive(pathname: string, href: DemoNavItem['href']): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-/**
- * Small floating pill (bottom-start) to switch demo surfaces during the meeting. Collapsed to a
- * dot + the current surface; opens on hover or keyboard focus, so it never covers page content.
- */
+/** Small floating pill (bottom-start) to switch demo surfaces during the meeting: always 4 items. */
 export function DemoSwitcher() {
   const t = useTranslations('common.demoSwitcher');
   const pathname = usePathname();
@@ -26,23 +23,13 @@ export function DemoSwitcher() {
   return (
     <nav
       aria-label={t('label')}
-      className="group/demo fixed start-4 bottom-4 z-50 hidden rounded-pill bg-surface p-1 shadow-float sm:block print:hidden"
+      className="fixed start-4 bottom-4 z-50 hidden rounded-pill bg-surface p-1 shadow-float sm:block print:hidden"
     >
       <ul className="flex items-center gap-0.5">
-        <li
-          aria-hidden="true"
-          className="inline-flex h-9 items-center gap-2 px-3 text-caption text-ink-600 transition-[opacity,width] duration-ui group-focus-within/demo:hidden group-hover/demo:hidden"
-        >
-          <span className="size-2 rounded-pill bg-brand" />
-          {t(demoNav.find((item) => isActive(pathname, item.href))?.key ?? 'site')}
-        </li>
         {demoNav.map((item) => {
           const active = isActive(pathname, item.href);
           return (
-            <li
-              key={item.key}
-              className="w-0 overflow-hidden opacity-0 group-focus-within/demo:w-auto group-focus-within/demo:opacity-100 group-hover/demo:w-auto group-hover/demo:opacity-100"
-            >
+            <li key={item.key}>
               <Link
                 href={item.href}
                 aria-current={active ? 'page' : undefined}

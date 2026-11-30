@@ -232,23 +232,25 @@ export function PaymentsTable(props: PaymentsTableProps) {
                 <button
                   type="button"
                   onClick={() => props.onOpen(row.student.id)}
-                  className="flex flex-1 items-center gap-3 text-start"
+                  className="flex min-w-0 flex-1 items-center gap-3 text-start"
                 >
                   <StudentAvatar
                     firstName={row.student.firstName}
                     lastName={row.student.lastName}
                     size="sm"
                   />
-                  <span className="flex flex-col">
-                    <span className="font-medium text-ink-900">{name}</span>
-                    <span className="text-caption text-ink-600">{props.groupLabel(row)}</span>
+                  <span className="flex min-w-0 flex-col">
+                    <span className="truncate font-medium text-ink-900">{name}</span>
+                    <span className="truncate text-caption text-ink-600">
+                      {props.groupLabel(row)}
+                    </span>
                   </span>
                 </button>
                 <Badge variant={STATUS_VARIANT[row.payment.status]}>
                   {t(`statusOne.${row.payment.status}`)}
                 </Badge>
               </div>
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <span className="text-body font-medium tabular-nums">
                   {formatDA(row.remaining)}
                 </span>

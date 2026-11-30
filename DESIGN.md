@@ -475,3 +475,18 @@ Cycle 3.6s: flag → dot travels the dotted path (ink 28% / white 45%) to the wa
 `pin:` (motion allowed; phones ≥700px tall, larger screens ≥760px tall): the portal straightens
 and grows into the classroom window + caption. Phones: stacked, word in full ink, portal under
 the content (geometry measured from the content bottom) with heads popping out.
+
+## 20. Courses — /cours, /cours/[slug] and the card → course transition
+
+- **One card:** `features/courses/components/LandmarkCard.tsx` is the homepage carousel card, the
+  /cours grid card and the "other languages" card (data from `useLandmarkCards`).
+- **Transition:** clicking a card records its rect (`course-transition.ts`) and soft-navigates
+  to `/cours/[slug]`, which the `@modal` slot intercepts (`@modal/(.)cours/[slug]`). The overlay
+  (Radix Dialog: focus trap, Escape, aria-modal; Lenis paused) grows a "ghost" deep-blue tile from
+  the card rect to the course header rect (spring, ~650ms) while the canvas sheet rises; the page
+  fades in once the header settles. Closing reverses into the card (still mounted underneath)
+  then `router.back()`. No card / reduced motion → crossfade. Direct visits render the same
+  `CourseView` as a full page.
+- **Course page:** header (the expanded card) → essentials on hairlines → level path (A1 → C1,
+  CEFR line) → available groups (filters in the URL, layout reflow, reservation sheet with the
+  BookingForm) → test band → included bento + FAQ → other languages.

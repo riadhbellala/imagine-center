@@ -701,3 +701,34 @@ html[data-menu='open'] .page-frame {
   --portal-top-end: 22%;
   --portal-radius: 40px;
 }
+
+/* Card ↔ course header morph (React <ViewTransition share="morph">) */
+::view-transition-group(.morph) {
+  animation-duration: 600ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: morph-soften;
+}
+@keyframes morph-soften {
+  35% {
+    filter: blur(2px);
+  }
+}
+/* The rest of the page: a short crossfade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 180ms !important;
+  }
+}

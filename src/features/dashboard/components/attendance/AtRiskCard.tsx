@@ -114,8 +114,9 @@ export function AtRiskCard({ entries, scope, onScope, contacted, onContact }: At
                         : t('never')}
                     </span>
                   </span>
-                  <span className="flex items-center gap-2">
+                  <span className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
                     <FillButton
+                      className="max-sm:flex-1"
                       href={entry.whatsapp}
                       external
                       size="md"
@@ -131,13 +132,18 @@ export function AtRiskCard({ entries, scope, onScope, contacted, onContact }: At
                         initial={{ scale: 0.7, opacity: 0 }}
                         animate={{ scale: 1, opacity: 1 }}
                         transition={SPRING.snappy}
-                        className="inline-flex h-10 items-center gap-1.5 rounded-pill bg-success-tint px-3 text-small text-success-ink"
+                        className="inline-flex h-10 items-center justify-center gap-1.5 rounded-pill bg-success-tint px-3 text-small text-success-ink max-sm:flex-1"
                       >
                         <Check className="size-4" strokeWidth={2} aria-hidden="true" />
                         {t('contacted')}
                       </m.span>
                     ) : (
-                      <FillButton size="md" variant="outline" onClick={() => onContact(entry)}>
+                      <FillButton
+                        size="md"
+                        variant="outline"
+                        className="max-sm:w-full"
+                        onClick={() => onContact(entry)}
+                      >
                         {t('markContacted')}
                       </FillButton>
                     )}
