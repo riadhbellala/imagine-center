@@ -30,22 +30,15 @@ export function CourseMorphController() {
   }, [pathname]);
 
   useEffect(() => {
-    let replaying = false;
-    setPopStateHandler((event) => {
-      if (replaying || !canMorph() || event.hasUAVisualTransition) return;
+    setPopStateHandler('course', () => {
+      if (!canMorph()) return false;
       const onCourse = document.querySelector('[data-course-header]') !== null;
-      if (!onCourse && !COURSE_PATH.test(window.location.pathname)) return;
-      event.stopImmediatePropagation();
+      if (!onCourse && !COURSE_PATH.test(window.location.pathname)) return false;
       // Leaving a course: only the card container morphs back (parts stay inside it).
       setMorphPhase(onCourse ? 'back' : 'open');
-      const state: unknown = event.state;
-      setTimeout(() => {
-        replaying = true;
-        window.dispatchEvent(new PopStateEvent('popstate', { state }));
-        replaying = false;
-      }, 0);
+      return true;
     });
-    return () => setPopStateHandler(null);
+    return () => setPopStateHandler('course', null);
   }, []);
 
   return null;

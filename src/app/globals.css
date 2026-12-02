@@ -762,6 +762,25 @@ html[data-menu='open'] .page-frame {
   animation-duration: 900ms;
   animation-timing-function: ease-in-out;
 }
+/* Section → section (app/[locale]/template.tsx): the old page lifts away, the new one rises in. */
+::view-transition-old(.page-exit) {
+  animation: page-out 320ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(.page-enter) {
+  animation: page-in 640ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.985);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-image-pair(*),

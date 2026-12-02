@@ -5,6 +5,7 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 
 import { AppProviders } from '@/components/shared/AppProviders';
+import { SectionTransitionController } from '@/components/layout/SectionTransitionController';
 import { DemoSwitcher } from '@/components/shared/DemoSwitcher';
 import { getDirection, routing } from '@/i18n/routing';
 import { fontVariables } from '@/lib/config/fonts';
@@ -37,6 +38,7 @@ export default async function LocaleLayout({ children }: LayoutProps<'/[locale]'
           <AppProviders dir={dir}>
             {children}
             <DemoSwitcher />
+            <SectionTransitionController />
           </AppProviders>
         </NextIntlClientProvider>
       </body>
