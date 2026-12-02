@@ -6,6 +6,7 @@ import type { CourseInfo } from '@/lib/types';
 
 import { morphName } from '../lib/course-morph';
 import { HEADER_LANDMARK_SIZES } from '../lib/header-landmark';
+import { MorphPart } from './MorphPart';
 import { CourseActions } from './CourseActions';
 import { CourseBackButton } from './CourseBackButton';
 import { SkylineArt } from './SkylineArt';
@@ -44,11 +45,7 @@ export function CourseHeader({ course, labels }: CourseHeaderProps) {
         </div>
 
         {program.landmark ? (
-          <ViewTransition
-            name={morphName('landmark', course.languageId)}
-            share="morph-part"
-            default="none"
-          >
+          <MorphPart part="landmark" id={course.languageId}>
             <div className="pointer-events-none absolute inset-x-[10%] bottom-0 h-56 md:start-auto md:end-[4%] md:-top-[14%] md:h-auto md:w-[38%]">
               <span className="absolute start-1/2 bottom-[-1%] h-[4%] w-[60%] -translate-x-1/2 rounded-pill bg-ink-900/40 blur-md rtl:translate-x-1/2" />
               <Image
@@ -60,30 +57,22 @@ export function CourseHeader({ course, labels }: CourseHeaderProps) {
                 className="object-contain object-bottom"
               />
             </div>
-          </ViewTransition>
+          </MorphPart>
         ) : null}
 
         <div className="relative flex min-h-[30rem] flex-col gap-10 p-6 pb-60 md:p-10 xl:p-16">
           <div className="flex items-center justify-between gap-4">
             <CourseBackButton label={labels.back} />
-            <ViewTransition
-              name={morphName('flags', course.languageId)}
-              share="morph-part"
-              default="none"
-            >
+            <MorphPart part="flags" id={course.languageId}>
               <span className="flex">
                 {program.countryCodes.map((code) => (
                   <FlagCircle key={code} code={code} className="-ms-2 size-9 first:ms-0" />
                 ))}
               </span>
-            </ViewTransition>
+            </MorphPart>
           </div>
           <div className="mt-auto flex max-w-2xl flex-col gap-5 md:max-w-[58%]">
-            <ViewTransition
-              name={morphName('title', course.languageId)}
-              share="morph-part"
-              default="none"
-            >
+            <MorphPart part="title" id={course.languageId}>
               <h1
                 data-course-title
                 tabIndex={-1}
@@ -94,7 +83,7 @@ export function CourseHeader({ course, labels }: CourseHeaderProps) {
                   {labels.light}
                 </span>
               </h1>
-            </ViewTransition>
+            </MorphPart>
             <p className="font-accent-italic text-h3 text-sky" lang={undefined}>
               {program.nativeName}
             </p>

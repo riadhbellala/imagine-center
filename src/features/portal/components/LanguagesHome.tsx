@@ -48,7 +48,8 @@ export function LanguagesHome() {
         line={t('languagesLine')}
         action={<NotificationButton unread={news.unread.size} onOpen={news.show} />}
       />
-      <div className="grid gap-3 px-4 pt-2 lg:grid-cols-12 lg:gap-5 lg:pt-4">
+      {/* Phones: one column. Desktop: today (week, next class, news) beside progress and account. */}
+      <div className="grid gap-3 px-4 pt-2 lg:grid-cols-12 lg:grid-rows-[auto_auto_1fr] lg:gap-5 lg:pt-4">
         <Reveal delay={0.05} blur={6} className="lg:col-span-7">
           <WeekStrip
             days={week}
@@ -63,7 +64,7 @@ export function LanguagesHome() {
             }
           />
         </Reveal>
-        <Reveal delay={0.11} blur={6} className="lg:col-span-7 lg:row-start-2">
+        <Reveal delay={0.11} blur={6} className="lg:col-span-7">
           <NextClassCard
             selected={selected.day}
             direction={selected.direction}
@@ -75,28 +76,30 @@ export function LanguagesHome() {
             teacher={lang.teacher}
           />
         </Reveal>
-        <div className="grid grid-cols-2 gap-3 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:gap-5">
-          <Reveal delay={0.17} blur={6} className="h-full">
-            <LevelCard
-              level={lang.group.level}
-              done={lang.group.sessionsDone}
-              total={lang.group.totalSessions}
-            />
-          </Reveal>
-          <Reveal delay={0.21} blur={6} className="h-full">
-            <PresenceCard rate={lang.attendance.rate} recent={lang.attendance.recent} />
-          </Reveal>
+        <div className="contents lg:col-span-5 lg:col-start-8 lg:row-span-3 lg:row-start-1 lg:flex lg:flex-col lg:gap-5">
+          <div className="grid grid-cols-2 gap-3 lg:gap-5">
+            <Reveal delay={0.17} blur={6} className="h-full">
+              <LevelCard
+                level={lang.group.level}
+                done={lang.group.sessionsDone}
+                total={lang.group.totalSessions}
+              />
+            </Reveal>
+            <Reveal delay={0.21} blur={6} className="h-full">
+              <PresenceCard rate={lang.attendance.rate} recent={lang.attendance.recent} />
+            </Reveal>
+          </div>
+          {current ? (
+            <Reveal delay={0.25} blur={6}>
+              <PaymentCard
+                payment={current}
+                today={data.today}
+                detailsHref={href('/portal/payments')}
+              />
+            </Reveal>
+          ) : null}
         </div>
-        {current ? (
-          <Reveal delay={0.25} blur={6} className="lg:col-span-7 lg:row-start-3">
-            <PaymentCard
-              payment={current}
-              today={data.today}
-              detailsHref={href('/portal/payments')}
-            />
-          </Reveal>
-        ) : null}
-        <Reveal delay={0.29} blur={6} className="lg:col-span-5 lg:col-start-8 lg:row-start-3">
+        <Reveal delay={0.29} blur={6} className="lg:col-span-7 lg:row-start-3 lg:self-start">
           <AnnouncementsPreview
             announcements={data.announcements}
             unread={news.unread}

@@ -8,9 +8,21 @@ export function morphName(part: MorphPart, id: string): string {
   return `course-${part}-${id}`;
 }
 
-// ---- the clicked card (one instance at a time) ----
+/** Inline style naming a part (landmark, title, flags) for the browser's view transition. */
+export function partName(part: Exclude<MorphPart, 'card'>, id: string) {
+  return { viewTransitionName: morphName(part, id), viewTransitionClass: 'morph-part' } as const;
+}
+
+// ---- the clicked card (one instance at a time) and the direction of the morph ----
 let activeKey: string | null = null;
+/**
+ * "open": card → page, the landmark, title and flags fly as their own layers.
+ * "back": page → card, only the card container morphs; its parts ride inside it, so the
+ * landmark stays under the card's paper strip and panel instead of floating above them.
+ */
+let phase: 'open' | 'back' = 'open';
 const listeners = new Set<() => void>();
+const notify = () => listeners.forEach((listener) => listener());
 
 export function subscribeActiveCard(listener: () => void): () => void {
   listeners.add(listener);
@@ -23,7 +35,18 @@ export function getActiveCard(): string | null {
 
 export function setActiveCard(key: string): void {
   activeKey = key;
-  listeners.forEach((listener) => listener());
+  phase = 'open';
+  notify();
+}
+
+export function getMorphPhase(): 'open' | 'back' {
+  return phase;
+}
+
+export function setMorphPhase(next: 'open' | 'back'): void {
+  if (phase === next) return;
+  phase = next;
+  notify();
 }
 
 // ---- where the card was clicked (scroll position to restore before the reverse morph) ----

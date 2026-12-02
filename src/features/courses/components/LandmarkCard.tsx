@@ -27,7 +27,9 @@ import { cn } from '@/lib/utils/cn';
 
 import {
   getActiveCard,
+  getMorphPhase,
   morphName,
+  partName,
   saveOrigin,
   setActiveCard,
   subscribeActiveCard,
@@ -85,13 +87,21 @@ export function LandmarkCard({ item, index, labels }: LandmarkCardProps) {
   // Only the clicked card takes part in the morph.
   const key = useId();
   const active = useSyncExternalStore(subscribeActiveCard, getActiveCard, () => null) === key;
+  const phase = useSyncExternalStore(subscribeActiveCard, getMorphPhase, () => 'open' as const);
   const warmed = useRef(false);
-  const shared = (part: MorphPart) =>
+  const shared = () =>
     ({
-      name: active ? morphName(part, item.id) : undefined,
-      share: active ? (part === 'card' ? 'morph-card' : 'morph-part') : 'none',
+      name: active ? morphName('card', item.id) : undefined,
+      share: active ? 'morph-card' : 'none',
       default: 'none',
     }) as const;
+  /**
+   * Landmark, title and flags are named with plain CSS (not <ViewTransition>): their names come
+   * and go with the direction, and React's duplicate check misreads a name changing on a
+   * component that stays mounted (this page is kept alive in the background).
+   */
+  const partStyle = (part: Exclude<MorphPart, 'card'>) =>
+    active && phase === 'open' ? partName(part, item.id) : undefined;
 
   /** Fetch and decode the course header's landmark before the click, so the morph never waits. */
   function warm() {
@@ -151,7 +161,7 @@ export function LandmarkCard({ item, index, labels }: LandmarkCardProps) {
       }}
     >
       <div className="h-full">
-        <ViewTransition {...shared('card')}>
+        <ViewTransition {...shared()}>
           <m.article
             aria-label={item.label}
             data-course-card={item.id}
@@ -183,53 +193,52 @@ export function LandmarkCard({ item, index, labels }: LandmarkCardProps) {
             </m.div>
 
             {/* Landmark: the subject. Rises from behind the strip on enter, lifts on hover. */}
-            <ViewTransition {...shared('landmark')}>
-              <m.div
-                className="pointer-events-none absolute start-[10%] bottom-[13%] z-[1] h-[72%] w-[80%]"
-                variants={{
-                  hidden: reduce ? { opacity: 0 } : { opacity: 0, y: '30%' },
-                  shown: {
-                    opacity: 1,
-                    y: 0,
-                    transition: reduce
-                      ? { duration: 0.3 }
-                      : { ...SPRING.smooth, delay: 0.3 + index * 0.08 },
-                  },
-                }}
-              >
-                <m.div className="size-full" style={interactive ? { x: landmarkX } : undefined}>
-                  <m.div
-                    className="relative size-full"
-                    style={{ originY: 1 }}
-                    animate={{ scale: open ? 1.07 : 1, y: open ? '-7%' : 0 }}
+            <m.div
+              style={partStyle('landmark')}
+              className="pointer-events-none absolute start-[10%] bottom-[13%] z-[1] h-[72%] w-[80%]"
+              variants={{
+                hidden: reduce ? { opacity: 0 } : { opacity: 0, y: '30%' },
+                shown: {
+                  opacity: 1,
+                  y: 0,
+                  transition: reduce
+                    ? { duration: 0.3 }
+                    : { ...SPRING.smooth, delay: 0.3 + index * 0.08 },
+                },
+              }}
+            >
+              <m.div className="size-full" style={interactive ? { x: landmarkX } : undefined}>
+                <m.div
+                  className="relative size-full"
+                  style={{ originY: 1 }}
+                  animate={{ scale: open ? 1.07 : 1, y: open ? '-7%' : 0 }}
+                  transition={SPRING.smooth}
+                >
+                  <m.span
+                    aria-hidden="true"
+                    className="absolute start-1/2 -bottom-[1%] h-[4%] w-[62%] -translate-x-1/2 rounded-pill bg-ink-900/55 blur-md rtl:translate-x-1/2"
+                    animate={{ scaleX: open ? 1.2 : 1, opacity: open ? 0.3 : 0.6 }}
                     transition={SPRING.smooth}
-                  >
-                    <m.span
-                      aria-hidden="true"
-                      className="absolute start-1/2 -bottom-[1%] h-[4%] w-[62%] -translate-x-1/2 rounded-pill bg-ink-900/55 blur-md rtl:translate-x-1/2"
-                      animate={{ scaleX: open ? 1.2 : 1, opacity: open ? 0.3 : 0.6 }}
-                      transition={SPRING.smooth}
+                  />
+                  {item.landmark ? (
+                    <Image
+                      src={item.landmark.src}
+                      alt={item.landmarkAlt}
+                      fill
+                      sizes="(min-width: 768px) 280px, 70vw"
+                      className="object-contain object-bottom"
                     />
-                    {item.landmark ? (
-                      <Image
-                        src={item.landmark.src}
-                        alt={item.landmarkAlt}
-                        fill
-                        sizes="(min-width: 768px) 280px, 70vw"
-                        className="object-contain object-bottom"
-                      />
-                    ) : (
-                      <span
-                        aria-hidden="true"
-                        className="absolute inset-x-0 bottom-[14%] text-center font-accent-italic text-h1 text-surface/10"
-                      >
-                        {item.nativeName}
-                      </span>
-                    )}
-                  </m.div>
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-[14%] text-center font-accent-italic text-h1 text-surface/10"
+                    >
+                      {item.nativeName}
+                    </span>
+                  )}
                 </m.div>
               </m.div>
-            </ViewTransition>
+            </m.div>
 
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[2] grain" />
 
@@ -243,27 +252,26 @@ export function LandmarkCard({ item, index, labels }: LandmarkCardProps) {
 
             {/* Title + flags. */}
             <div className="pointer-events-none absolute inset-x-5 top-5 z-[3] flex items-start justify-between gap-3">
-              <ViewTransition {...shared('title')}>
-                <h3 className="text-[clamp(2.25rem,3.4vw,2.75rem)] leading-[0.88] font-semibold tracking-[-0.035em] uppercase rtl:font-bold rtl:tracking-normal">
-                  {item.name}
-                  <span className="block font-normal text-surface/65 normal-case rtl:font-light">
-                    {item.light}
-                  </span>
-                </h3>
-              </ViewTransition>
-              <ViewTransition {...shared('flags')}>
-                <span className="flex shrink-0 pt-1">
-                  {item.flags.map((code, i) => (
-                    <m.span
-                      key={code}
-                      animate={{ marginInlineStart: i === 0 ? 0 : open ? 4 : -8 }}
-                      transition={SPRING.snappy}
-                    >
-                      <FlagCircle code={code} className="size-7" />
-                    </m.span>
-                  ))}
+              <h3
+                style={partStyle('title')}
+                className="text-[clamp(2.25rem,3.4vw,2.75rem)] leading-[0.88] font-semibold tracking-[-0.035em] uppercase rtl:font-bold rtl:tracking-normal"
+              >
+                {item.name}
+                <span className="block font-normal text-surface/65 normal-case rtl:font-light">
+                  {item.light}
                 </span>
-              </ViewTransition>
+              </h3>
+              <span style={partStyle('flags')} className="flex shrink-0 pt-1">
+                {item.flags.map((code, i) => (
+                  <m.span
+                    key={code}
+                    animate={{ marginInlineStart: i === 0 ? 0 : open ? 4 : -8 }}
+                    transition={SPRING.snappy}
+                  >
+                    <FlagCircle code={code} className="size-7" />
+                  </m.span>
+                ))}
+              </span>
             </div>
 
             {/* Paper strip with levels + native name; lifts into the white panel on hover. */}

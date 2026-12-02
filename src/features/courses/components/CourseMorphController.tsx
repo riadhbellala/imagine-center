@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect } from 'react';
 import { usePathname } from 'next/navigation';
 
-import { canMorph, readOrigin } from '../lib/course-morph';
+import { canMorph, readOrigin, setMorphPhase } from '../lib/course-morph';
 import { setPopStateHandler } from '../lib/popstate-gate';
 
 const COURSE_PATH = /\/cours\/[^/]+\/?$/;
@@ -36,6 +36,8 @@ export function CourseMorphController() {
       const onCourse = document.querySelector('[data-course-header]') !== null;
       if (!onCourse && !COURSE_PATH.test(window.location.pathname)) return;
       event.stopImmediatePropagation();
+      // Leaving a course: only the card container morphs back (parts stay inside it).
+      setMorphPhase(onCourse ? 'back' : 'open');
       const state: unknown = event.state;
       setTimeout(() => {
         replaying = true;
