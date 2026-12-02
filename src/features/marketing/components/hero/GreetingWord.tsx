@@ -18,19 +18,22 @@ interface GreetingWordProps {
   className?: string;
   /** Colour of the full stop (brand on white, white on the blue panel). */
   dotClassName?: string;
+  /** Which edge of the (zero-width) box the word grows from: start (LTR) or end (RTL page). */
+  align?: 'start' | 'end';
 }
 
 /**
  * The giant greeting: one shared size, fixed-height zone, letters rolling through masks (40ms,
- * left → right — the word's own direction), full stop as a dot that settles after the last
- * letter. Deterministic timing, so two copies (the colour split) stay in sync.
+ * left → right — the word's own direction), the full stop is a real period in the same text run
+ * (normal punctuation spacing) that settles after the last letter. Deterministic timing, so two copies (the colour split) stay in sync.
  */
 export function GreetingWord({
   word,
   delay,
   reduce,
   className,
-  dotClassName = 'bg-brand',
+  dotClassName = 'text-brand',
+  align = 'start',
 }: GreetingWordProps) {
   const letters = [...word];
   const settle = delay + letters.length * 0.04 + 0.12;
@@ -45,7 +48,10 @@ export function GreetingWord({
       )}
     >
       <AnimatePresence initial={!reduce} mode="popLayout">
-        <m.span key={word} className="absolute start-0 bottom-0 flex items-end">
+        <m.span
+          key={word}
+          className={cn('absolute bottom-0 flex items-end', align === 'end' ? 'end-0' : 'start-0')}
+        >
           {letters.map((letter, i) => (
             <span
               key={i}
@@ -74,10 +80,7 @@ export function GreetingWord({
             </span>
           ))}
           <m.span
-            className={cn(
-              'ms-[0.04em] mb-[0.13em] inline-block size-[0.15em] shrink-0 rounded-pill',
-              dotClassName,
-            )}
+            className={cn('inline-block pb-[0.06em]', dotClassName)}
             initial={reduce ? { opacity: 0 } : { scale: 0, y: '-60%' }}
             animate={{ scale: 1, y: '0%', opacity: 1 }}
             exit={{ opacity: 0, scale: 0.6, transition: { duration: 0.15 } }}
@@ -86,7 +89,9 @@ export function GreetingWord({
                 ? { duration: 0.2 }
                 : { type: 'spring', stiffness: 260, damping: 30, delay: settle }
             }
-          />
+          >
+            .
+          </m.span>
         </m.span>
       </AnimatePresence>
     </div>

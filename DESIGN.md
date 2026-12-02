@@ -464,10 +464,35 @@ path, the word colour split (ink outside / white inside, even-odd clip), the stu
 (clipped on the sides and bottom, open at the top so heads break out) and the path end.
 Mirrored in RTL.
 
-Defaults: portal from 52% of the width, top edge 34% → 22% of the hero height; heads rise
-~14% of the hero above the edge (10% on phones). The word (clamp 6rem → 14rem) starts at the
-content edge, short greetings shift so ≥ 1.5 letters land on the blue. Above the edge the
-students go through an alpha threshold filter (no cut-out halo). Everything rests at 100%
+**Rule: text must never be drawn over a face.**
+
+**Stacking (back → front):** canvas → blue panel → white word layer (inside the panel) → ink word
+layer (outside) → students (soft drop shadow 0 20px 40px ink-900/18%) → path dot/pulse → chip →
+UI. Letters pass behind the students' bodies; the colour split stays exactly on the panel edge.
+
+Defaults: portal from 52% of the width, top edge 34% → 22% of the hero height.
+
+**Word (desktop):** starts at the content edge (eyebrow x) and ends at one target point, panel
+start + 18% of the panel width, for every greeting. Each greeting gets its own size: base
+`GREETING_DESKTOP_SIZE` scaled so its measured width (glyph spans + the period, same structure
+as `GreetingWord`) fills the span, floor 6rem, no ceiling (short words reach ~23rem at 1440 so
+they still cross into the blue). The scale animates on a wrapper (spring) with the letter roll;
+both colour layers share it. The baseline sits at the students' chest (`studentsArt.chest`) or
+lower so the tallest greeting clears the selector by 40px. The period is a real "." in the same
+run (brand on white, white on blue).
+
+**Path:** flag → a lane just under the selector → down the content gutter (before the word) →
+24px under the lowest descender → rises to the waving hand only past the word's end. It never
+crosses a letter; the dot pulse stays at the hand.
+
+**Students:** desktop 85% of the portal width, anchored to the end side, starting past the
+word's end (their start cut has a 16px soft edge, over blue only — no smear on letters); faces
+inside the stage; heads ~11% of the hero above the edge (10% on phones), ≥ 48px under the nav.
+Their bottom fades into the blue 68px above the panel bottom (all sizes). Phones: full portal
+width, stacked under the content. Above the edge they go through an alpha threshold filter.
+
+**Chip:** "Petits groupes A1 → C1", solid white, ink text, `shadow-soft`, panel bottom-start
+corner (24px inset), on clean blue. Everything rests at 100%
 opacity; scroll-driven fades start after 5% of the track.
 
 Cycle 3.6s: flag → dot travels the dotted path (ink 28% / white 45%) to the waving hand

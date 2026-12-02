@@ -12,7 +12,25 @@ export const studentsArt = {
   hand: { x: 0.37, y: 0.45 },
   /** Top of the highest head. */
   headTop: 0.04,
+  /** Faces as [start, end] fractions of the width, left → right. */
+  faces: [
+    [0.1, 0.33],
+    [0.41, 0.59],
+    [0.66, 0.88],
+  ],
+  /** Chest level (fraction of the height): the word's baseline sits here or lower. */
+  chest: 0.46,
 } as const;
+
+/**
+ * Faces measured from the side that faces the word: the image is not mirrored, so in RTL the
+ * word meets its right edge. Returns the nearest face start and the farthest face end.
+ */
+export function faceSpan(rtl: boolean): { near: number; far: number } {
+  const starts = studentsArt.faces.map(([a, b]) => (rtl ? 1 - b : a));
+  const ends = studentsArt.faces.map(([a, b]) => (rtl ? 1 - a : b));
+  return { near: Math.min(...starts), far: Math.max(...ends) };
+}
 
 export interface PortalVars {
   xStart: number;

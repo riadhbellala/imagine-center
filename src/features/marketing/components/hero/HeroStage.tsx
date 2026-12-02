@@ -28,6 +28,7 @@ import type { HeroGreeting } from '../../lib/hero-greetings';
 import {
   abovePath,
   edgeAt,
+  faceSpan,
   insidePanel,
   mx,
   outsidePath,
@@ -87,12 +88,53 @@ interface HeroStageProps {
 
 interface Layout {
   box: PortalBox;
-  /** Desktop word metrics (0 on phones). */
+  /** Desktop base word size (0 on phones); each greeting is scaled from it. */
   fontSize: number;
+  /** Per greeting at the base size: width (period included), glyph ascent and descent. */
   widths: number[];
-  /** Word zone placeholder (content padding x, top). */
+  ascents: number[];
+  descents: number[];
+  /** Baseline offset from the word box top at the base size. */
+  baseline: number;
+  /** Word zone: content padding x, and the selector's bottom (zone top without its margin). */
   zoneLeft: number;
   zoneTop: number;
+}
+
+/** Every word ends this share of the panel width inside the blue. */
+const OVERLAP = 0.18;
+/** Word size floor (6rem). */
+const MIN_WORD_PX = 96;
+/** Students at 85% of the portal width on desktop; heads rise this share of the hero. */
+const STUDENTS_SCALE = 0.85;
+const HEAD_RISE = { desktop: 0.11, phone: 0.1 };
+/** Tallest head (hair, ~3% above `headTop`) stays ≥ 48px under the corner nav (20 + 48). */
+const NAV_CLEAR = 140;
+/** Space between the selector and the tallest letter. */
+const ABOVE_GAP = 40;
+/** The path runs this far under the lowest descender. */
+const PATH_GAP = 24;
+/** The students fade out this far above the panel bottom (the chip sits on clean blue). */
+const CHIP_CLEAR = 68;
+const FADE = 140;
+
+/** Glyph metrics of a word at the measurer's font (canvas; DOM width stays the source). */
+function wordMetrics(el: HTMLElement, text: string) {
+  const cs = getComputedStyle(el);
+  const fs = parseFloat(cs.fontSize);
+  const ctx = document.createElement('canvas').getContext('2d');
+  if (!ctx || !fs) return { ascent: fs * 0.75, descent: 0, baseline: fs * 0.8 };
+  ctx.font = `${cs.fontWeight} ${fs}px ${cs.fontFamily}`;
+  const m = ctx.measureText(text);
+  const fa = m.fontBoundingBoxAscent;
+  const fd = m.fontBoundingBoxDescent;
+  // GreetingWord: box 0.98em, letters at line-height 0.9 with 0.06em bottom padding.
+  const baseline = 0.02 * fs + (0.9 * fs - (fa + fd)) / 2 + fa;
+  return {
+    ascent: m.actualBoundingBoxAscent,
+    descent: Math.max(0, m.actualBoundingBoxDescent),
+    baseline,
+  };
 }
 
 /**
@@ -166,12 +208,19 @@ export function HeroStage({ greetings, photo, students, labels }: HeroStageProps
       const box: PortalBox = { w, h, rtl, vars };
       boxMv.set(box);
       const first = measureRefs.current[0];
+      const zoneMargin = zone ? parseFloat(getComputedStyle(zone).marginTop) || 0 : 0;
+      const metrics = measureRefs.current.map((el, i) =>
+        el ? wordMetrics(el, `${greetings[i]?.word ?? ''}.`) : null,
+      );
       setLayout({
         box,
         fontSize: desktop && first ? parseFloat(getComputedStyle(first).fontSize) : 0,
         widths: measureRefs.current.map((el) => el?.offsetWidth ?? 0),
+        ascents: metrics.map((m) => m?.ascent ?? 0),
+        descents: metrics.map((m) => m?.descent ?? 0),
+        baseline: metrics[0]?.baseline ?? 0,
         zoneLeft: zone ? column.offsetLeft + zone.offsetLeft : 0,
-        zoneTop: zone ? column.offsetTop + zone.offsetTop : 0,
+        zoneTop: zone ? column.offsetTop + zone.offsetTop - zoneMargin : 0,
       });
     }
     const frame = requestAnimationFrame(measure);
@@ -183,7 +232,7 @@ export function HeroStage({ greetings, photo, students, labels }: HeroStageProps
       cancelAnimationFrame(frame);
       observer.disconnect();
     };
-  }, [rtl, desktop, boxMv]);
+  }, [rtl, desktop, boxMv, greetings]);
 
   // Intro: the portal rises while its angle settles (final value at once for reduced motion).
   const intro = useMotionValue(reduce ? 1 : 0);
@@ -246,52 +295,107 @@ export function HeroStage({ greetings, photo, students, labels }: HeroStageProps
 
   const box = layout?.box ?? null;
 
-  // Word: starts at the content edge; short words shift so ≥ 1.5 letters land on the blue.
+  // Word: from the content edge to one target point (panel start + 18% of its width). Each
+  // greeting gets its own scale of the base size (≥ 6rem), animated on a wrapper.
   const fs = layout?.fontSize ?? 0;
-  const shownWidth = layout?.widths[shown] ?? 0;
-  const lineH = fs * 0.98;
-  let wordLeft = 0;
-  const wordTop = layout?.zoneTop ?? 0;
+  let scales: number[] = [];
+  let wordEnd = 0;
   if (box && fs > 0 && layout) {
     const x0 = box.w * box.vars.xStart;
-    const ltr = Math.max(layout.zoneLeft, x0 + fs * 0.87 - shownWidth);
-    wordLeft = rtl ? box.w - ltr - shownWidth : ltr;
+    wordEnd = x0 + (box.w - x0) * OVERLAP;
+    const span = wordEnd - layout.zoneLeft;
+    scales = layout.widths.map((width) =>
+      width > 0 ? Math.max(MIN_WORD_PX / fs, span / width) : 1,
+    );
   }
+  const wordScale = scales[shown] ?? 1;
 
-  // Students: spanning the portal's width (side cuts clipped), heads ~14% of the hero above
-  // the edge (10% on phones), bottom always below the portal bottom.
+  // Students: 85% of the portal on desktop, anchored to the end side (the photo's cut edges stay
+  // outside the panel or past the word's end, so no fade ever sits on a letter); faces inside the
+  // stage; heads ~11% of the hero above the edge (10% on phones) and clear of the nav. Their
+  // bottom fades into the blue above the chip.
   let studentsBox = { left: 0, top: 0, width: 0, height: 0 };
+  let studentsFade: { start: number; end: number } | null = null;
   if (box) {
     const p = panelPoints(box, 0, 1);
     const panelW = box.w - p.x0;
-    let width = panelW + 16;
+    const rise = box.h * (desktop ? HEAD_RISE.desktop : HEAD_RISE.phone);
+    let width: number;
+    let ltrLeft: number;
+    if (desktop) {
+      const faces = faceSpan(rtl);
+      const full = (panelW + 16) * STUDENTS_SCALE;
+      ltrLeft = Math.max(box.w + 8 - full, wordEnd + 6);
+      width = Math.min(full, (box.w - 8 - ltrLeft) / faces.far);
+    } else {
+      width = panelW + 16;
+      ltrLeft = Math.min(p.x0 - 8, p.x0 + panelW / 2 - width / 2);
+    }
     let height = width / studentsArt.ratio;
-    const centerEdge = edgeAt(box, p.x0 + panelW / 2);
-    const top = centerEdge - box.h * (desktop ? 0.14 : 0.1) - studentsArt.headTop * height;
-    if (top + height < box.h + 8) {
+    const headY = Math.max(desktop ? NAV_CLEAR : 0, edgeAt(box, ltrLeft + width / 2) - rise);
+    const top = headY - studentsArt.headTop * height;
+    if (!desktop && top + height < box.h + 8) {
       height = box.h + 8 - top;
       width = height * studentsArt.ratio;
+      ltrLeft = Math.min(p.x0 - 8, p.x0 + panelW / 2 - width / 2);
     }
-    const ltrLeft = Math.min(p.x0 - 8, p.x0 + panelW / 2 - width / 2);
     studentsBox = { left: rtl ? box.w - ltrLeft - width : ltrLeft, top, width, height };
+    const end = Math.min(height, box.h - CHIP_CLEAR - top);
+    studentsFade = { start: end - FADE, end };
   }
+
+  // Vertical: the baseline sits at chest level or lower, so the tallest greeting clears the
+  // selector; the zone reserves room down to the path lane under the lowest descender.
+  const zoneTop = layout?.zoneTop ?? 0;
+  const zoneLeft = layout?.zoneLeft ?? 0;
+  let baselineY = zoneTop;
+  let lettersTop = zoneTop;
+  let pathLane = zoneTop;
+  if (desktop && fs > 0 && layout && studentsBox.height > 0) {
+    const chest = studentsBox.top + studentsArt.chest * studentsBox.height;
+    const ascent = Math.max(...layout.ascents.map((a, i) => a * (scales[i] ?? 1)));
+    const descent = Math.max(...layout.descents.map((d, i) => d * (scales[i] ?? 1)));
+    baselineY = Math.max(chest, zoneTop + ABOVE_GAP + ascent);
+    lettersTop = baselineY - ascent;
+    pathLane = baselineY + descent + PATH_GAP;
+  }
+  const wordTop = baselineY - (layout?.baseline ?? 0);
+  const zoneStyle =
+    desktop && fs > 0 ? { marginTop: wordTop - zoneTop, height: pathLane - wordTop } : undefined;
 
   // Path: centre-bottom of the active flag → under the word → the waving hand.
   useEffect(() => {
     const stage = stageRef.current;
     const flag = flagRefs.current[active];
-    if (!stage || !flag || !box || !desktop || studentsBox.width === 0) {
+    if (!stage || !flag || !box || !desktop || studentsBox.width === 0 || wordEnd === 0) {
       const frame = requestAnimationFrame(() => setPathD(null));
       return () => cancelAnimationFrame(frame);
     }
+    // Built in LTR coordinates, mirrored in RTL: flag → a lane just under the selector → down
+    // the content gutter (before the word starts) → under the lowest descender → up to the hand
+    // only once past the word's end. It never crosses a letter.
     const s = stage.getBoundingClientRect();
     const f = flag.getBoundingClientRect();
-    const sx = f.left + f.width / 2 - s.left;
+    const toLtr = (x: number) => (rtl ? box.w - x : x);
+    const sx = toLtr(f.left + f.width / 2 - s.left);
     const sy = f.top + f.height - s.top + 4;
-    const hx = studentsBox.left + studentsBox.width * studentsArt.hand.x;
+    const hx = toLtr(studentsBox.left + studentsBox.width * studentsArt.hand.x);
     const hy = studentsBox.top + studentsBox.height * studentsArt.hand.y;
-    const under = wordTop + lineH + 28;
-    const d = `M ${sx} ${sy} C ${sx} ${under}, ${hx + (rtl ? 240 : -240)} ${under + 24}, ${hx} ${hy}`;
+    const gx = zoneLeft / 2;
+    const lane = sy + 14;
+    const r = Math.min(24, (sx - gx) / 2, (pathLane - lane) / 2);
+    const run = Math.min(hx - 60, Math.max(wordEnd + 40, hx - 200));
+    const P = (x: number, y: number) => `${mx(box, x)} ${y}`;
+    const d = [
+      `M ${P(sx, sy)}`,
+      `Q ${P(sx, lane)} ${P(sx - r, lane)}`,
+      `L ${P(gx + r, lane)}`,
+      `Q ${P(gx, lane)} ${P(gx, lane + r)}`,
+      `L ${P(gx, pathLane - r)}`,
+      `Q ${P(gx, pathLane)} ${P(gx + r, pathLane)}`,
+      `L ${P(run, pathLane)}`,
+      `C ${P(run + (hx - run) * 0.7, pathLane)} ${P(hx, pathLane - (pathLane - hy) * 0.25)} ${P(hx, hy)}`,
+    ].join(' ');
     const frame = requestAnimationFrame(() => setPathD(d));
     return () => cancelAnimationFrame(frame);
   }, [
@@ -303,8 +407,9 @@ export function HeroStage({ greetings, photo, students, labels }: HeroStageProps
     studentsBox.top,
     studentsBox.width,
     studentsBox.height,
-    wordTop,
-    lineH,
+    zoneLeft,
+    wordEnd,
+    pathLane,
   ]);
 
   // Scroll: dream → reality (pinned). Progress is computed from the window scroll and the
@@ -369,7 +474,7 @@ export function HeroStage({ greetings, photo, students, labels }: HeroStageProps
     const x = event.clientX - r.left;
     const y = event.clientY - r.top;
     if (fine && !reduce) rawX.set(x / r.width - 0.5);
-    const overWord = desktop && y >= wordTop && y <= wordTop + lineH;
+    const overWord = desktop && y >= lettersTop && y <= pathLane;
     state.current.hover = Boolean(box && (overWord || insidePanel(box, x, y)));
   }
 
@@ -421,17 +526,21 @@ export function HeroStage({ greetings, photo, students, labels }: HeroStageProps
                 measureRefs.current[i] = node;
               }}
               className={cn(
-                'absolute block leading-[0.9] font-semibold tracking-[-0.05em] whitespace-nowrap',
+                'absolute flex leading-[0.9] font-semibold tracking-[-0.05em] whitespace-nowrap',
                 GREETING_DESKTOP_SIZE,
               )}
             >
-              {g.word}
-              <span className="ms-[0.04em] inline-block size-[0.15em]" />
+              {/* Same structure as GreetingWord (one inline-block per glyph, period included). */}
+              {[...`${g.word}.`].map((glyph, j) => (
+                <span key={j} className="inline-block">
+                  {glyph}
+                </span>
+              ))}
             </span>
           ))}
         </div>
 
-        {/* B portal, C students (all sizes), D word split + E path (desktop). */}
+        {/* B portal, D word split (desktop), C students, E path (desktop), chip. */}
         {box ? (
           <>
             <PortalPanel
@@ -452,6 +561,60 @@ export function HeroStage({ greetings, photo, students, labels }: HeroStageProps
                 discoverHref: labels.discoverHref,
               }}
             />
+            {/* D — the word split, behind the students (letters never cover a face). */}
+            {desktop && fs > 0 ? (
+              <>
+                <m.div
+                  className="pointer-events-none absolute inset-0 z-[2]"
+                  style={{ clipPath: outsideClip, opacity: startOpacity }}
+                >
+                  <m.div
+                    className="absolute"
+                    style={{
+                      top: wordTop,
+                      insetInlineStart: zoneLeft,
+                      transformOrigin: `0px ${layout?.baseline ?? 0}px`,
+                    }}
+                    initial={false}
+                    animate={{ scale: wordScale }}
+                    transition={reduce ? { duration: 0 } : SPRING.smooth}
+                  >
+                    <GreetingWord
+                      word={shownGreeting.word}
+                      delay={wordDelay}
+                      reduce={reduce}
+                      className={cn(GREETING_DESKTOP_SIZE, 'text-ink-900')}
+                      align={rtl ? 'end' : 'start'}
+                    />
+                  </m.div>
+                </m.div>
+                <m.div
+                  className="pointer-events-none absolute inset-0 z-[2]"
+                  style={{ clipPath: insideClip, opacity: whiteWordOpacity }}
+                >
+                  <m.div
+                    className="absolute"
+                    style={{
+                      top: wordTop,
+                      insetInlineStart: zoneLeft,
+                      transformOrigin: `0px ${layout?.baseline ?? 0}px`,
+                    }}
+                    initial={false}
+                    animate={{ scale: wordScale }}
+                    transition={reduce ? { duration: 0 } : SPRING.smooth}
+                  >
+                    <GreetingWord
+                      word={shownGreeting.word}
+                      delay={wordDelay}
+                      reduce={reduce}
+                      className={cn(GREETING_DESKTOP_SIZE, 'text-surface')}
+                      dotClassName="text-surface"
+                      align={rtl ? 'end' : 'start'}
+                    />
+                  </m.div>
+                </m.div>
+              </>
+            ) : null}
             {students ? (
               <PortalStudents
                 image={students}
@@ -464,49 +627,11 @@ export function HeroStage({ greetings, photo, students, labels }: HeroStageProps
                 opacity={studentsOpacity}
                 reduce={reduce}
                 rtl={rtl}
+                fade={studentsFade}
               />
             ) : null}
             {desktop && fs > 0 ? (
               <>
-                <m.div
-                  className="pointer-events-none absolute inset-0 z-[3]"
-                  style={{ clipPath: outsideClip, opacity: startOpacity }}
-                >
-                  <m.div
-                    className="absolute"
-                    style={{ left: 0, top: wordTop }}
-                    initial={false}
-                    animate={{ x: wordLeft }}
-                    transition={reduce ? { duration: 0 } : SPRING.smooth}
-                  >
-                    <GreetingWord
-                      word={shownGreeting.word}
-                      delay={wordDelay}
-                      reduce={reduce}
-                      className={cn(GREETING_DESKTOP_SIZE, 'text-ink-900')}
-                    />
-                  </m.div>
-                </m.div>
-                <m.div
-                  className="pointer-events-none absolute inset-0 z-[3]"
-                  style={{ clipPath: insideClip, opacity: whiteWordOpacity }}
-                >
-                  <m.div
-                    className="absolute"
-                    style={{ left: 0, top: wordTop }}
-                    initial={false}
-                    animate={{ x: wordLeft }}
-                    transition={reduce ? { duration: 0 } : SPRING.smooth}
-                  >
-                    <GreetingWord
-                      word={shownGreeting.word}
-                      delay={wordDelay}
-                      reduce={reduce}
-                      className={cn(GREETING_DESKTOP_SIZE, 'text-surface')}
-                      dotClassName="bg-surface"
-                    />
-                  </m.div>
-                </m.div>
                 {!reduce ? (
                   <GreetingPath
                     d={pathD}
@@ -526,7 +651,7 @@ export function HeroStage({ greetings, photo, students, labels }: HeroStageProps
         {/* Elements 1, 2, (3 on phones), 5, 6 — vertically centred on desktop. */}
         <m.div
           ref={columnRef}
-          className="pointer-events-none relative z-[5] flex flex-col px-4 pt-[5.5rem] md:px-10 lg:h-full lg:justify-center lg:pt-20 lg:pb-12 xl:px-16"
+          className="pointer-events-none relative z-[5] flex flex-col px-4 pt-[5.5rem] md:px-10 lg:h-full lg:pt-[7.5rem] lg:pb-12 xl:px-16"
           style={{ opacity: startOpacity, y: startY }}
         >
           <div ref={contentRef} className="flex flex-col">
@@ -563,6 +688,7 @@ export function HeroStage({ greetings, photo, students, labels }: HeroStageProps
               ref={zoneRef}
               aria-hidden="true"
               className={cn('mt-12 hidden h-[0.98em] lg:block', GREETING_DESKTOP_SIZE)}
+              style={zoneStyle}
             />
             <div className="mt-8 lg:hidden">
               <GreetingWord
